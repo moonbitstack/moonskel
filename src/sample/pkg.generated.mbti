@@ -1,0 +1,38 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonskel/sample"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitstack/moonskel/spec",
+}
+
+// Values
+pub fn blend_poses(@spec.Pose, @spec.Pose, Double) -> @spec.Pose
+
+pub fn blend_transform(@spec.Transform, @spec.Transform, Double) -> @spec.Transform
+
+pub fn dual_quat_skin_point(@spec.Transform, (Double, Double, Double)) -> (Double, Double, Double)
+
+pub fn forward_kinematics(@spec.Skeleton, @spec.Pose) -> Array[@spec.Transform]
+
+pub fn sample_clip(@spec.Skeleton, @spec.Clip, Double) -> @spec.Pose
+
+pub fn slerp(Double, Double, Double, Double, Double, Double, Double, Double, Double) -> (Double, Double, Double, Double)
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct AnimStateMachine {
+  mut current : String
+  mut target : String?
+  mut blend_time : Double
+  mut elapsed : Double
+}
+pub fn AnimStateMachine::new(String) -> Self
+pub fn AnimStateMachine::step(Self, Double) -> Double
+pub fn AnimStateMachine::transition(Self, String, Double) -> Unit
+
+// Type aliases
+
+// Traits

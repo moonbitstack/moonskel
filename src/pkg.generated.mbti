@@ -1,0 +1,23 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonskel"
+
+import {
+  "moonbitstack/moonskel/spec",
+}
+
+// Values
+pub fn dual_quat_skin_point(@spec.Transform, (Double, Double, Double)) -> (Double, Double, Double)
+
+pub fn forward_kinematics(@spec.Skeleton, @spec.Pose) -> Array[@spec.Transform]
+
+pub fn solve_ik(&@spec.IkSolver, Array[(Double, Double, Double)], (Double, Double, Double), max_iter? : Int32) -> Array[(Double, Double, Double)]
+
+pub fn two_bone_ik_2d(Double, Double, Double, Double) -> ((Double, Double), (Double, Double))
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

@@ -1,0 +1,63 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonskel/spec"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct Bone {
+  name : String
+  parent : Int32
+  local_bind : Transform
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Clip {
+  name : String
+  duration : Double
+  keyframes : Array[Keyframe]
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Keyframe {
+  time : Double
+  bone_idx : Int32
+  local_xform : Transform
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Pose {
+  locals : Array[Transform]
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Skeleton {
+  bones : Array[Bone]
+}
+pub fn Skeleton::new(Array[Bone]) -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Transform {
+  px : Double
+  py : Double
+  pz : Double
+  qx : Double
+  qy : Double
+  qz : Double
+  qw : Double
+}
+pub fn Transform::from_pos(Double, Double, Double) -> Self
+pub fn Transform::identity() -> Self
+
+// Type aliases
+
+// Traits
+pub(open) trait IkSolver {
+  fn solve(Self, Array[(Double, Double, Double)], (Double, Double, Double), Int32) -> Array[(Double, Double, Double)]
+}

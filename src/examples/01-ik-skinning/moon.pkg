@@ -1,0 +1,6 @@
+import {
+  "moonbitstack/moonskel",
+  "moonbitstack/moonskel/ik",
+}
+
+pkgtype(kind: "executable")

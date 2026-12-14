@@ -1,0 +1,26 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonskel/d2"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn fk_2d(Array[Bone2D]) -> Array[(Double, Double)]
+
+pub fn two_bone_ik_2d(Double, Double, Double, Double) -> ((Double, Double), (Double, Double))
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct Bone2D {
+  name : String
+  parent : Int32
+  length : Double
+  angle_rad : Double
+}
+
+// Type aliases
+
+// Traits

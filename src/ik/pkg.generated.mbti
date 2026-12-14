@@ -1,0 +1,31 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonskel/ik"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitstack/moonskel/spec",
+}
+
+// Values
+pub fn solve_two_bone_ik((Double, Double, Double), Double, Double, (Double, Double, Double)) -> ((Double, Double, Double), (Double, Double, Double))
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct CcdSolver {
+  tol : Double
+}
+pub fn CcdSolver::new(tol? : Double) -> Self
+pub impl @spec.IkSolver for CcdSolver
+
+#derive(Eq, @debug.Debug)
+pub(all) struct FabrikSolver {
+  tol : Double
+}
+pub fn FabrikSolver::new(tol? : Double) -> Self
+pub impl @spec.IkSolver for FabrikSolver
+
+// Type aliases
+
+// Traits

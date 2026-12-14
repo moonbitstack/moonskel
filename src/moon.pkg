@@ -1,0 +1,9 @@
+import {
+  "moonbitstack/moonskel/spec",
+  "moonbitstack/moonskel/sample",
+  "moonbitstack/moonskel/d2",
+}
+
+import {
+  "moonbitstack/moonskel/ik",
+} for "test"
