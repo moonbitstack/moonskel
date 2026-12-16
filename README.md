@@ -17,3 +17,7 @@ test "readme quick start" {
   assert_true((e.0 - 5.0).abs() < 1.0e-4)
 }
 ```
+
+## Conformance
+
+- FK/IK dual-quaternion skinning, FABRIK/CCD convergence, and clip blending laws proved in `src/laws` (`moon prove src/laws`) and checked via `scripts/verify_skel_ref.py`.
