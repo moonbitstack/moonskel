@@ -860,9 +860,9 @@ pre code {
 #figE .pp { filter: drop-shadow(-1.1px -1.1px 0 rgba(251, 246, 234, .62)) drop-shadow(2.4px 3px 1.4px rgba(45, 24, 12, .42)); }
 #figE .pp-lg { filter: drop-shadow(-1.3px -1.3px 0 rgba(251, 246, 234, .6)) drop-shadow(3px 4px 2px rgba(45, 24, 12, .42)); }
 #figE .ink { stroke: #4a2c22; stroke-linecap: round; fill: none; }
-#figE #flora-back, #figE #flora-front, #figE #handles, #figE .fg-leaf { pointer-events: none; }
-#figE #hero-sun-hit { cursor: grab; pointer-events: all; }
-#figE #hero-sun-hit:active { cursor: grabbing; }
+#figE #flora-back, #figE #flora-front, #figE .fg-leaf { pointer-events: none; }
+#figE .handle-hit { cursor: grab; fill: transparent; pointer-events: all; }
+#figE .handle-hit:active { cursor: grabbing; }
 #figE .brad-ring {
   fill: none;
   stroke: #4a2c22;

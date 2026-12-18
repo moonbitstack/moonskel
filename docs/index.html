@@ -87,7 +87,7 @@
       <div class="hero-copy">
         <div class="kicker">Pure MoonBit · skeletal animation</div>
         <h1>A pop-up book<br>with <span class="paper-word">real</span> <span class="paper-word teal">bones.</span></h1>
-        <p class="lede"><b>moonskel</b> is a pure MoonBit skeletal animation engine — skeletons and clips, quaternion SLERP sampling, dual-quaternion skinning, blend state machines and three IK solvers. Here it folds out of the page as printed cardstock, and the paper dancer's arm is posed live by the compiled library.</p>
+        <p class="lede"><b>moonskel</b> is a pure MoonBit skeletal animation engine — skeletons and clips, quaternion SLERP sampling, dual-quaternion skinning, blend state machines and three IK solvers. Here it folds out of the page as printed cardstock: grab any brass brad on the paper dancer to pose her, then pull the spreads below to watch the compiled library solve the sheets.</p>
         <div class="cta-row">
           <a class="btn" href="#assembly">Read the assembly notes →</a>
           <a class="btn ghost" href="#spreads">Open the spreads</a>
@@ -390,11 +390,8 @@
                   </g>
                 </g>
 
-                <!-- brass brads drawn by script, the arm posed by the compiled engine -->
+                <!-- invisible handles drawn by script -->
                 <g id="handles"></g>
-                <g id="hero-target" transform="translate(404 182)">
-                  <circle id="hero-sun-hit" r="58" fill="transparent"/>
-                </g>
 
                 <g id="flora-front"></g>
 
@@ -411,16 +408,16 @@
               </svg>
           </div>
           <div class="stage-controls">
-            <div class="control-note"><span class="brad-demo"></span><span>Grab the <b>paper sun</b> — the compiled two-bone solver bends elbow and wrist</span></div>
-            <button class="reset-btn" id="hero-replay" type="button">Replay clip</button>
+            <div class="control-note"><span class="brad-demo"></span><span>Grab <b>any brass brad</b> — elbow, wrist, head, knee, ankle, waist</span></div>
+            <button class="reset-btn" id="pose-reset" type="button">Reset pose</button>
           </div>
           <div class="stage-ribbon">
-            <span class="liveline"><span class="live-dot" id="hero-dot"></span><span>mode <b id="hero-mode">clip</b></span></span>
-            <span>wrist <b id="hero-wrist">—</b></span>
+            <span class="liveline"><span class="live-dot" id="live-dot"></span><span>Joint <b id="joint-readout">— drag a brass brad</b></span></span>
+            <span><b id="joint-coord">13 joints · 15 bones · 10 flora rigs</b></span>
           </div>
         </div>
         <div class="stage-note">
-          <span>Idle wave clip + two-bone IK computed by engine/moonskel.js</span>
+          <span>13 brass brads · drag any joint · Reset pose returns to the drawn pose</span>
           <span>plate 01</span>
         </div>
       </div>
@@ -851,168 +848,206 @@ const f1 = (v) => Number(v).toFixed(1);
 const f2 = (v) => Number(v).toFixed(2);
 const dist = (a, b) => Math.hypot(b.x - a.x, b.y - a.y);
 const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+const rot2 = (p, a) => ({ x: p.x * Math.cos(a) - p.y * Math.sin(a), y: p.x * Math.sin(a) + p.y * Math.cos(a) });
 const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-/* ================= HERO · Mira, the paper dancer ================= */
-const fig = document.getElementById("figE");
-const handlesG = document.getElementById("handles");
-const sunG = document.getElementById("hero-sun");
-const targetG = document.getElementById("hero-target");
-const sunHit = document.getElementById("hero-sun-hit");
-const modeEl = document.getElementById("hero-mode");
-const wristEl = document.getElementById("hero-wrist");
-const dotEl = document.getElementById("hero-dot");
-const replayBtn = document.getElementById("hero-replay");
-
-const S = { x: 338, y: 308 };
-// the right arm as drawn; `angle` is the world direction of each bone at rest
-const ARM_BONES = [
-  { id: "bone-armUpperR", pivot: { x: 338, y: 308 }, angle: -52, len: UPPER },
-  { id: "bone-armLowerR", pivot: { x: 382.3, y: 251.3 }, angle: -112, len: FORE },
-  { id: "bone-handR", pivot: { x: 357.6, y: 190.1 }, angle: -128, len: HAND },
-].map((b) => ({ ...b, el: document.getElementById(b.id) }));
-const SUN_REST = { x: 404, y: 182 };
-const SUN_OFF = { x: SUN_REST.x - ARM_BONES[2].pivot.x, y: SUN_REST.y - ARM_BONES[2].pivot.y };
-const MAX_REACH = UPPER + FORE - 4;
-const MIN_REACH = 14;
-
-// brass brads pinned into the craft itself; the arm's three brads are redrawn with every engine pose
-const STATIC_BRADS = [
-  { x: 300, y: 384, r: 7.5 }, { x: 300, y: 300, r: 6.2 }, { x: 300, y: 188, r: 6.2 },
-  { x: 202.6, y: 345.1, r: 6.2 }, { x: 238.4, y: 398.2, r: 6.2 }, { x: 245.2, y: 419.1, r: 6.2 },
-  { x: 266.4, y: 461.3, r: 6.2 }, { x: 270.3, y: 535.2, r: 6.2 }, { x: 335.2, y: 463.1, r: 6.2 }, { x: 331.2, y: 539.0, r: 6.2 },
-];
-
-function heroBrad(p, r, active) {
-  return (
-    `<g class="brad-group${active ? " active" : ""}">` +
-    (active ? `<circle class="brad-ring" cx="${f1(p.x)}" cy="${f1(p.y)}" r="${f1(r + 6.5)}"/>` : "") +
-    `<circle cx="${f1(p.x)}" cy="${f1(p.y)}" r="${r}" fill="url(#e-brad)" stroke="#4a2c22" stroke-width="1.7"/>` +
-    `<circle cx="${f1(p.x - r * 0.3)}" cy="${f1(p.y - r * 0.32)}" r="${f1(r * 0.28)}" fill="#fbf6ea" fill-opacity=".85"/>` +
-    `<circle cx="${f1(p.x)}" cy="${f1(p.y)}" r="${f1(r * 0.24)}" fill="#4a2c22"/>` +
-    `</g>`
-  );
-}
-
-let running = !reduceMotion;
-let t0 = performance.now() - 2500; // open on the raised frame of the wave
-let dragging = false;
-let dragGrab = { x: 0, y: 0 };
-let sun = { ...SUN_REST };
-
-function placeSun(p) {
-  sun = { x: p.x, y: p.y };
-  sunG.setAttribute("transform", `translate(${f1(p.x - SUN_REST.x)} ${f1(p.y - SUN_REST.y)})`);
-  targetG.setAttribute("transform", `translate(${f1(p.x)} ${f1(p.y)})`);
-}
-
-/** Rotates the three drawn arm groups to world bone angles (degrees) and re-pins their brads. */
-function poseArm(a1, a2, a3, active) {
-  const world = [a1, a2, a3];
-  ARM_BONES.forEach((b, i) => {
-    const d = world[i] - b.angle;
-    b.el.setAttribute("transform", `translate(${f2(b.pivot.x)} ${f2(b.pivot.y)}) rotate(${f2(d)}) translate(${-b.pivot.x} ${-b.pivot.y})`);
+/* ================= HERO MULTI-JOINT PAPER RIG ================= */
+  const fig = document.getElementById("figE");
+  const handlesG = document.getElementById("handles");
+  const REST = { x: 300, y: 384 };
+  const BONES = {
+    pelvis:      { parent: null,        restPivot: {x:300,y:384}, len: 0,  rest: 0 },
+    spine:       { parent: "pelvis",    restPivot: {x:300,y:384}, len: 84, rest: -90 },
+    neck:        { parent: "spine",     restPivot: {x:300,y:300}, len: 46, rest: -90 },
+    armUpperL:   { parent: "spine",     restPivot: {x:262,y:308}, len: 70, rest: 148 },
+    armLowerL:   { parent: "armUpperL", restPivot: {x:202.6,y:345.1}, len: 64, rest: 56 },
+    handL:       { parent: "armLowerL", restPivot: {x:238.4,y:398.2}, len: 22, rest: 72 },
+    armUpperR:   { parent: "spine",     restPivot: {x:338,y:308}, len: 72, rest: -52 },
+    armLowerR:   { parent: "armUpperR", restPivot: {x:382.3,y:251.3}, len: 66, rest: -112 },
+    handR:       { parent: "armLowerR", restPivot: {x:357.6,y:190.1}, len: 26, rest: -128 },
+    thighL:      { parent: "pelvis",    restPivot: {x:277,y:386}, len: 76, rest: 98 },
+    shinL:       { parent: "thighL",    restPivot: {x:266.4,y:461.3}, len: 74, rest: 87 },
+    footL:       { parent: "shinL",     restPivot: {x:270.3,y:535.2}, len: 34, rest: 171 },
+    thighR:      { parent: "pelvis",    restPivot: {x:323,y:386}, len: 78, rest: 81 },
+    shinR:       { parent: "thighR",    restPivot: {x:335.2,y:463.1}, len: 76, rest: 93 },
+    footR:       { parent: "shinR",     restPivot: {x:331.2,y:539.0}, len: 34, rest: 8 },
+  };
+  const BONE_IDS = Object.keys(BONES);
+  const HANDLES = {
+    pelvis: { bone: "pelvis", kind: "root", label: "Pelvis" },
+    chest:  { bone: "spine", kind: "aim", label: "Chest" },
+    head:   { bone: "neck", kind: "aim", anchorRest: {x:300,y:188}, label: "Head" },
+    elbowL: { bone: "armUpperL", kind: "aim", label: "Elbow L" },
+    wristL: { bone: "armLowerL", kind: "ccd", chain: ["armUpperL","armLowerL"], label: "Wrist L" },
+    handL:  { bone: "handL", kind: "ccd", chain: ["armUpperL","armLowerL","handL"], label: "Fingers L" },
+    elbowR: { bone: "armUpperR", kind: "aim", label: "Elbow R" },
+    wristR: { bone: "armLowerR", kind: "ccd", chain: ["armUpperR","armLowerR"], label: "Wrist R" },
+    handR:  { bone: "handR", kind: "ccd", chain: ["armUpperR","armLowerR","handR"], label: "Fingers R" },
+    kneeL:  { bone: "thighL", kind: "aim", label: "Knee L" },
+    ankleL: { bone: "shinL", kind: "ccd", chain: ["thighL","shinL"], label: "Ankle L" },
+    kneeR:  { bone: "thighR", kind: "aim", label: "Knee R" },
+    ankleR: { bone: "shinR", kind: "ccd", chain: ["thighR","shinR"], label: "Ankle R" },
+  };
+  BONE_IDS.forEach(id => {
+    const b = BONES[id];
+    if (b.parent) {
+      const p = BONES[b.parent];
+      b.off = { x: b.restPivot.x - p.restPivot.x, y: b.restPivot.y - p.restPivot.y };
+    }
+    b.rot = 0;
+    b.el = document.getElementById("bone-" + id);
   });
-  const elbow = { x: S.x + Math.cos(rad(a1)) * UPPER, y: S.y + Math.sin(rad(a1)) * UPPER };
-  const wrist = { x: elbow.x + Math.cos(rad(a2)) * FORE, y: elbow.y + Math.sin(rad(a2)) * FORE };
-  const fingers = { x: wrist.x + Math.cos(rad(a3)) * HAND, y: wrist.y + Math.sin(rad(a3)) * HAND };
-  let html = "";
-  for (const b of STATIC_BRADS) html += heroBrad(b, b.r, false);
-  html += heroBrad(elbow, 6.2, active === "elbow");
-  html += heroBrad(wrist, 6.2, active === "wrist" || active === "sun");
-  html += heroBrad(fingers, 6.0, active === "fingers");
-  handlesG.innerHTML = html;
-}
-
-function poseWithClip(now) {
-  const t = ((((now - t0) / 1000 / 5) % 1) + 1) % 1;
-  const worlds = JSON.parse(sample_clip_worlds(t));
-  const arm = armFromWorlds(worlds, HAND, S.x, S.y);
-  const [w1, w2, w3] = arm.angles.map(deg);
-  poseArm(w1, w2, w3, null);
-  placeSun({ x: arm.pts[2].x + SUN_OFF.x, y: arm.pts[2].y + SUN_OFF.y });
-  modeEl.textContent = `clip t=${t.toFixed(2)}`;
-  wristEl.textContent = `(${f1(arm.pts[2].x)}, ${f1(arm.pts[2].y)})`;
-}
-
-function clampWrist(t) {
-  const dx = t.x - S.x;
-  const dy = t.y - S.y;
-  const d = Math.hypot(dx, dy);
-  if (d < 1e-6) return { x: S.x + MIN_REACH, y: S.y };
-  const k = clamp(d, MIN_REACH, MAX_REACH) / d;
-  return { x: S.x + dx * k, y: S.y + dy * k };
-}
-
-function poseWithIk(wristTarget) {
-  const T = clampWrist(wristTarget);
-  const [elbowRel, wristRel] = JSON.parse(ik_two_bone(UPPER, FORE, T.x - S.x, T.y - S.y));
-  const elbow = { x: S.x + elbowRel[0], y: S.y + elbowRel[1] };
-  const wrist = { x: S.x + wristRel[0], y: S.y + wristRel[1] };
-  const a1 = deg(Math.atan2(elbow.y - S.y, elbow.x - S.x));
-  const a2 = deg(Math.atan2(wrist.y - elbow.y, wrist.x - elbow.x));
-  const a3 = a2 + (ARM_BONES[2].angle - ARM_BONES[1].angle); // the wrist keeps its rest bend
-  poseArm(a1, a2, a3, "sun");
-  placeSun({ x: wrist.x + SUN_OFF.x, y: wrist.y + SUN_OFF.y });
-  const residual = dist(wrist, T);
-  modeEl.textContent = residual > 0.05 ? `ik · clamped ${residual.toFixed(1)}` : "ik · two-bone";
-  wristEl.textContent = `(${f1(wrist.x)}, ${f1(wrist.y)})`;
-}
-
-function takeOver() {
-  running = false;
-  dotEl.classList.add("on");
-}
-
-sunHit.addEventListener("pointerdown", (e) => {
-  const p = localPoint(fig, e.clientX, e.clientY);
-  dragGrab = { x: p.x - sun.x, y: p.y - sun.y };
-  dragging = true;
-  takeOver();
-  try { fig.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ }
-  const wanted = { x: p.x - dragGrab.x, y: p.y - dragGrab.y };
-  poseWithIk({ x: wanted.x - SUN_OFF.x, y: wanted.y - SUN_OFF.y });
-  e.preventDefault();
-});
-
-fig.addEventListener("pointermove", (e) => {
-  if (!dragging) return;
-  const p = localPoint(fig, e.clientX, e.clientY);
-  const wanted = { x: p.x - dragGrab.x, y: p.y - dragGrab.y };
-  poseWithIk({ x: wanted.x - SUN_OFF.x, y: wanted.y - SUN_OFF.y });
-});
-
-function endHeroDrag(e) {
-  if (!dragging) return;
-  dragging = false;
-  dotEl.classList.remove("on");
-  try { fig.releasePointerCapture(e.pointerId); } catch (err) { /* ignore */ }
-}
-fig.addEventListener("pointerup", endHeroDrag);
-fig.addEventListener("pointercancel", endHeroDrag);
-
-replayBtn.addEventListener("click", () => {
-  dragging = false;
-  dotEl.classList.remove("on");
-  if (reduceMotion) {
-    running = false;
-    t0 = performance.now() - 2500;
-    poseWithClip(performance.now());
-    return;
+  const rootPos = { x: REST.x, y: REST.y };
+  const fkState = {};
+  function fk() {
+    BONE_IDS.forEach(id => {
+      const b = BONES[id];
+      const p = b.parent ? BONES[b.parent] : null;
+      const worldRot = p ? p.worldRot + b.rot : b.rot;
+      const angle = rad(b.rest) + worldRot;
+      let pivot;
+      if (p) {
+        const off = rot2(b.off, p.worldRot);
+        const pp = fkState[b.parent];
+        pivot = { x: pp.pivot.x + off.x, y: pp.pivot.y + off.y };
+      } else {
+        pivot = { x: rootPos.x, y: rootPos.y };
+      }
+      const tip = { x: pivot.x + Math.cos(angle)*b.len, y: pivot.y + Math.sin(angle)*b.len };
+      fkState[id] = { pivot, tip, worldRot, angle };
+      b.worldRot = worldRot; b.angle = angle; b.pivotNow = pivot; b.tipNow = tip;
+    });
   }
-  running = true;
-  t0 = performance.now() - 2500;
-});
+  let activeHandle = null;
+  let dragging = null;
+  const liveDot = document.getElementById("live-dot");
+  const jointReadout = document.getElementById("joint-readout");
+  const jointCoord = document.getElementById("joint-coord");
 
-function heroFrame(now) {
-  if (running && !dragging) poseWithClip(now);
-  requestAnimationFrame(heroFrame);
-}
-if (reduceMotion) {
-  poseWithClip(performance.now());
-} else {
-  requestAnimationFrame(heroFrame);
-}
+  function handlePos(name) {
+    const h = HANDLES[name];
+    if (h.kind === "root") return { x: rootPos.x, y: rootPos.y };
+    if (h.anchorRest) {
+      const b = BONES[h.bone];
+      const s = fkState[h.bone];
+      const rel = rot2({ x: h.anchorRest.x - b.restPivot.x, y: h.anchorRest.y - b.restPivot.y }, s.worldRot);
+      return { x: s.pivot.x + rel.x, y: s.pivot.y + rel.y };
+    }
+    return fkState[h.bone].tip;
+  }
+  function drawHandles() {
+    const pos = {};
+    for (const name in HANDLES) pos[name] = handlePos(name);
+    let html = "";
+    const order = Object.keys(HANDLES).sort((a,b) => (a === "pelvis" ? 1 : 0) - (b === "pelvis" ? 1 : 0));
+    for (const name of order) {
+      const p = pos[name];
+      const isActive = activeHandle === name;
+      const r = name === "pelvis" ? 7.5 : 6.2;
+      html += `<g class="brad-group${isActive ? " active" : ""}" data-handle="${name}">` +
+        `<circle class="brad-ring" cx="${f1(p.x)}" cy="${f1(p.y)}" r="${r + 6.5}"/>` +
+        `<circle cx="${f1(p.x)}" cy="${f1(p.y)}" r="${r}" fill="url(#e-brad)" stroke="#4a2c22" stroke-width="1.7"/>` +
+        `<circle cx="${f1(p.x - r*0.3)}" cy="${f1(p.y - r*0.32)}" r="${f1(r*0.28)}" fill="#fbf6ea" fill-opacity=".85"/>` +
+        `<circle cx="${f1(p.x)}" cy="${f1(p.y)}" r="${f1(r*0.24)}" fill="#4a2c22"/>` +
+        `<circle class="handle-hit" data-handle="${name}" cx="${f1(p.x)}" cy="${f1(p.y)}" r="19"/>` +
+        `</g>`;
+    }
+    handlesG.innerHTML = html;
+  }
+  function renderHero() {
+    fk();
+    BONE_IDS.forEach(id => {
+      const b = BONES[id];
+      const s = fkState[id];
+      if (!b.el) return;
+      b.el.setAttribute("transform",
+        `translate(${f2(s.pivot.x)} ${f2(s.pivot.y)}) rotate(${f2(deg(b.worldRot))}) translate(${-b.restPivot.x} ${-b.restPivot.y})`);
+    });
+    drawHandles();
+    updateReadout();
+  }
+  function updateReadout() {
+    if (!activeHandle) {
+      jointReadout.textContent = "— drag a brass brad";
+      jointCoord.textContent = "13 joints · 15 bones · 10 flora rigs";
+      return;
+    }
+    const p = handlePos(activeHandle);
+    jointReadout.textContent = HANDLES[activeHandle].label;
+    jointCoord.textContent = `x ${f1(p.x)} · y ${f1(p.y)}`;
+  }
+  function applyDrag(name, target) {
+    const h = HANDLES[name];
+    const T = { x: clamp(target.x, 84, 544), y: clamp(target.y, 74, 606) };
+    if (h.kind === "root") {
+      rootPos.x = clamp(REST.x + T.x - dragging.startRoot.x, 196, 410);
+      rootPos.y = clamp(REST.y + T.y - dragging.startRoot.y, 346, 418);
+      return;
+    }
+    if (h.kind === "aim") {
+      const b = BONES[h.bone];
+      fk();
+      const pv = b.pivotNow;
+      const dx = T.x - pv.x, dy = T.y - pv.y;
+      if (Math.hypot(dx,dy) < 8) return;
+      const want = Math.atan2(dy, dx);
+      b.rot = clamp(b.rot + wrapAngle(want - b.angle), -Math.PI * 1.6, Math.PI * 1.6);
+      return;
+    }
+    if (h.kind === "ccd") {
+      const chain = h.chain;
+      const endName = chain[chain.length - 1];
+      const Tt = { x: clamp(target.x, 70, 552), y: clamp(target.y, 60, 610) };
+      for (let iter = 0; iter < 16; iter++) {
+        for (let i = chain.length - 1; i >= 0; i--) {
+          const b = BONES[chain[i]];
+          fk();
+          const end = fkState[endName].tip;
+          const pv = b.pivotNow;
+          if (dist(pv, Tt) < 10) continue;
+          const a1 = Math.atan2(end.y - pv.y, end.x - pv.x);
+          const a2 = Math.atan2(Tt.y - pv.y, Tt.x - pv.x);
+          b.rot = clamp(b.rot + wrapAngle(a2 - a1), -Math.PI * 1.7, Math.PI * 1.7);
+        }
+        fk();
+        if (dist(fkState[endName].tip, Tt) < 0.45) break;
+      }
+    }
+  }
+  fig.addEventListener("pointerdown", e => {
+    const hit = e.target.closest(".handle-hit, .brad-group");
+    if (!hit) return;
+    const name = hit.getAttribute("data-handle") || hit.closest("[data-handle]")?.getAttribute("data-handle");
+    if (!name) return;
+    const p = svgLocal(fig, e);
+    activeHandle = name;
+    dragging = { name, startRoot: { x: p.x, y: p.y } };
+    try { fig.setPointerCapture(e.pointerId); } catch (err) {}
+    liveDot.classList.add("on");
+    renderHero();
+    e.preventDefault();
+  });
+  fig.addEventListener("pointermove", e => {
+    if (!dragging) return;
+    const p = svgLocal(fig, e);
+    applyDrag(dragging.name, p);
+    renderHero();
+  });
+  const endDrag = () => {
+    if (!dragging) return;
+    dragging = null;
+    liveDot.classList.remove("on");
+    updateReadout();
+  };
+  fig.addEventListener("pointerup", endDrag);
+  fig.addEventListener("pointercancel", endDrag);
+  document.getElementById("pose-reset").addEventListener("click", () => {
+    BONE_IDS.forEach(id => { BONES[id].rot = 0; });
+    rootPos.x = REST.x; rootPos.y = REST.y;
+    activeHandle = null;
+    renderHero();
+  });
+  renderHero();
 
 /* ================= rigged flora: every tuft and flower bends through paper bones ================= */
 const floraBack = document.getElementById("flora-back");
