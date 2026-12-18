@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/assets/logo.svg" width="116" height="116" alt="moonskel"></p>
+
 # moonskel
 
 2D and 3D skeletal animation, quaternion SLERP clip sampling, Dual-Quaternion Skinning (`moonmath.DualQuat`), blend state machines, and Two-Bone/FABRIK/CCD inverse kinematics in pure MoonBit.
