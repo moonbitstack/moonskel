@@ -2,10 +2,10 @@
 let upper_len : Double = 72.0
 
 ///|
-let fore_len : Double = 62.0
+let fore_len : Double = 66.0
 
 ///|
-let hand_len : Double = 24.0
+let hand_len : Double = 26.0
 
 ///|
 fn z_quat(deg : Double) -> (Double, Double, Double, Double) {

@@ -83,14 +83,14 @@
   </header>
 
   <main>
-    <section class="wrap hero">
+    <section class="wrap hero" id="book">
       <div class="hero-copy">
         <div class="kicker">Pure MoonBit · skeletal animation</div>
-        <h1>A rig you can<br><em>fold and pose.</em></h1>
-        <p class="lede">moonskel samples clips by quaternion SLERP, blends poses, reaches toward a target with two-bone, FABRIK and CCD solvers, and skins paper-thin vertices with dual quaternions — one small library for 2D and 3D rigs.</p>
+        <h1>A pop-up book<br>with <span class="paper-word">real</span> <span class="paper-word teal">bones.</span></h1>
+        <p class="lede"><b>moonskel</b> is a pure MoonBit skeletal animation engine — skeletons and clips, quaternion SLERP sampling, dual-quaternion skinning, blend state machines and three IK solvers. Here it folds out of the page as printed cardstock, and the paper dancer's arm is posed live by the compiled library.</p>
         <div class="cta-row">
-          <a class="btn" href="demo.html">Open the lab</a>
-          <a class="btn ghost" href="guide.html">Read the guide</a>
+          <a class="btn" href="#assembly">Read the assembly notes →</a>
+          <a class="btn ghost" href="#spreads">Open the spreads</a>
         </div>
         <div class="facts" aria-label="At a glance">
           <div class="fact"><b>3 solvers</b><span>two-bone · FABRIK · CCD</span></div>
@@ -100,237 +100,707 @@
       </div>
 
       <div class="hero-stage">
-        <div class="stage">
-          <div class="stage-head">
-            <span><b>Live</b> · paper arm on moonskel.js</span>
-            <span>Plate 01 · fold &amp; reach</span>
+        <div class="stage-plate">
+          <div class="stage-bar">
+            <span>Spread 01 · <b>Mira, the paper dancer</b></span>
+            <span>13 brass brads · living flora</span>
           </div>
-          <svg class="stage-svg" id="hero-svg" viewBox="0 0 640 500" role="img" aria-label="Pop-up papercraft stage with a paper puppet whose arm is posed live by moonskel compiled to JavaScript">
-            <defs>
-              <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="#a58ab0"/><stop offset="1" stop-color="#8d74a1"/>
-              </linearGradient>
-              <filter id="cut" x="-12%" y="-12%" width="124%" height="130%" color-interpolation-filters="sRGB">
-                <feDropShadow dx="2" dy="3" stdDeviation="0" flood-color="#2a1509" flood-opacity=".32"/>
-              </filter>
-              <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
-                <feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#2a1509" flood-opacity=".26"/>
-              </filter>
-            </defs>
-            <rect width="640" height="500" fill="url(#sky)"/>
-            <rect x="14" y="14" width="612" height="472" fill="none" stroke="#fbf6ea" stroke-opacity=".32" stroke-width="1.4" stroke-dasharray="3 7"/>
-            <!-- moon, sun rays and paper stars -->
-            <g filter="url(#cut)">
-              <circle cx="516" cy="106" r="42" fill="#e9bf62"/>
-              <path d="M516 44 v-16 M516 168 v14 M454 106 h-16 M578 106 h16 M472 62 l-11 -11 M560 62 l11 -11 M472 150 l-11 11" stroke="#fbf6ea" stroke-width="5" stroke-linecap="round" opacity=".8"/>
-            </g>
-            <circle cx="72" cy="72" r="2.4" fill="#fbf6ea"/><circle cx="150" cy="52" r="1.8" fill="#fbf6ea"/><circle cx="590" cy="196" r="2" fill="#fbf6ea"/><circle cx="432" cy="70" r="1.8" fill="#e9bf62"/>
-            <path d="M92 118 l3 7 7.4 .8 -5.4 4.8 1.6 7.4 -6.6 -3.8 -6.5 3.8 1.6 -7.4 -5.4 -4.8 7.3 -.8 Z" fill="#fbf6ea" opacity=".85"/>
-            <!-- clouds -->
-            <g filter="url(#cut)" opacity=".95">
-              <path d="M52 176 C46 162 62 152 78 156 C84 140 112 138 122 154 C140 150 154 164 148 176 Z" fill="#fbf6ea"/>
-              <path d="M540 170 C536 158 550 150 564 154 C570 140 594 140 602 154 C618 152 630 162 626 170 Z" fill="#f6ead2" opacity=".9"/>
-            </g>
-            <!-- hills -->
-            <path d="M0 360 C90 310 170 322 260 350 C350 320 470 316 640 358 L640 500 L0 500 Z" fill="#7fa25c"/>
-            <path d="M0 392 C120 350 200 372 300 384 C420 352 540 360 640 390 L640 500 L0 500 Z" fill="#5f8a48"/>
-            <path d="M0 424 C120 398 230 408 330 420 C450 404 560 408 640 428 L640 500 L0 500 Z" fill="#486f38"/>
-            <!-- stage floor strip -->
-            <g filter="url(#cut)">
-              <path d="M58 438 C190 410 450 410 582 438 L582 462 C450 490 190 490 58 462 Z" fill="#efe0c2" stroke="#4a2c22" stroke-width="3"/>
-              <path d="M78 444 C210 422 430 422 562 444" fill="none" stroke="#c9ae80" stroke-width="4" stroke-dasharray="2 8" stroke-linecap="round"/>
-            </g>
-            <ellipse cx="322" cy="446" rx="92" ry="12" fill="#2a1509" opacity=".22"/>
-            <!-- swaying paper flora -->
-            <g class="sway">
-              <g filter="url(#cut)">
-                <path d="M92 448 C88 424 82 404 76 384" fill="none" stroke="#2f5c33" stroke-width="4.5" stroke-linecap="round"/>
-                <path d="M78 396 C64 392 54 380 52 366 C68 370 78 380 82 392 Z" fill="#2f7c80" stroke="#4a2c22" stroke-width="2.2" stroke-linejoin="round"/>
-                <path d="M88 420 C104 414 116 402 120 388 C104 392 92 402 88 414 Z" fill="#6f9b54" stroke="#4a2c22" stroke-width="2.2" stroke-linejoin="round"/>
-                <path d="M90 428 C76 424 66 428 58 436 C72 442 84 440 92 434 Z" fill="#e9bf62" stroke="#4a2c22" stroke-width="2.2" stroke-linejoin="round"/>
-                <path d="M120 448 C120 426 124 408 132 390" fill="none" stroke="#2f5c33" stroke-width="4" stroke-linecap="round"/>
-                <path d="M126 410 C114 402 108 390 110 378 C122 384 128 396 128 408 Z" fill="#6f9b54" stroke="#4a2c22" stroke-width="2.2" stroke-linejoin="round"/>
-                <circle cx="133" cy="386" r="9" fill="#c98374" stroke="#4a2c22" stroke-width="2.2"/>
-                <circle cx="133" cy="386" r="3.4" fill="#e9bf62"/>
-                <path d="M164 448 C160 430 154 414 146 398" fill="none" stroke="#2f5c33" stroke-width="3.6" stroke-linecap="round"/>
-                <path d="M150 404 C162 398 170 388 172 376 C158 380 150 390 148 400 Z" fill="#e9bf62" stroke="#4a2c22" stroke-width="2.2" stroke-linejoin="round"/>
-              </g>
-            </g>
-            <g class="sway sway-2">
-              <g filter="url(#cut)">
-                <path d="M540 450 C544 430 550 414 558 398" fill="none" stroke="#2f5c33" stroke-width="4.2" stroke-linecap="round"/>
-                <path d="M554 408 C568 402 578 392 580 378 C564 382 554 392 552 404 Z" fill="#6f9b54" stroke="#4a2c22" stroke-width="2.2" stroke-linejoin="round"/>
-                <path d="M544 430 C528 426 518 414 516 400 C532 404 542 414 546 426 Z" fill="#2f7c80" stroke="#4a2c22" stroke-width="2.2" stroke-linejoin="round"/>
-                <circle cx="560" cy="394" r="10" fill="#e9bf62" stroke="#4a2c22" stroke-width="2.2"/>
-                <circle cx="560" cy="394" r="3.6" fill="#b04f2f"/>
-                <path d="M502 448 C508 434 512 422 514 410" fill="none" stroke="#2f5c33" stroke-width="3.6" stroke-linecap="round"/>
-                <path d="M512 418 C500 412 492 402 490 390 C504 394 512 404 514 414 Z" fill="#6f9b54" stroke="#4a2c22" stroke-width="2.2" stroke-linejoin="round"/>
-              </g>
-            </g>
+          <div class="stage-stage">
+              <svg id="figE" viewBox="0 0 620 640" role="img" aria-label="Pop-up book stage with an articulated paper puppet whose joints can be dragged">
+                <defs>
+                  <filter id="e-blur" x="-10%" y="-10%" width="120%" height="120%">
+                    <feGaussianBlur stdDeviation="2.2"/>
+                  </filter>
+                  <filter id="e-blur-soft" x="-10%" y="-10%" width="120%" height="120%">
+                    <feGaussianBlur stdDeviation="1.1"/>
+                  </filter>
+                  <radialGradient id="e-sun" cx=".42" cy=".38" r=".7">
+                    <stop offset="0" stop-color="#f6d98a"/>
+                    <stop offset=".7" stop-color="#e9b95c"/>
+                    <stop offset="1" stop-color="#d9a441"/>
+                  </radialGradient>
+                  <radialGradient id="e-brad" cx=".34" cy=".3" r=".8">
+                    <stop offset="0" stop-color="#f9e3a7"/>
+                    <stop offset=".55" stop-color="#d9a441"/>
+                    <stop offset="1" stop-color="#8f6323"/>
+                  </radialGradient>
+                  <pattern id="e-sky-points" width="26" height="26" patternUnits="userSpaceOnUse">
+                    <circle cx="5" cy="5" r="1.2" fill="#fbf6ea" fill-opacity=".5"/>
+                    <path d="M19 15 l2.2 2.2 -2.2 2.2 -2.2 -2.2 Z" fill="#e9bf62" fill-opacity=".65"/>
+                  </pattern>
+                  <pattern id="e-stripe" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(-18)">
+                    <rect width="6" height="12" fill="#fbf6ea" fill-opacity=".24"/>
+                  </pattern>
+                </defs>
 
-            <!-- paper puppet body, cut in flat layers -->
-            <g id="hero-puppet" filter="url(#soft)">
-              <!-- legs and boots -->
-              <path d="M294 356 L290 416 L310 416 L316 356 Z" fill="#6e4f3d" stroke="#4a2c22" stroke-width="2.6" stroke-linejoin="round"/>
-              <path d="M328 356 L334 416 L354 416 L350 356 Z" fill="#6e4f3d" stroke="#4a2c22" stroke-width="2.6" stroke-linejoin="round"/>
-              <path d="M288 414 L288 436 C288 442 296 444 312 444 C320 444 322 438 318 430 L310 414 Z" fill="#b04f2f" stroke="#4a2c22" stroke-width="2.6" stroke-linejoin="round"/>
-              <path d="M334 414 L330 430 C326 438 328 444 338 444 C352 444 360 440 358 432 L354 414 Z" fill="#b04f2f" stroke="#4a2c22" stroke-width="2.6" stroke-linejoin="round"/>
-              <path d="M289 436 C300 440 312 440 320 438 M331 438 C342 440 352 438 358 434" fill="none" stroke="#fbf6ea" stroke-opacity=".5" stroke-width="2" stroke-linecap="round"/>
-              <!-- coat -->
-              <path d="M286 246 C306 238 338 238 356 246 L370 342 C374 352 370 360 360 362 C338 368 304 368 282 360 C274 356 272 348 274 338 Z" fill="#d9a441" stroke="#4a2c22" stroke-width="3" stroke-linejoin="round"/>
-              <path d="M300 246 L320 262 L342 246" fill="none" stroke="#4a2c22" stroke-width="2.4" stroke-linejoin="round"/>
-              <path d="M276 316 C302 324 340 324 368 316" fill="none" stroke="#6e4f3d" stroke-width="9" stroke-linecap="round"/>
-              <rect x="312" y="311" width="18" height="17" rx="3" fill="#fbf6ea" stroke="#4a2c22" stroke-width="2.2"/>
-              <rect x="317" y="316" width="8" height="7" rx="1.5" fill="#b04f2f"/>
-              <circle cx="320" cy="284" r="3.4" fill="#4a2c22"/><circle cx="320" cy="300" r="3.4" fill="#4a2c22"/><circle cx="320" cy="343" r="3.4" fill="#4a2c22"/>
-              <path d="M290 336 L306 334 M336 334 L352 336" stroke="#fbf6ea" stroke-opacity=".55" stroke-width="2.2" stroke-linecap="round"/>
-              <path d="M320 350 L320 364" stroke="#4a2c22" stroke-width="2.4"/>
-              <!-- head and beret -->
-              <circle cx="322" cy="206" r="32" fill="#f2c9a0" stroke="#4a2c22" stroke-width="3"/>
-              <path d="M292 202 C288 204 286 210 288 214 C294 214 298 210 298 204 Z" fill="#f2c9a0" stroke="#4a2c22" stroke-width="2.4" stroke-linejoin="round"/>
-              <path d="M350 204 C356 206 358 212 356 216 C350 216 346 212 346 206 Z" fill="#f2c9a0" stroke="#4a2c22" stroke-width="2.4" stroke-linejoin="round"/>
-              <path d="M306 214 q5 5 10 0 M330 214 q5 5 10 0" fill="none" stroke="#4a2c22" stroke-width="2.4" stroke-linecap="round"/>
-              <circle cx="300" cy="224" r="5.4" fill="#c98374" opacity=".55"/><circle cx="345" cy="224" r="5.4" fill="#c98374" opacity=".55"/>
-              <path d="M314 230 q8 7 16 0" fill="none" stroke="#8c3a20" stroke-width="2.4" stroke-linecap="round"/>
-              <path d="M288 198 C284 172 302 158 324 158 C348 158 362 174 358 196 C348 206 322 208 302 206 C296 205 291 202 288 198 Z" fill="#b04f2f" stroke="#4a2c22" stroke-width="3" stroke-linejoin="round"/>
-              <path d="M296 196 C310 202 336 202 354 190" fill="none" stroke="#fbf6ea" stroke-opacity=".45" stroke-width="2.4" stroke-linecap="round"/>
-              <circle cx="320" cy="157" r="4.6" fill="#e9bf62" stroke="#4a2c22" stroke-width="2"/>
-              <path d="M352 172 C366 158 382 152 392 156 C386 168 372 180 358 184 Z" fill="#2f7c80" stroke="#4a2c22" stroke-width="2.4" stroke-linejoin="round"/>
-              <path d="M366 166 C372 162 380 158 386 158" fill="none" stroke="#fbf6ea" stroke-opacity=".55" stroke-width="2" stroke-linecap="round"/>
-              <!-- scarf -->
-              <path d="M298 232 C310 244 338 244 350 232 L352 244 C338 256 308 256 296 244 Z" fill="#2f7c80" stroke="#4a2c22" stroke-width="2.6" stroke-linejoin="round"/>
-              <path d="M344 242 C358 250 362 266 358 280 L344 274 C348 262 344 250 338 244 Z" fill="#2f7c80" stroke="#4a2c22" stroke-width="2.6" stroke-linejoin="round"/>
-              <path d="M350 258 C352 264 352 268 352 272" fill="none" stroke="#fbf6ea" stroke-opacity=".45" stroke-width="2" stroke-linecap="round"/>
-            </g>
+                <!-- page fold marks -->
+                <g stroke="#4a2c22" stroke-opacity=".16" stroke-width="1">
+                  <path d="M20 20 h16 M20 20 v16 M600 20 h-16 M600 20 v16 M20 620 h16 M20 620 v-16 M600 620 h-16 M600 620 v-16"/>
+                  <circle cx="310" cy="318" r="272" fill="none" stroke-dasharray="2 9" stroke-opacity=".18"/>
+                </g>
 
-            <!-- animated arm sleeve + pinwheel target, posed by moonskel.js -->
-            <g id="hero-arm"></g>
-            <g id="hero-target" transform="translate(452 196)" tabindex="0" role="slider" aria-label="Pinwheel target: drag or use arrow keys to pose the paper arm" aria-valuetext="wrist target">
-              <circle r="34" fill="transparent"/>
-              <circle r="25" fill="none" stroke="#fbf6ea" stroke-opacity=".55" stroke-width="1.6" stroke-dasharray="3 5"/>
-              <g id="hero-pin">
-                <path d="M0 0 L9 -16 L0 -26 L-9 -16 Z" fill="#b04f2f" stroke="#4a2c22" stroke-width="2" stroke-linejoin="round"/>
-                <path d="M0 0 L17 -6 L24 -19 L12 -16 Z" fill="#e9bf62" stroke="#4a2c22" stroke-width="2" stroke-linejoin="round"/>
-                <path d="M0 0 L19 8 L17 22 L7 15 Z" fill="#2f7c80" stroke="#4a2c22" stroke-width="2" stroke-linejoin="round"/>
-                <path d="M0 0 L4 19 L-10 25 L-10 13 Z" fill="#fbf6ea" stroke="#4a2c22" stroke-width="2" stroke-linejoin="round"/>
-                <path d="M0 0 L-16 9 L-25 -4 L-13 -8 Z" fill="#c98374" stroke="#4a2c22" stroke-width="2" stroke-linejoin="round"/>
-                <path d="M0 0 L-15 -12 L-8 -24 L2 -13 Z" fill="#e9bf62" stroke="#4a2c22" stroke-width="2" stroke-linejoin="round"/>
-                <circle r="6.4" fill="#d9a441" stroke="#4a2c22" stroke-width="2"/>
-                <circle cx="-1.8" cy="-2" r="1.8" fill="#fbf6ea" opacity=".85"/>
-              </g>
-            </g>
-            <!-- little paper tag on the stage -->
-            <g transform="translate(34 444) rotate(-3)">
-              <rect x="-8" y="-13" width="154" height="24" rx="2" fill="#f6ead2" stroke="#4a2c22" stroke-width="2"/>
-              <circle cx="4" cy="-1" r="3.4" fill="#d9a441" stroke="#4a2c22" stroke-width="1.6"/>
-              <text x="14" y="3" font-family="DM Mono, monospace" font-size="9" letter-spacing="1.2" fill="#4a2c22">POP-UP RIG · PLATE 01</text>
-            </g>
-          </svg>
-          <div class="stage-foot">
-            <span class="readout">
-              <span>mode <b id="hero-mode">clip</b></span>
-              <span>wrist <b id="hero-wrist">—</b></span>
-            </span>
-            <button class="replay" id="hero-replay" type="button">Replay clip</button>
+                <!-- accordion pop-up supports behind the arch -->
+                <g class="pp" opacity=".95">
+                  <path d="M126 548 L156 486 L130 430 L162 374 L138 326 L170 278 L172 548 Z" fill="#264863" stroke="#4a2c22" stroke-width="1.8" stroke-linejoin="round"/>
+                  <path d="M126 548 L156 486 L130 430 L162 374 L138 326 L170 278" fill="none" stroke="#e9bf62" stroke-opacity=".45" stroke-width="1.4"/>
+                  <path d="M494 548 L464 486 L490 430 L458 374 L482 326 L450 278 L448 548 Z" fill="#264863" stroke="#4a2c22" stroke-width="1.8" stroke-linejoin="round"/>
+                  <path d="M494 548 L464 486 L490 430 L458 374 L482 326 L450 278" fill="none" stroke="#e9bf62" stroke-opacity=".45" stroke-width="1.4"/>
+                </g>
+
+                <!-- far pop-up layer: printed sky arch (slightly out of focus) -->
+                <g filter="url(#e-blur-soft)">
+                  <g class="pp-lg">
+                    <path d="M160 548 L160 212 C160 136 224 86 310 86 C396 86 460 136 460 212 L460 548 Z" fill="#355d82" stroke="#4a2c22" stroke-width="2.2" stroke-linejoin="round"/>
+                    <path d="M160 548 L160 212 C160 136 224 86 310 86 L310 548 Z" fill="#ffffff" fill-opacity=".07"/>
+                    <path d="M160 548 L160 212 C160 136 224 86 310 86 C396 86 460 136 460 212 L460 548 Z" fill="url(#e-sky-points)"/>
+                    <!-- printed arch bands -->
+                    <path d="M176 240 C176 158 232 106 310 106 C388 106 444 158 444 240" fill="none" stroke="#e9bf62" stroke-width="2" stroke-dasharray="2 7" stroke-opacity=".7"/>
+                    <path d="M196 544 L196 238 C196 170 242 130 310 130 C378 130 424 170 424 238 L424 544 Z" fill="none" stroke="#fbf6ea" stroke-opacity=".22" stroke-width="1.4"/>
+                  </g>
+                  <!-- clouds: layered scalloped paper strips -->
+                  <g class="pp" fill="#fbf6ea">
+                    <path d="M188 196 a20 20 0 0 1 34 -9 a17 17 0 0 1 28 2 a13 13 0 0 1 14 12 l-4 8 l-76 0 a14 14 0 0 1 4 -13 Z" stroke="#4a2c22" stroke-width="1.8"/>
+                    <path d="M196 202 h62" stroke="#c98374" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="2 5"/>
+                    <path d="M332 264 a17 17 0 0 1 29 -7 a14 14 0 0 1 24 2 a11 11 0 0 1 12 10 l-3 6 l-64 0 a12 12 0 0 1 2 -11 Z" stroke="#4a2c22" stroke-width="1.7" fill="#f6ead2"/>
+                    <path d="M170 292 a13 13 0 0 1 22 -6 a11 11 0 0 1 19 2 a9 9 0 0 1 9 8 l-2 5 l-50 0 a9 9 0 0 1 2 -9 Z" stroke="#4a2c22" stroke-width="1.5" fill="#fbf6ea"/>
+                  </g>
+                  <!-- tiny paper birds -->
+                  <g class="ink" stroke-width="2">
+                    <path d="M228 252 q6 -6 12 0 q6 -6 12 0"/>
+                    <path d="M344 178 q5 -5 10 0 q5 -5 10 0"/>
+                  </g>
+                </g>
+
+                <!-- mid layer: stepped scalloped hills -->
+                <g class="pp-lg">
+                  <path d="M128 548 L128 458 C170 428 196 448 232 432 C270 416 300 440 340 426 C380 412 414 440 452 424 C480 412 498 430 492 444 L492 548 Z" fill="#9aae80" stroke="#4a2c22" stroke-width="2" stroke-linejoin="round"/>
+                  <path d="M160 472 C200 452 232 470 272 454 M320 460 C356 440 392 462 430 446" stroke="#5d7a4d" stroke-width="2" fill="none" stroke-linecap="round" stroke-dasharray="1 7"/>
+                  <g fill="#fbf6ea" fill-opacity=".55">
+                    <path d="M192 490 l5 5 -5 5 -5 -5 Z"/><path d="M296 482 l5 5 -5 5 -5 -5 Z"/><path d="M402 478 l5 5 -5 5 -5 -5 Z"/>
+                  </g>
+                </g>
+                <g class="pp-lg">
+                  <path d="M118 548 L118 492 C166 462 206 486 252 468 C298 450 338 480 384 462 C426 446 460 468 502 456 L502 548 Z" fill="#6f8c5e" stroke="#4a2c22" stroke-width="2" stroke-linejoin="round"/>
+                  <path d="M118 492 C166 462 206 486 252 468 C298 450 338 480 384 462 C426 446 460 468 502 456" fill="none" stroke="#4a2c22" stroke-opacity=".25" stroke-width="1.4" transform="translate(0 6)"/>
+                  <g fill="#e9bf62" fill-opacity=".7">
+                    <circle cx="160" cy="502" r="2.6"/><circle cx="210" cy="488" r="2.2"/><circle cx="322" cy="488" r="2.8"/><circle cx="428" cy="474" r="2.4"/><circle cx="468" cy="478" r="2.2"/>
+                  </g>
+                </g>
+                <g class="pp-lg">
+                  <path d="M106 548 L106 520 C168 500 218 522 272 508 C330 494 372 516 424 502 C462 492 494 498 514 492 L514 548 Z" fill="#516b48" stroke="#4a2c22" stroke-width="2" stroke-linejoin="round"/>
+                  <path d="M132 532 C182 518 218 534 268 522 M330 514 C372 522 406 510 448 512" stroke="#2f4a34" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+                  <g fill="#fbf6ea" fill-opacity=".45">
+                    <path d="M184 534 q4 -6 8 0 q-4 5 -8 0 Z"/><path d="M360 520 q4 -6 8 0 q-4 5 -8 0 Z"/><path d="M460 510 q4 -6 8 0 q-4 5 -8 0 Z"/>
+                  </g>
+                </g>
+
+                <g id="flora-back" filter="url(#e-blur-soft)"></g>
+
+                <!-- stage platform: layered scalloped cardstock -->
+                <g class="pp-lg">
+                  <ellipse cx="310" cy="556" rx="214" ry="34" fill="#7a3a24" stroke="#4a2c22" stroke-width="2"/>
+                  <ellipse cx="310" cy="548" rx="214" ry="34" fill="#b04f2f" stroke="#4a2c22" stroke-width="2"/>
+                  <ellipse cx="310" cy="543" rx="188" ry="27" fill="#d9a441" stroke="#4a2c22" stroke-width="1.8"/>
+                  <ellipse cx="310" cy="541" rx="176" ry="23" fill="#e9bf62"/>
+                  <ellipse cx="310" cy="541" rx="172" ry="21" fill="none" stroke="#b04f2f" stroke-width="1.5" stroke-dasharray="3 6"/>
+                  <g fill="#b04f2f">
+                    <circle cx="150" cy="548" r="4"/><circle cx="470" cy="548" r="4"/><circle cx="310" cy="574" r="4"/><circle cx="196" cy="566" r="3.4"/><circle cx="424" cy="566" r="3.4"/>
+                  </g>
+                  <path d="M136 548 q22 14 46 15 M484 548 q-22 14 -46 15" stroke="#fbf6ea" stroke-opacity=".55" stroke-width="1.5" fill="none"/>
+                </g>
+                <ellipse cx="308" cy="552" rx="112" ry="14" fill="#2a170e" fill-opacity=".24"/>
+
+<!-- sun: layered cut cardstock with rays; held by the dancer and draggable -->
+                <g class="pp-lg" id="hero-sun">
+                  <circle cx="404" cy="182" r="52" fill="#d9a441" stroke="#4a2c22" stroke-width="2"/>
+                  <g stroke="#4a2c22" stroke-width="1.6">
+                    <path d="M404 116 l6 13 -12 0 Z" fill="#e9bf62"/>
+                    <path d="M404 248 l6 -13 -12 0 Z" fill="#e9bf62"/>
+                    <path d="M338 182 l13 6 0 -12 Z" fill="#e9bf62"/>
+                    <path d="M470 182 l-13 6 0 -12 Z" fill="#e9bf62"/>
+                    <path d="M357 135 l13 5 -8 9 Z" fill="#e9bf62"/>
+                    <path d="M451 229 l-13 -5 8 -9 Z" fill="#e9bf62"/>
+                    <path d="M357 229 l5 -13 8 9 Z" fill="#e9bf62"/>
+                    <path d="M451 135 l-5 13 -8 -9 Z" fill="#e9bf62"/>
+                  </g>
+                  <circle cx="404" cy="182" r="36" fill="url(#e-sun)" stroke="#4a2c22" stroke-width="1.8"/>
+                  <circle cx="404" cy="182" r="24" fill="none" stroke="#b04f2f" stroke-width="1.6" stroke-dasharray="2 5"/>
+                  <circle cx="404" cy="182" r="13" fill="#f6d98a" stroke="#4a2c22" stroke-width="1.4"/>
+                </g>
+
+                <!-- ===== PUPPET (bones transformed by script) ===== -->
+                <g id="puppet">
+                  <!-- left arm (behind torso) -->
+                  <g class="pp" id="bone-armUpperL">
+                    <path d="M252 300 L191 330 L207 360 L270 322 Z" fill="#c98832" stroke="#4a2c22" stroke-width="2.2" stroke-linejoin="round"/>
+                    <path d="M258 310 L202 337" stroke="#fbf6ea" stroke-opacity=".4" stroke-width="2" fill="none" stroke-linecap="round"/>
+                    <path d="M222 345 l8 15 l-12 -5 Z" fill="#2f7c80" stroke="#4a2c22" stroke-width="1.3"/>
+                  </g>
+                  <g class="pp" id="bone-armLowerL">
+                    <path d="M196 336 L220 385 L248 373 L216 324 Z" fill="#d9a441" stroke="#4a2c22" stroke-width="2.2" stroke-linejoin="round"/>
+                    <path d="M214 380 L242 368 L248 381 L220 393 Z" fill="#fbf6ea" stroke="#4a2c22" stroke-width="1.8" stroke-linejoin="round"/>
+                    <path d="M224 351 l11 -5 M228 360 l11 -5" stroke="#8c3a20" stroke-width="1.7" stroke-linecap="round"/>
+                  </g>
+                  <g class="pp" id="bone-handL">
+                    <path d="M238 388 C246 384 254 386 258 392 C262 398 262 406 258 412 L250 420 L244 412 C238 408 234 402 236 396 Z" fill="#f2c9a0" stroke="#4a2c22" stroke-width="2" stroke-linejoin="round"/>
+                    <path d="M250 398 l6 5 M246 405 l5 4" stroke="#8c5a40" stroke-width="1.4" stroke-linecap="round"/>
+                  </g>
+
+                  <!-- legs -->
+                  <g class="pp" id="bone-thighL">
+                    <path d="M264 382 L288 384 L276 460 L258 460 Z" fill="#355d82" stroke="#4a2c22" stroke-width="2.2" stroke-linejoin="round"/>
+                    <path d="M268 390 l-2 64" stroke="#fbf6ea" stroke-opacity=".35" stroke-width="2" stroke-dasharray="2 6"/>
+                    <path d="M266 428 l12 4 l-1 10 l-12 -3 Z" fill="#d9a441" stroke="#4a2c22" stroke-width="1.3"/>
+                    <path d="M258 456 L277 456 L277 466 L257 466 Z" fill="#2f7c80" stroke="#4a2c22" stroke-width="1.8"/>
+                  </g>
+                  <g class="pp" id="bone-shinL">
+                    <path d="M259 460 L276 460 L274 532 L258 532 Z" fill="#2c4d6d" stroke="#4a2c22" stroke-width="2.2" stroke-linejoin="round"/>
+                    <path d="M262 486 l10 0 M262 492 l10 0 M262 498 l10 0" stroke="#e9bf62" stroke-width="1.8" stroke-linecap="round"/>
+                    <path d="M257 522 L276 522 L276 538 L256 538 Z" fill="#f6ead2" stroke="#4a2c22" stroke-width="1.8"/>
+                    <path d="M258 527 l16 0" stroke="#b04f2f" stroke-width="1.6" stroke-dasharray="2 3"/>
+                  </g>
+                  <g class="pp" id="bone-footL">
+                    <path d="M258 534 L274 534 C276 542 270 548 258 548 L232 545 C228 542 232 536 240 536 Z" fill="#6b4a34" stroke="#4a2c22" stroke-width="2.2" stroke-linejoin="round"/>
+                    <path d="M238 540 l18 2" stroke="#fbf6ea" stroke-opacity=".5" stroke-width="1.6" stroke-linecap="round"/>
+                    <circle cx="248" cy="544" r="2" fill="#e9bf62"/>
+                  </g>
+
+                  <g class="pp" id="bone-thighR">
+                    <path d="M312 384 L336 382 L342 460 L323 462 Z" fill="#355d82" stroke="#4a2c22" stroke-width="2.2" stroke-linejoin="round"/>
+                    <path d="M330 392 l8 62" stroke="#fbf6ea" stroke-opacity=".35" stroke-width="2" stroke-dasharray="2 6"/>
+                    <path d="M322 428 l12 -3 l3 10 l-12 4 Z" fill="#d9a441" stroke="#4a2c22" stroke-width="1.3"/>
+                    <path d="M323 456 L342 454 L343 464 L323 466 Z" fill="#2f7c80" stroke="#4a2c22" stroke-width="1.8"/>
+                  </g>
+                  <g class="pp" id="bone-shinR">
+                    <path d="M323 460 L341 458 L336 532 L319 532 Z" fill="#2c4d6d" stroke="#4a2c22" stroke-width="2.2" stroke-linejoin="round"/>
+                    <path d="M326 486 l10 -1 M327 492 l10 -1 M328 498 l10 -1" stroke="#e9bf62" stroke-width="1.8" stroke-linecap="round"/>
+                    <path d="M318 521 L337 519 L338 535 L318 537 Z" fill="#f6ead2" stroke="#4a2c22" stroke-width="1.8"/>
+                    <path d="M320 527 l16 -1" stroke="#b04f2f" stroke-width="1.6" stroke-dasharray="2 3"/>
+                  </g>
+                  <g class="pp" id="bone-footR">
+                    <path d="M320 532 L336 531 C342 538 348 541 362 542 C368 544 366 550 358 550 L322 548 C316 546 316 538 320 532 Z" fill="#6b4a34" stroke="#4a2c22" stroke-width="2.2" stroke-linejoin="round"/>
+                    <path d="M328 542 l20 2" stroke="#fbf6ea" stroke-opacity=".5" stroke-width="1.6" stroke-linecap="round"/>
+                    <circle cx="348" cy="546" r="2" fill="#e9bf62"/>
+                  </g>
+
+                  <!-- pelvis / shorts -->
+                  <g class="pp" id="bone-pelvis">
+                    <path d="M264 362 L336 362 L342 394 C334 404 322 408 300 408 C278 408 266 404 258 394 Z" fill="#355d82" stroke="#4a2c22" stroke-width="2.2" stroke-linejoin="round"/>
+                    <path d="M300 364 L300 406" stroke="#4a2c22" stroke-opacity=".4" stroke-width="1.6"/>
+                    <path d="M268 376 L286 376 L286 396 L266 392 Z" fill="#2c4d6d" stroke="#4a2c22" stroke-width="1.3"/>
+                    <path d="M314 376 L332 376 L334 392 L314 396 Z" fill="#2c4d6d" stroke="#4a2c22" stroke-width="1.3"/>
+                    <circle cx="276" cy="384" r="2" fill="#e9bf62"/><circle cx="324" cy="384" r="2" fill="#e9bf62"/>
+                  </g>
+
+                  <!-- torso / coat -->
+                  <g class="pp" id="bone-spine">
+                    <!-- coat base -->
+                    <path d="M262 292 C264 282 274 276 288 273 L312 273 C326 276 336 282 338 292 L348 344 L338 390 C328 398 316 401 300 401 C284 401 272 398 262 390 L252 344 Z" fill="#d9a441" stroke="#4a2c22" stroke-width="2.4" stroke-linejoin="round"/>
+                    <!-- shaded side panel -->
+                    <path d="M338 292 L348 344 L338 390 C330 396 322 399 314 400 L322 342 L312 276 C326 278 335 284 338 292 Z" fill="#c08a2e" stroke="#4a2c22" stroke-opacity=".45" stroke-width="1.4"/>
+                    <!-- left lit panel -->
+                    <path d="M270 286 C278 279 288 276 296 276 L290 338 L272 388 C266 386 263 383 262 379 L254 344 Z" fill="#e6b453" fill-opacity=".75"/>
+                    <!-- hem band -->
+                    <path d="M254 344 L346 344 L340 370 L260 370 Z" fill="#b04f2f" stroke="#4a2c22" stroke-width="1.8" stroke-linejoin="round"/>
+                    <path d="M260 355 L340 355" stroke="#fbf6ea" stroke-width="1.6" stroke-dasharray="3 5"/>
+                    <!-- cream shirt collar -->
+                    <path d="M286 275 L300 295 L314 275 L306 272 L300 280 L294 272 Z" fill="#fbf6ea" stroke="#4a2c22" stroke-width="1.7" stroke-linejoin="round"/>
+                    <!-- lapels -->
+                    <path d="M286 276 L272 300 L288 310 L298 292 Z" fill="#c08a2e" stroke="#4a2c22" stroke-width="1.8" stroke-linejoin="round"/>
+                    <path d="M314 276 L328 300 L312 310 L302 292 Z" fill="#c08a2e" stroke="#4a2c22" stroke-width="1.8" stroke-linejoin="round"/>
+                    <!-- buttons -->
+                    <circle cx="300" cy="314" r="3.6" fill="#b04f2f" stroke="#4a2c22" stroke-width="1.4"/>
+                    <circle cx="300" cy="328" r="3.6" fill="#b04f2f" stroke="#4a2c22" stroke-width="1.4"/>
+                    <circle cx="300" cy="314" r="1.1" fill="#fbf6ea"/>
+                    <circle cx="300" cy="328" r="1.1" fill="#fbf6ea"/>
+                    <!-- pockets -->
+                    <path d="M268 326 L288 328 L286 342 L270 340 Z" fill="#c08a2e" stroke="#4a2c22" stroke-width="1.6" stroke-linejoin="round"/>
+                    <path d="M271 331 L285 333" stroke="#fbf6ea" stroke-width="1.4" stroke-dasharray="2 3"/>
+                    <path d="M313 328 L333 326 L331 340 L315 342 Z" fill="#c08a2e" stroke="#4a2c22" stroke-width="1.6" stroke-linejoin="round"/>
+                    <path d="M316 333 L330 331" stroke="#fbf6ea" stroke-width="1.4" stroke-dasharray="2 3"/>
+                    <!-- printed star patch on chest -->
+                    <path d="M322 294 l2.4 5.4 5.8 .6 -4.3 4 1.2 5.8 -5.1 -3 -5.1 3 1.2 -5.8 -4.3 -4 5.8 -.6 Z" fill="#2f7c80" stroke="#4a2c22" stroke-width="1.2"/>
+                    <!-- teal scarf -->
+                    <path d="M280 280 C292 294 312 296 326 280 C332 288 328 300 316 306 C302 312 286 304 276 290 Z" fill="#2f7c80" stroke="#4a2c22" stroke-width="1.9" stroke-linejoin="round"/>
+                    <path d="M286 288 C298 298 312 298 322 288" stroke="#fbf6ea" stroke-width="1.4" stroke-dasharray="2 4" fill="none"/>
+                    <path d="M318 304 L330 322 L320 328 L310 310 Z" fill="#2f7c80" stroke="#4a2c22" stroke-width="1.7" stroke-linejoin="round"/>
+                  </g>
+
+                  <!-- head / neck -->
+                  <g class="pp" id="bone-neck">
+                    <!-- neck -->
+                    <rect x="291" y="270" width="18" height="22" rx="7" fill="#e8b790" stroke="#4a2c22" stroke-width="1.9"/>
+                    <!-- back hair -->
+                    <path d="M264 256 C258 228 270 208 298 206 C328 204 342 222 338 252 C336 268 328 278 318 282 L280 282 C270 278 266 268 264 256 Z" fill="#2d3e4f" stroke="#4a2c22" stroke-width="2.2" stroke-linejoin="round"/>
+                    <!-- hair bun -->
+                    <circle cx="272" cy="220" r="17" fill="#2d3e4f" stroke="#4a2c22" stroke-width="2"/>
+                    <path d="M262 214 C268 208 278 208 284 214" stroke="#fbf6ea" stroke-opacity=".4" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+                    <path d="M266 226 C272 224 280 226 284 231" stroke="#b04f2f" stroke-width="4" stroke-linecap="round" fill="none"/>
+                    <!-- face -->
+                    <path d="M278 236 C278 226 288 220 302 220 C320 220 330 232 328 250 C326 274 314 288 298 288 C282 288 274 272 276 252 Z" fill="#f2c9a0" stroke="#4a2c22" stroke-width="2.2" stroke-linejoin="round"/>
+                    <!-- ears -->
+                    <circle cx="328" cy="250" r="7" fill="#f2c9a0" stroke="#4a2c22" stroke-width="1.8"/>
+                    <circle cx="274" cy="252" r="6" fill="#f2c9a0" stroke="#4a2c22" stroke-width="1.8"/>
+                    <!-- cheeks -->
+                    <circle cx="286" cy="262" r="7.5" fill="#c98374" fill-opacity=".7"/>
+                    <circle cx="322" cy="260" r="6.5" fill="#c98374" fill-opacity=".7"/>
+                    <!-- eyes, brows, smile -->
+                    <ellipse cx="291" cy="246" rx="4" ry="5" fill="#2d3e4f" stroke="#4a2c22" stroke-width="1.2"/>
+                    <circle cx="292.5" cy="244" r="1.3" fill="#fbf6ea"/>
+                    <ellipse cx="314" cy="245" rx="4" ry="5" fill="#2d3e4f" stroke="#4a2c22" stroke-width="1.2"/>
+                    <circle cx="315.5" cy="243" r="1.3" fill="#fbf6ea"/>
+                    <path d="M283 236 q8 -5 15 -2 M304 234 q8 -3 15 2" stroke="#2d3e4f" stroke-width="2.1" stroke-linecap="round" fill="none"/>
+                    <path d="M294 258 q7 8 16 1" stroke="#4a2c22" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+                    <path d="M302 240 q2 4 0 7" stroke="#b07855" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+                    <circle cx="303" cy="252" r="1.8" fill="#c98374"/>
+                    <!-- fringe -->
+                    <path d="M276 232 C284 218 304 212 322 218 C330 222 336 232 334 242 C322 230 308 228 298 230 C290 232 284 238 282 246 C278 242 276 238 276 232 Z" fill="#2d3e4f" stroke="#4a2c22" stroke-width="2" stroke-linejoin="round"/>
+                    <path d="M288 224 C300 218 314 220 324 226" stroke="#fbf6ea" stroke-opacity=".38" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+                    <!-- beret -->
+                    <g>
+                      <path d="M266 220 C260 198 280 182 306 182 C330 182 346 196 342 216 C338 230 318 232 300 230 C284 229 272 228 266 220 Z" fill="#b04f2f" stroke="#4a2c22" stroke-width="2.2" stroke-linejoin="round"/>
+                      <path d="M272 215 C288 224 322 224 340 211" stroke="#fbf6ea" stroke-opacity=".45" stroke-width="2" fill="none" stroke-linecap="round"/>
+                      <path d="M272 209 C278 196 294 190 312 191" stroke="#e0764f" stroke-opacity=".7" stroke-width="2" fill="none" stroke-linecap="round"/>
+                      <circle cx="303" cy="184" r="4.6" fill="#d9a441" stroke="#4a2c22" stroke-width="1.6"/>
+                      <!-- feather -->
+                      <path d="M326 198 C336 182 352 176 360 180 C356 192 344 204 330 204 Z" fill="#2f7c80" stroke="#4a2c22" stroke-width="1.8" stroke-linejoin="round"/>
+                      <path d="M332 199 C340 190 348 184 355 182" stroke="#fbf6ea" stroke-opacity=".6" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+                      <path d="M319 189 l9 7" stroke="#4a2c22" stroke-width="1.5" stroke-linecap="round"/>
+                    </g>
+                  </g>
+
+                  <!-- right arm (front) -->
+                  <g class="pp" id="bone-armUpperR">
+                    <path d="M330 298 L371 243 L393 261 L349 318 Z" fill="#d9a441" stroke="#4a2c22" stroke-width="2.2" stroke-linejoin="round"/>
+                    <path d="M338 306 L376 254" stroke="#fbf6ea" stroke-opacity=".4" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M354 289 l17 -4 l3 11 l-17 5 Z" fill="#b04f2f" stroke="#4a2c22" stroke-width="1.3"/>
+                    <path d="M356 293 l13 -3" stroke="#fbf6ea" stroke-width="1.3" stroke-dasharray="2 3"/>
+                  </g>
+                  <g class="pp" id="bone-armLowerR">
+                    <path d="M377 246 L362 194 L384 186 L398 242 Z" fill="#d9a441" stroke="#4a2c22" stroke-width="2.2" stroke-linejoin="round"/>
+                    <path d="M384 202 L399 239 L387 246 L373 208 Z" fill="#c08a2e" fill-opacity=".7"/>
+                    <!-- cuff -->
+                    <path d="M359 196 L387 184 L392 198 L364 210 Z" fill="#fbf6ea" stroke="#4a2c22" stroke-width="1.8" stroke-linejoin="round"/>
+                    <path d="M366 202 L386 194" stroke="#2f7c80" stroke-width="1.6" stroke-dasharray="2 3"/>
+                  </g>
+                  <g class="pp" id="bone-handR">
+                    <path d="M365 191 C360 180 350 170 342 168 C336 167 334 172 338 178 L348 190 C340 186 332 186 330 192 C329 197 338 200 346 202 C340 203 336 207 340 212 C346 218 358 214 366 206 Z" fill="#f2c9a0" stroke="#4a2c22" stroke-width="2.1" stroke-linejoin="round"/>
+                    <path d="M350 190 l-10 -12 M356 194 l-9 -11" stroke="#8c5a40" stroke-width="1.4" stroke-linecap="round"/>
+                    <path d="M346 202 q8 1 14 -4" stroke="#8c5a40" stroke-width="1.4" stroke-linecap="round" fill="none"/>
+                  </g>
+                </g>
+
+                <!-- brass brads drawn by script, the arm posed by the compiled engine -->
+                <g id="handles"></g>
+                <g id="hero-target" transform="translate(404 182)">
+                  <circle id="hero-sun-hit" r="58" fill="transparent"/>
+                </g>
+
+                <g id="flora-front"></g>
+
+                <!-- foreground blurred paper leaves: macro-lens depth -->
+                <g class="fg-leaf" filter="url(#e-blur)">
+                  <path d="M-6 640 C10 590 42 558 84 540 C64 584 54 614 62 640 Z" fill="#2c4d3a" stroke="#4a2c22" stroke-width="2"/>
+                  <path d="M36 640 C46 604 72 580 108 568 C88 602 80 624 84 640 Z" fill="#3d6650" stroke="#4a2c22" stroke-width="2"/>
+                  <path d="M626 640 C606 584 570 548 520 528 C546 576 558 610 550 640 Z" fill="#2c4d3a" stroke="#4a2c22" stroke-width="2"/>
+                  <path d="M588 640 C578 604 552 578 514 566 C536 600 544 622 540 640 Z" fill="#3d6650" stroke="#4a2c22" stroke-width="2"/>
+                  <path d="M584 622 C598 626 610 626 620 616" stroke="#e9bf62" stroke-width="3" fill="none" stroke-linecap="round" opacity=".6"/>
+                  <circle cx="70" cy="598" r="6" fill="#e9bf62" stroke="#4a2c22" stroke-width="1.5"/>
+                  <circle cx="558" cy="592" r="5" fill="#c98374" stroke="#4a2c22" stroke-width="1.5"/>
+                </g>
+              </svg>
+          </div>
+          <div class="stage-controls">
+            <div class="control-note"><span class="brad-demo"></span><span>Grab the <b>paper sun</b> — the compiled two-bone solver bends elbow and wrist</span></div>
+            <button class="reset-btn" id="hero-replay" type="button">Replay clip</button>
+          </div>
+          <div class="stage-ribbon">
+            <span class="liveline"><span class="live-dot" id="hero-dot"></span><span>mode <b id="hero-mode">clip</b></span></span>
+            <span>wrist <b id="hero-wrist">—</b></span>
           </div>
         </div>
         <div class="stage-note">
-          <span>Drag the pinwheel to take over with two-bone IK.</span>
-          <span>engine: engine/moonskel.js</span>
-        </div>
-        <div class="frames" id="hero-frames" aria-label="Five sampled frames of the wave clip"></div>
-      </div>
-    </section>
-
-    <section class="sec">
-      <div class="wrap">
-        <div class="sec-head">
-          <div>
-            <div class="kicker">Inside the folder</div>
-            <h2>Six packages, cut to <em>one fit.</em></h2>
-          </div>
-          <p>Each plate is a package of the module. The root package re-exports the common calls; the rest split contracts, sampling, solvers, 2D bones and proof laws.</p>
-        </div>
-        <div class="plates">
-          <article class="plate">
-            <div class="plate-top"><span>Entry</span>
-              <svg class="plate-icon" viewBox="0 0 42 42" aria-hidden="true"><path d="M8 30 C8 22 14 16 21 16 C28 16 34 22 34 30" fill="none" stroke="#b04f2f" stroke-width="6" stroke-linecap="round"/><path d="M21 16 V10 M21 34 v-6" stroke="#4a2c22" stroke-width="3" stroke-linecap="round"/><circle cx="21" cy="24" r="5" fill="#e9bf62" stroke="#4a2c22" stroke-width="2"/></svg>
-            </div>
-            <h3><code>moonskel</code></h3>
-            <p>Four entry points that tie the packages together: solve IK with any solver, run forward kinematics, skin a vertex and solve a planar two-bone arm.</p>
-            <ul class="refs"><li><a href="api.html#pkg-moonskel">API ↗</a></li><li><a href="guide.html#step-5">Guide: reach</a></li></ul>
-          </article>
-          <article class="plate">
-            <div class="plate-top"><span>Contracts</span>
-              <svg class="plate-icon" viewBox="0 0 42 42" aria-hidden="true"><path d="M7 32 L16 18 L25 27 L35 11" fill="none" stroke="#4a2c22" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7" cy="32" r="4" fill="#b04f2f" stroke="#4a2c22" stroke-width="2"/><circle cx="16" cy="18" r="4" fill="#e9bf62" stroke="#4a2c22" stroke-width="2"/><circle cx="25" cy="27" r="4" fill="#2f7c80" stroke="#4a2c22" stroke-width="2"/><circle cx="35" cy="11" r="4" fill="#fbf6ea" stroke="#4a2c22" stroke-width="2"/></svg>
-            </div>
-            <h3><code>spec</code></h3>
-            <p>Bones, skeletons, keyframes, clips, poses and transforms, plus the open <code>IkSolver</code> trait every chain solver implements.</p>
-            <ul class="refs"><li><a href="api.html#pkg-spec">API ↗</a></li><li><a href="guide.html#step-1">Guide: bones</a></li></ul>
-          </article>
-          <article class="plate">
-            <div class="plate-top"><span>Sampling</span>
-              <svg class="plate-icon" viewBox="0 0 42 42" aria-hidden="true"><path d="M8 14 C16 4 30 6 34 15" fill="none" stroke="#2f7c80" stroke-width="6" stroke-linecap="round"/><path d="M34 28 C26 38 12 36 8 27" fill="none" stroke="#b04f2f" stroke-width="6" stroke-linecap="round"/><circle cx="21" cy="21" r="4.4" fill="#e9bf62" stroke="#4a2c22" stroke-width="2"/></svg>
-            </div>
-            <h3><code>sample</code></h3>
-            <p>Quaternion SLERP, clip sampling, pose blending, dual-quaternion skinning and a small <code>AnimStateMachine</code> for cross-fades.</p>
-            <ul class="refs"><li><a href="api.html#pkg-sample">API ↗</a></li><li><a href="guide.html#step-2">Guide: clips</a></li></ul>
-          </article>
-          <article class="plate">
-            <div class="plate-top"><span>Solvers</span>
-              <svg class="plate-icon" viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="14" fill="none" stroke="#4a2c22" stroke-width="2.4" stroke-dasharray="3 4"/><path d="M21 21 L31 12" stroke="#b04f2f" stroke-width="4.4" stroke-linecap="round"/><path d="M25 22 L34 22 M29 17 L29 27" stroke="#4a2c22" stroke-width="2.4" stroke-linecap="round"/><circle cx="21" cy="21" r="3.4" fill="#e9bf62" stroke="#4a2c22" stroke-width="2"/></svg>
-            </div>
-            <h3><code>ik</code></h3>
-            <p>Analytical two-bone IK for a root, lengths and target, plus FABRIK and CCD for longer chains with a tolerance preset on each solver.</p>
-            <ul class="refs"><li><a href="api.html#pkg-ik">API ↗</a></li><li><a href="guide.html#step-5">Guide: reach</a></li></ul>
-          </article>
-          <article class="plate">
-            <div class="plate-top"><span>Planar</span>
-              <svg class="plate-icon" viewBox="0 0 42 42" aria-hidden="true"><path d="M8 8 V34 H36" fill="none" stroke="#4a2c22" stroke-width="2.4" stroke-linecap="round"/><path d="M12 30 L24 14 L34 22" fill="none" stroke="#2f7c80" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="14" r="3.6" fill="#e9bf62" stroke="#4a2c22" stroke-width="2"/></svg>
-            </div>
-            <h3><code>d2</code></h3>
-            <p>Planar bones for 2D rigs: <code>Bone2D</code>, forward kinematics with <code>fk_2d</code>, and a two-bone solver rooted at the origin.</p>
-            <ul class="refs"><li><a href="api.html#pkg-d2">API ↗</a></li><li><a href="guide.html#step-6">Guide: 2D bones</a></li></ul>
-          </article>
-          <article class="plate">
-            <div class="plate-top"><span>Proofs</span>
-              <svg class="plate-icon" viewBox="0 0 42 42" aria-hidden="true"><path d="M11 7 H29 L33 11 V35 H11 Z" fill="#f6ead2" stroke="#4a2c22" stroke-width="2.4" stroke-linejoin="round"/><path d="M15 22 l4 4 l8 -9" fill="none" stroke="#b04f2f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 12 H26" stroke="#4a2c22" stroke-width="2.4" stroke-linecap="round"/></svg>
-            </div>
-            <h3><code>laws</code></h3>
-            <p>Five executable proof laws: parent-before-child ordering, clamped blend weights, reach bounds, positive bone counts and chain length.</p>
-            <ul class="refs"><li><a href="api.html#pkg-laws">API ↗</a></li></ul>
-          </article>
+          <span>Idle wave clip + two-bone IK computed by engine/moonskel.js</span>
+          <span>plate 01</span>
         </div>
       </div>
     </section>
 
-    <section class="sec">
+    <section class="sec" id="cast">
       <div class="wrap">
         <div class="sec-head">
           <div>
-            <div class="kicker">The whole trick</div>
-            <h2>Fold, blend, <em>reach.</em></h2>
+            <div class="kicker">Cut-out sheet 02 · Field plates</div>
+            <h2>Three paper plates, <em>each with its own bones.</em></h2>
           </div>
-          <p>Every pose in the book follows the same route: local transforms become a pose, a pose becomes world bones, and a world bone can bend paper or reach a target.</p>
+          <p>A squire's sword arm, a living tree, and a dorsal-view paper spider. Every card names its links and joint count honestly — grab any brass brad and only its rig bends.</p>
         </div>
-        <div class="steps">
-          <div class="step">
-            <span class="num">01 · SAMPLE</span>
-            <h3>Read the flip-book</h3>
-            <p><code>sample_clip</code> picks the two keyframes around the playhead for each bone and mixes them by SLERP.</p>
+                        <div class="cast-grid">
+          <article class="cast-card" data-rig="sword" data-chain="36,32,12,30" data-color="#d9a441" data-shoulder="130,152" data-restangles="-44,-96,-72,-42">
+            <div class="card-face">
+              <div class="card-top"><b>Card 01 · Weapon</b><span>Two-bone arm + grip + blade</span></div>
+              <div class="card-art">
+                <svg class="mini-rig" viewBox="0 0 240 266" role="img" aria-label="Paper character card: Mira the Squire with an interactive paper sword arm">
+                  <rect width="240" height="266" fill="#f1e3c8"/>
+                  <path d="M22 238 L22 122 C22 64 58 32 112 32 C166 32 202 64 202 122 L202 238 Z" fill="#e9bf62"/>
+                  <path d="M22 238 L22 122 C22 64 58 32 112 32 L112 238 Z" fill="#fbf6ea" fill-opacity=".22"/>
+                  <path d="M38 238 L38 124 C38 76 66 48 112 48 C158 48 186 76 186 124 L186 238 Z" fill="none" stroke="#4a2c22" stroke-opacity=".3" stroke-width="1.4" stroke-dasharray="2 6"/>
+                  <circle cx="172" cy="76" r="17" fill="#b04f2f" stroke="#4a2c22" stroke-width="1.8"/>
+                  <circle cx="172" cy="76" r="10" fill="none" stroke="#fbf6ea" stroke-opacity=".55" stroke-width="1.4" stroke-dasharray="2 4"/>
+                  <path d="M34 156 q9 -9 18 0 M36 168 q8 -7 16 0" stroke="#fbf6ea" stroke-width="2" fill="none" stroke-linecap="round" opacity=".75"/>
+                  <path d="M34 190 q8 -7 16 0" stroke="#4a2c22" stroke-width="1.5" fill="none" stroke-linecap="round" opacity=".35"/>
+                  <ellipse cx="104" cy="240" rx="62" ry="9" fill="#4a2c22" fill-opacity=".18"/>
+                  <g style="filter:drop-shadow(-1px -1px 0 rgba(251,246,234,.65)) drop-shadow(2px 3px 1.2px rgba(74,44,34,.4))">
+                    <!-- legs & socks & shoes -->
+                    <path d="M96 188 L92 212 L92 230" stroke="#4a2c22" stroke-width="15" stroke-linecap="round" fill="none"/>
+                    <path d="M96 188 L92 212 L92 230" stroke="#2f7c80" stroke-width="11" stroke-linecap="round" fill="none"/>
+                    <path d="M116 188 L121 210 L121 230" stroke="#4a2c22" stroke-width="15" stroke-linecap="round" fill="none"/>
+                    <path d="M116 188 L121 210 L121 230" stroke="#2f7c80" stroke-width="11" stroke-linecap="round" fill="none"/>
+                    <path d="M92 219 L92 232" stroke="#4a2c22" stroke-width="12" stroke-linecap="round"/>
+                    <path d="M92 219 L92 232" stroke="#fbf6ea" stroke-width="8" stroke-linecap="round"/>
+                    <path d="M121 219 L121 232" stroke="#4a2c22" stroke-width="12" stroke-linecap="round"/>
+                    <path d="M121 219 L121 232" stroke="#fbf6ea" stroke-width="8" stroke-linecap="round"/>
+                    <path d="M83 234 L100 234 L104 242 L80 242 Z" fill="#6b4a34" stroke="#4a2c22" stroke-width="1.8" stroke-linejoin="round"/>
+                    <path d="M112 234 L129 234 L133 242 L109 242 Z" fill="#6b4a34" stroke="#4a2c22" stroke-width="1.8" stroke-linejoin="round"/>
+                    <path d="M88 214 l8 0 M88 220 l8 0 M117 214 l8 0 M117 220 l8 0" stroke="#e9bf62" stroke-width="1.6" stroke-linecap="round"/>
+                    <!-- trousers -->
+                    <path d="M84 182 L128 182 L126 200 L114 200 L106 188 L98 200 L86 200 Z" fill="#2f7c80" stroke="#4a2c22" stroke-width="2" stroke-linejoin="round"/>
+                    <!-- coat -->
+                    <path d="M80 146 C84 137 95 133 106 133 C118 133 128 137 132 146 L135 186 C126 192 116 195 106 195 C96 195 87 192 78 186 Z" fill="#d9a441" stroke="#4a2c22" stroke-width="2.2" stroke-linejoin="round"/>
+                    <path d="M132 146 L135 186 C130 190 124 192 118 194 L120 140 C126 141 130 143 132 146 Z" fill="#bf8a30" fill-opacity=".75"/>
+                    <path d="M84 137 C90 133 98 131 106 131 L108 142 L88 148 Z" fill="#e6b453" fill-opacity=".7"/>
+                    <path d="M79 178 L134 177 L135 186 C126 192 86 192 78 186 Z" fill="#b04f2f" stroke="#4a2c22" stroke-width="1.7" stroke-linejoin="round"/>
+                    <path d="M84 183 L130 182" stroke="#fbf6ea" stroke-width="1.5" stroke-dasharray="2 4"/>
+                    <circle cx="106" cy="160" r="3.2" fill="#b04f2f" stroke="#4a2c22" stroke-width="1.3"/>
+                    <circle cx="106" cy="172" r="3.2" fill="#b04f2f" stroke="#4a2c22" stroke-width="1.3"/>
+                    <path d="M84 158 L96 159 L95 170 L83 169 Z" fill="#c08a2e" stroke="#4a2c22" stroke-width="1.5" stroke-linejoin="round"/>
+                    <path d="M116 159 L128 158 L129 169 L117 170 Z" fill="#c08a2e" stroke="#4a2c22" stroke-width="1.5" stroke-linejoin="round"/>
+                    <!-- scarf -->
+                    <path d="M91 134 C98 142 114 142 122 133 C125 138 122 146 114 148 C102 150 93 144 90 138 Z" fill="#2f7c80" stroke="#4a2c22" stroke-width="1.8" stroke-linejoin="round"/>
+                    <path d="M115 146 L122 158 L115 162 L109 149 Z" fill="#2f7c80" stroke="#4a2c22" stroke-width="1.6" stroke-linejoin="round"/>
+                    <!-- static left arm (shield hand) -->
+                    <path d="M85 147 L72 166 L79 182" stroke="#4a2c22" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                    <path d="M85 147 L72 166 L79 182" stroke="#d9a441" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                    <path d="M74 173 L83 170 L85 178 L76 181 Z" fill="#fbf6ea" stroke="#4a2c22" stroke-width="1.5" stroke-linejoin="round"/>
+                    <circle cx="82" cy="184" r="11" fill="#b04f2f" stroke="#4a2c22" stroke-width="2"/>
+                    <circle cx="82" cy="184" r="6.4" fill="#e9bf62" stroke="#4a2c22" stroke-width="1.4"/>
+                    <circle cx="82" cy="184" r="2.2" fill="#4a2c22"/>
+                    <!-- neck & head -->
+                    <rect x="100" y="122" width="12" height="13" rx="4.5" fill="#e8b790" stroke="#4a2c22" stroke-width="1.7"/>
+                    <circle cx="104" cy="103" r="22" fill="#f2c9a0" stroke="#4a2c22" stroke-width="2.2"/>
+                    <circle cx="84" cy="106" r="4.6" fill="#f2c9a0" stroke="#4a2c22" stroke-width="1.6"/>
+                    <circle cx="124" cy="106" r="4.6" fill="#f2c9a0" stroke="#4a2c22" stroke-width="1.6"/>
+                    <path d="M82 104 C82 84 96 76 110 78 C122 80 128 90 126 104 C120 94 108 90 96 92 C90 94 85 98 82 104 Z" fill="#2d3e4f" stroke="#4a2c22" stroke-width="2" stroke-linejoin="round"/>
+                    <circle cx="90" cy="83" r="9" fill="#2d3e4f" stroke="#4a2c22" stroke-width="1.8"/>
+                    <ellipse cx="97" cy="106" rx="2.7" ry="3.4" fill="#2d3e4f"/><circle cx="97.8" cy="104.8" r="0.9" fill="#fbf6ea"/>
+                    <ellipse cx="112" cy="106" rx="2.7" ry="3.4" fill="#2d3e4f"/><circle cx="112.8" cy="104.8" r="0.9" fill="#fbf6ea"/>
+                    <path d="M91 99 q5 -3 10 -1 M108 98 q5 -2 10 1" stroke="#2d3e4f" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+                    <path d="M99 114 q5 5 11 1" stroke="#4a2c22" stroke-width="1.9" stroke-linecap="round" fill="none"/>
+                    <circle cx="91" cy="113" r="4" fill="#c98374" fill-opacity=".65"/><circle cx="117" cy="112" r="3.6" fill="#c98374" fill-opacity=".65"/>
+                    <!-- beret -->
+                    <path d="M80 92 C78 74 94 64 112 65 C130 66 140 78 137 92 C132 100 116 101 104 100 C94 99 84 98 80 92 Z" fill="#b04f2f" stroke="#4a2c22" stroke-width="2.1" stroke-linejoin="round"/>
+                    <path d="M85 92 C96 98 122 97 135 88" stroke="#fbf6ea" stroke-opacity=".45" stroke-width="1.7" fill="none" stroke-linecap="round"/>
+                    <circle cx="110" cy="65" r="3.6" fill="#d9a441" stroke="#4a2c22" stroke-width="1.4"/>
+                    <path d="M128 74 C136 62 148 58 154 62 C151 72 141 80 131 79 Z" fill="#2f7c80" stroke="#4a2c22" stroke-width="1.7" stroke-linejoin="round"/>
+                  </g>
+                  <g class="mini-chain"></g>
+                  <g class="mini-handles"></g>
+                  <text x="14" y="18" font-family="DM Mono, monospace" font-size="8.5" fill="#4a2c22" fill-opacity=".62" letter-spacing="1">PLATE A · ARM 2 + GRIP + BLADE</text>
+                </svg>
+              </div>
+              <div class="card-title"><h3>Mira the Squire</h3><span>Card 01</span></div>
+              <p class="card-copy">A real two-bone arm (upper 36, forearm 32), a 12-unit grip, and a 30-unit paper blade: four linked cards. Drag the elbow, hilt or sword tip to swing.</p>
+              <div class="card-foot"><span class="drag">Drag elbow / hilt / tip</span><span>err <b>0.00 px</b></span></div>
+            </div>
+          </article>
+
+          <article class="cast-card" data-rig="tree">
+            <div class="card-face">
+              <div class="card-top"><b>Card 02 · Flora</b><span>Three branch chains · 9 joints</span></div>
+              <div class="card-art">
+                <svg class="mini-rig" viewBox="0 0 240 266" role="img" aria-label="Paper card: Olive the Whispering Tree with three draggable branch chains">
+                  <rect width="240" height="266" fill="#eef0e2"/>
+                  <path d="M22 238 L22 122 C22 64 58 32 112 32 C166 32 202 64 202 122 L202 238 Z" fill="#6f8c5e"/>
+                  <path d="M22 238 L22 122 C22 64 58 32 112 32 L112 238 Z" fill="#fbf6ea" fill-opacity=".12"/>
+                  <path d="M38 238 L38 124 C38 76 66 48 112 48 C158 48 186 76 186 124 L186 238 Z" fill="none" stroke="#4a2c22" stroke-opacity=".3" stroke-width="1.4" stroke-dasharray="2 6"/>
+                  <circle cx="174" cy="74" r="16" fill="#e9bf62" stroke="#4a2c22" stroke-width="1.8"/>
+                  <path d="M174 50 V98 M150 74 H198 M157 59 L191 89 M191 59 L157 89" stroke="#d9a441" stroke-width="2.6" stroke-linecap="round" opacity=".9"/>
+                  <path d="M36 156 q9 -9 18 0 M38 168 q8 -7 16 0" stroke="#fbf6ea" stroke-width="2" fill="none" stroke-linecap="round" opacity=".7"/>
+                  <ellipse cx="120" cy="238" rx="66" ry="9" fill="#4a2c22" fill-opacity=".18"/>
+                  <!-- static trunk -->
+                  <g style="filter:drop-shadow(-1px -1px 0 rgba(251,246,234,.6)) drop-shadow(2px 3px 1.2px rgba(74,44,34,.4))">
+                    <path d="M104 238 C108 216 110 196 109 174 L107 150 L133 150 L131 174 C131 196 134 216 140 238 Z" fill="#8a5a34" stroke="#4a2c22" stroke-width="2.2" stroke-linejoin="round"/>
+                    <path d="M104 238 C98 240 91 241 85 239 M140 238 C146 240 152 241 158 239" stroke="#8a5a34" stroke-width="9" stroke-linecap="round" fill="none"/>
+                    <path d="M104 238 C98 240 91 241 85 239 M140 238 C146 240 152 241 158 239" stroke="#4a2c22" stroke-width="2" stroke-linecap="round" fill="none" opacity=".55"/>
+                    <path d="M115 226 l0 6 M124 218 l0 6 M118 200 l0 8 M125 184 l0 6 M116 166 l0 6" stroke="#fbf6ea" stroke-opacity=".42" stroke-width="1.8" stroke-linecap="round"/>
+                    <ellipse cx="121" cy="194" rx="5.5" ry="8" fill="#6e441f" stroke="#4a2c22" stroke-width="1.5"/>
+                    <ellipse cx="121" cy="194" rx="2.4" ry="4" fill="#a36f42" stroke="#4a2c22" stroke-width="1"/>
+                    <path d="M104 230 C96 226 90 218 88 210 C98 214 104 220 108 226 Z" fill="#6f9b54" stroke="#4a2c22" stroke-width="1.6" stroke-linejoin="round"/>
+                    <path d="M138 230 C146 226 152 218 154 210 C144 214 138 220 134 226 Z" fill="#6f9b54" stroke="#4a2c22" stroke-width="1.6" stroke-linejoin="round"/>
+                    <!-- little flowers at the foot -->
+                    <g>
+                      <path d="M86 236 q-2 -10 2 -16" stroke="#415f35" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+                      <circle cx="88" cy="217" r="4.4" fill="#fbf6ea" stroke="#4a2c22" stroke-width="1.3"/>
+                      <circle cx="88" cy="217" r="1.8" fill="#d9a441"/>
+                      <path d="M157 236 q2 -9 -1 -14" stroke="#415f35" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+                      <circle cx="156" cy="219" r="4" fill="#c98374" stroke="#4a2c22" stroke-width="1.3"/>
+                      <circle cx="156" cy="219" r="1.6" fill="#e9bf62"/>
+                    </g>
+                  </g>
+                  <g class="mini-tree"></g>
+                  <g class="mini-handles"></g>
+                  <text x="14" y="18" font-family="DM Mono, monospace" font-size="8.5" fill="#4a2c22" fill-opacity=".62" letter-spacing="1">PLATE B · TRUNK + 3×3 BRANCH BONES</text>
+                </svg>
+              </div>
+              <div class="card-title"><h3>Olive the Whispering Tree</h3><span>Card 02</span></div>
+              <p class="card-copy">One kraft trunk fixed to the page, three paper branches of three bones each. Drag any branch brad and that limb bends through its own joints.</p>
+              <div class="card-foot"><span class="drag">Drag any branch brad</span><span>err <b>0.00 px</b></span></div>
+            </div>
+          </article>
+
+          <article class="cast-card" data-rig="spider">
+            <div class="card-face">
+              <div class="card-top"><b>Card 03 · Creature</b><span>Eight 2-bone legs · 16 joints</span></div>
+              <div class="card-art">
+                <svg class="mini-rig" viewBox="0 0 240 266" role="img" aria-label="Paper card: the Web-Spinner paper spider seen from above, abdomen and eight draggable two-bone legs">
+                  <defs>
+                    <clipPath id="spider-arch-clip">
+                      <path d="M24 238 L24 122 C24 65 59 34 112 34 C165 34 200 65 200 122 L200 238 Z"/>
+                    </clipPath>
+                  </defs>
+                  <rect width="240" height="266" fill="#efe4ea"/>
+                  <path d="M22 238 L22 122 C22 64 58 32 112 32 C166 32 202 64 202 122 L202 238 Z" fill="#9b7fa0"/>
+                  <path d="M22 238 L22 122 C22 64 58 32 112 32 L112 238 Z" fill="#fbf6ea" fill-opacity=".1"/>
+                  <path d="M38 238 L38 124 C38 76 66 48 112 48 C158 48 186 76 186 124 L186 238 Z" fill="none" stroke="#fbf6ea" stroke-opacity=".35" stroke-width="1.4" stroke-dasharray="2 6"/>
+                  <!-- moon & stars -->
+                  <circle cx="172" cy="70" r="15" fill="#fbf6ea"/>
+                  <circle cx="178" cy="66" r="12.4" fill="#9b7fa0"/>
+                  <path d="M44 88 l2.2 5 5.2 .6 -3.8 3.6 1.1 5.4 -4.7 -2.8 -4.6 2.8 1.1 -5.4 -3.9 -3.6 5.2 -.6 Z" fill="#e9bf62"/>
+                  <circle cx="70" cy="58" r="1.9" fill="#fbf6ea"/><circle cx="154" cy="54" r="1.7" fill="#fbf6ea"/><circle cx="52" cy="142" r="1.7" fill="#e9bf62"/><circle cx="188" cy="128" r="1.6" fill="#fbf6ea"/>
+                  <!-- orb web, sagging silk between ten spokes -->
+                  <g clip-path="url(#spider-arch-clip)" stroke="#fbf6ea" stroke-opacity=".36" stroke-width="1.15" fill="none" stroke-linecap="round">
+                    <path d="M120 128 L54.2 90 M120 128 L87.9 59.1 M120 128 L133.2 53.2 M120 128 L173.7 74.3 M120 128 L194.3 112.2 M120 128 L189.4 158.9 M120 128 L160.3 192.5 M120 128 L117.3 204 M120 128 L73.2 187.9 M120 128 L46.9 148.9" stroke-opacity=".3"/>
+                    <path d="M94 113 Q102.6 109 107.3 100.8 Q116.6 102.5 125.2 98.5 Q131.9 105.2 141.2 106.8 Q142.8 115.6 149.3 121.8 Q145.5 130.7 147.4 140.2 Q139.5 144.9 135.9 153.4 Q126.7 152.9 119 158 Q111.2 152.1 101.5 151.6 Q98.7 142.4 91.2 136.3 Q95.3 125 94 113 Z"/>
+                    <path d="M73.2 101 Q88.7 93.8 97.2 79.1 Q114 82 129.4 74.8 Q141.4 86.9 158.2 89.8 Q161 105.8 172.8 116.8 Q166 132.8 169.3 150 Q155.1 158.5 148.6 173.8 Q132 172.9 118.1 182 Q104.2 171.4 86.8 170.6 Q81.7 153.8 68.1 142.9 Q75.6 122.5 73.2 101 Z"/>
+                    <path d="M54.2 90 Q75.9 79.9 87.9 59.1 Q111.5 63.3 133.2 53.2 Q150.1 70.1 173.7 74.3 Q177.6 96.7 194.3 112.2 Q184.7 134.8 189.4 158.9 Q169.4 170.9 160.3 192.5 Q136.9 191.2 117.3 204 Q97.8 189.1 73.2 187.9 Q66.1 164.4 46.9 148.9 Q57.5 120.3 54.2 90 Z" stroke-opacity=".3"/>
+                  </g>
+                  <!-- twig & shadow at the foot of the plate -->
+                  <ellipse cx="120" cy="226" rx="66" ry="7" fill="#4a2c22" fill-opacity=".18"/>
+                  <g style="filter:drop-shadow(-1px -1px 0 rgba(251,246,234,.5)) drop-shadow(2px 3px 1.1px rgba(74,44,34,.32))">
+                    <path d="M38 224 C78 214 160 214 202 224" stroke="#4a2c22" stroke-width="10" stroke-linecap="round" fill="none"/>
+                    <path d="M38 224 C78 214 160 214 202 224" stroke="#8a5a34" stroke-width="6.4" stroke-linecap="round" fill="none"/>
+                    <path d="M56 222 C50 216 44 214 36 212 C42 220 48 224 56 225 Z" fill="#6f9b54" stroke="#4a2c22" stroke-width="1.5" stroke-linejoin="round"/>
+                    <path d="M186 222 C192 216 198 214 206 212 C200 220 194 224 186 225 Z" fill="#6f9b54" stroke="#4a2c22" stroke-width="1.5" stroke-linejoin="round"/>
+                  </g>
+                  <!-- eight two-bone legs radiating from the cephalothorax -->
+                  <g class="mini-legs"></g>
+                  <!-- dorsal body: abdomen, pedicel, cephalothorax, pedipalps -->
+                  <g style="filter:drop-shadow(-1px -1px 0 rgba(251,246,234,.55)) drop-shadow(2px 3px 1.3px rgba(45,24,12,.42))">
+                    <!-- spinnerets peek past the abdomen tip -->
+                    <path d="M115 192 C114 197 112 199 110 200 M125 192 C126 197 128 199 130 200" stroke="#4a2c22" stroke-width="4.4" stroke-linecap="round" fill="none"/>
+                    <path d="M115 192 C114 197 112 199 110 200 M125 192 C126 197 128 199 130 200" stroke="#8a5a34" stroke-width="2" stroke-linecap="round" fill="none"/>
+                    <!-- abdomen -->
+                    <path d="M120 132 C138 132 150 144 150 162 C150 181 137 195 120 195 C103 195 90 181 90 162 C90 144 102 132 120 132 Z" fill="#dcab68" stroke="#4a2c22" stroke-width="2.2" stroke-linejoin="round"/>
+                    <!-- mottled flank swaths, like the speckled sides of a crab spider -->
+                    <path d="M93 155 C98 146 107 143 113 147 C107 150 101 155 99 164 C97 175 102 183 110 187 C100 187 91 173 93 155 Z" fill="#b9743a" opacity=".58"/>
+                    <path d="M147 155 C142 146 133 143 127 147 C133 150 139 155 141 164 C143 175 138 183 130 187 C140 187 149 173 147 155 Z" fill="#b9743a" opacity=".58"/>
+                    <path d="M96 170 C99 164 104 166 105 172 C103 178 98 180 95 176 Z" fill="#9a5c33" opacity=".5"/>
+                    <path d="M144 170 C141 164 136 166 135 172 C137 178 142 180 145 176 Z" fill="#9a5c33" opacity=".5"/>
+                    <!-- central folium: a cardstock leaf with pale chevrons -->
+                    <path d="M120 138 C129 146 137 157 136 170 C135 183 127 192 120 194 C113 192 105 183 104 170 C103 157 111 146 120 138 Z" fill="#9a5c33" opacity=".8" stroke="#4a2c22" stroke-opacity=".42" stroke-width="1.1" stroke-linejoin="round"/>
+                    <path d="M109 158 L120 152 L131 158 M107 171 L120 165 L133 171 M112 184 L120 179 L128 184" fill="none" stroke="#f3e2be" stroke-opacity=".66" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M120 139 L120 151" fill="none" stroke="#f3e2be" stroke-opacity=".5" stroke-width="1.7" stroke-linecap="round"/>
+                    <!-- tiny freckles on the flanks -->
+                    <circle cx="100" cy="148" r="1.3" fill="#f3e2be"/><circle cx="140" cy="148" r="1.3" fill="#f3e2be"/><circle cx="97" cy="166" r="1.2" fill="#f3e2be"/><circle cx="143" cy="166" r="1.2" fill="#f3e2be"/>
+                    <circle cx="101" cy="183" r="1.2" fill="#f3e2be"/><circle cx="139" cy="183" r="1.2" fill="#f3e2be"/>
+                    <!-- cut-paper sheen -->
+                    <path d="M96 157 C99 145 108 137 120 134" fill="none" stroke="#fbf6ea" stroke-opacity=".6" stroke-width="2.2" stroke-linecap="round"/>
+                    <!-- pedicel -->
+                    <path d="M114 131 L126 131 L127 140 L113 140 Z" fill="#7a4a2a" stroke="#4a2c22" stroke-width="1.8" stroke-linejoin="round"/>
+                    <!-- chelicerae nubs at the prow -->
+                    <ellipse cx="116" cy="105" rx="3.2" ry="4" fill="#7a4a2a" stroke="#4a2c22" stroke-width="1.5"/>
+                    <ellipse cx="124" cy="105" rx="3.2" ry="4" fill="#7a4a2a" stroke="#4a2c22" stroke-width="1.5"/>
+                    <!-- pedipalps -->
+                    <g stroke-linecap="round" fill="none">
+                      <path d="M110 112 C104 108 100 104 98 99" stroke="#4a2c22" stroke-width="7.6"/>
+                      <path d="M110 112 C104 108 100 104 98 99" stroke="#c98a46" stroke-width="4.4"/>
+                      <path d="M130 112 C136 108 140 104 142 99" stroke="#4a2c22" stroke-width="7.6"/>
+                      <path d="M130 112 C136 108 140 104 142 99" stroke="#c98a46" stroke-width="4.4"/>
+                    </g>
+                    <circle cx="97" cy="97" r="2.8" fill="#f3e2be" stroke="#4a2c22" stroke-width="1.3"/>
+                    <circle cx="143" cy="97" r="2.8" fill="#f3e2be" stroke="#4a2c22" stroke-width="1.3"/>
+                    <!-- cephalothorax, the dorsal shield -->
+                    <path d="M120 103 C132 103 139 111 139 121 C139 131 131 138 120 138 C109 138 101 131 101 121 C101 111 108 103 120 103 Z" fill="#c98a46" stroke="#4a2c22" stroke-width="2.2" stroke-linejoin="round"/>
+                    <!-- thoracic markings -->
+                    <path d="M109 110 C105 116 104 125 108 133 M131 110 C135 116 136 125 132 133" fill="none" stroke="#8a5229" stroke-width="3.4" stroke-linecap="round" opacity=".8"/>
+                    <path d="M120 108 L120 134" fill="none" stroke="#f6e6c4" stroke-opacity=".68" stroke-width="3" stroke-linecap="round"/>
+                    <path d="M112 128 C115 132 125 132 128 128" fill="none" stroke="#f6e6c4" stroke-opacity=".42" stroke-width="1.8" stroke-linecap="round"/>
+                    <!-- eye mound: four tiny eyes along the front edge, not a cartoon face -->
+                    <ellipse cx="120" cy="107.6" rx="6.4" ry="2.4" fill="#4a2c22" opacity=".82"/>
+                    <circle cx="116.6" cy="107.4" r="1" fill="#fbf6ea"/><circle cx="119.2" cy="106.7" r=".9" fill="#fbf6ea"/><circle cx="120.8" cy="106.7" r=".9" fill="#fbf6ea"/><circle cx="123.4" cy="107.4" r="1" fill="#fbf6ea"/>
+                    <!-- sheen on the shield -->
+                    <path d="M106 114 C108 109 113 106 118 105.6" fill="none" stroke="#fbf6ea" stroke-opacity=".48" stroke-width="1.9" stroke-linecap="round"/>
+                  </g>
+                  <g class="mini-handles"></g>
+                  <text x="14" y="18" font-family="DM Mono, monospace" font-size="8.5" fill="#4a2c22" fill-opacity=".62" letter-spacing="1">PLATE C · DORSAL · 8 LEGS × 2 BONES</text>
+                </svg>
+              </div>
+              <div class="card-title"><h3>The Web-Spinner</h3><span>Card 03</span></div>
+              <p class="card-copy">A cardstock spider seen from above: mottled abdomen, amber dorsal shield, two pedipalps, and eight banded two-bone legs — sixteen joints in all. Drag any knee or foot brad and only that leg folds.</p>
+              <div class="card-foot"><span class="drag">Drag any leg brad</span><span>err <b>0.00 px</b></span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="spreads">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <div class="kicker">Turn the page · Spread 03</div>
+            <h2>Four spreads inside <em>one book.</em></h2>
           </div>
-          <div class="step">
-            <span class="num">02 · BLEND</span>
-            <h3>Weight two poses</h3>
-            <p><code>blend_poses</code> applies one weight to every local transform; <code>AnimStateMachine</code> feeds that weight over time.</p>
+          <p>Each package is a page that folds out on its own — and every plate below is solved live by the compiled engine. Pick a tab along the page edge and watch the layers rise.</p>
+        </div>
+        <div class="book2">
+                    <div class="spread-view">
+            <div class="spread-panel on" data-panel="spec" role="tabpanel">
+              <div class="spread-left">
+                <div class="act">Spread I · The cast</div>
+                <h3>spec <small>skeleton, clip, pose, contract</small></h3>
+                <p>Bones carry a parent index and a local bind transform. Clips hold keyframes; poses hold local transforms. The open <code>IkSolver</code> trait invites any solver to pull the strings — drag inside the plate and the compiled CCD solver folds this four-joint chain.</p>
+                <div class="chips"><code>Skeleton</code><code>Bone</code><code>Clip</code><code>Keyframe</code><code>Pose</code><code>IkSolver</code></div>
+              </div>
+              <div class="spread-right">
+                <svg id="sp-spec" viewBox="0 0 360 290" role="img" aria-label="Interactive paper skeleton chain: drag to pull the tip, solved by CCD">
+                  <g class="pop" style="--d:.02s">
+                    <path d="M46 252 L46 166 C46 96 104 52 176 52 C248 52 306 96 306 166 L306 252 Z" fill="#355d82" stroke="#4a2c22" stroke-width="2.2"/>
+                    <path d="M70 252 L70 170 C70 110 116 74 176 74 C236 74 282 110 282 170 L282 252 Z" fill="none" stroke="#e9bf62" stroke-width="1.6" stroke-dasharray="2 7"/>
+                    <path d="M46 252 L46 166 C46 96 104 52 176 52 L176 252 Z" fill="#ffffff" fill-opacity=".06"/>
+                  </g>
+                  <g id="sp-spec-chain"></g>
+                  <g id="sp-spec-handles"></g>
+                </svg>
+                <div class="demo-bar">
+                  <span class="demo-hint"><i class="pin"></i>Drag anywhere — CCD reaches for the pointer and every bone keeps its length</span>
+                  <span class="demo-readout" id="sp-spec-readout">tip —</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="spread-panel" data-panel="sample" role="tabpanel" hidden>
+              <div class="spread-left">
+                <div class="act">Spread II · The choreography</div>
+                <h3>sample <small>time, blend, skin</small></h3>
+                <p>Sample a clip at any time with quaternion SLERP, blend two poses, run forward kinematics down the hierarchy, and export vertices through dual-quaternion skinning. A blend state machine handles the transitions.</p>
+                <div class="chips"><code>sample_clip</code><code>slerp</code><code>blend_poses</code><code>forward_kinematics</code><code>AnimStateMachine</code></div>
+              </div>
+              <div class="spread-right">
+                <svg id="sp-sample" viewBox="0 0 360 290" role="img" aria-label="Interactive wave clip plate: ghosts of both keyframes and a chain sampled by the engine">
+                  <g class="pop" style="--d:.02s">
+                    <path d="M46 252 L46 166 C46 96 104 52 176 52 C248 52 306 96 306 166 L306 252 Z" fill="#2f7c80" stroke="#4a2c22" stroke-width="2.2"/>
+                    <path d="M70 252 L70 170 C70 110 116 74 176 74 C236 74 282 110 282 170 L282 252 Z" fill="none" stroke="#e9bf62" stroke-width="1.6" stroke-dasharray="2 7"/>
+                    <path d="M46 252 L46 166 C46 96 104 52 176 52 L176 252 Z" fill="#ffffff" fill-opacity=".06"/>
+                    <circle cx="288" cy="94" r="24" fill="#e9bf62" stroke="#4a2c22" stroke-width="1.8"/>
+                    <circle cx="288" cy="94" r="14" fill="none" stroke="#b04f2f" stroke-width="1.5" stroke-dasharray="2 5"/>
+                  </g>
+                  <g id="sp-sample-ghosts"></g>
+                  <g id="sp-sample-chain"></g>
+                </svg>
+                <div class="demo-bar">
+                  <button type="button" class="mini-btn" id="sp-play" aria-pressed="false">Play</button>
+                  <input id="sp-time" class="paper-range" type="range" min="0" max="1000" value="0" step="1" aria-label="Sample time">
+                  <span class="demo-readout" id="sp-sample-readout">t = 0.00</span>
+                </div>
+                <div class="demo-bar sub">
+                  <span class="demo-hint"><i class="pin"></i>Scrub the paper strip — two keyframes blend by SLERP</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="spread-panel" data-panel="ik" role="tabpanel" hidden>
+              <div class="spread-left">
+                <div class="act">Spread III · The strings</div>
+                <h3>ik <small>two-bone, FABRIK, CCD</small></h3>
+                <p>An analytic two-bone solver, plus FABRIK and CCD chains, all behind one <code>IkSolver</code> interface. Swap the algorithm without touching the rig, the pose, or the target — every joint you see is read back from the compiled engine.</p>
+                <div class="chips"><code>solve_two_bone_ik</code><code>FabrikSolver</code><code>CcdSolver</code><code>solve_ik</code></div>
+              </div>
+              <div class="spread-right">
+                <svg id="sp-ik" viewBox="0 0 360 290" role="img" aria-label="Interactive IK arm: drag anywhere to pull the pinwheel target, solved by two-bone, FABRIK or CCD">
+                  <g class="pop" style="--d:.02s">
+                    <path d="M46 252 L46 166 C46 96 104 52 176 52 C248 52 306 96 306 166 L306 252 Z" fill="#2f7c80" stroke="#4a2c22" stroke-width="2.2"/>
+                    <path d="M70 252 L70 170 C70 110 116 74 176 74 C236 74 282 110 282 170 L282 252 Z" fill="none" stroke="#e9bf62" stroke-width="1.6" stroke-dasharray="2 7"/>
+                    <path d="M46 252 L46 166 C46 96 104 52 176 52 L176 252 Z" fill="#ffffff" fill-opacity=".06"/>
+                  </g>
+                  <g id="sp-ik-chain"></g>
+                </svg>
+                <div class="demo-bar">
+                  <div class="sp-tabs" role="group" aria-label="IK solver">
+                    <button type="button" data-iksolver="two" aria-pressed="true">Two-bone</button>
+                    <button type="button" data-iksolver="fabrik" aria-pressed="false">FABRIK</button>
+                    <button type="button" data-iksolver="ccd" aria-pressed="false">CCD</button>
+                  </div>
+                  <span class="demo-readout" id="sp-ik-readout">err 0.00 px</span>
+                </div>
+                <div class="demo-bar sub">
+                  <span class="demo-hint"><i class="pin"></i>Drag anywhere to pull the target — the compiled solver answers</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="spread-panel" data-panel="d2" role="tabpanel" hidden>
+              <div class="spread-left">
+                <div class="act">Spread IV · The flat page</div>
+                <h3>d2 <small>2D chains and planar two-bone IK</small></h3>
+                <p>Two-dimensional bones with a length and a local angle, 2D forward kinematics, and a closed-form planar two-bone solve that returns the joint and the end positions.</p>
+                <div class="chips"><code>Bone2D</code><code>fk_2d</code><code>two_bone_ik_2d</code></div>
+              </div>
+              <div class="spread-right">
+                <svg id="sp-d2" viewBox="0 0 360 290" role="img" aria-label="Interactive planar 2D two-bone solver on graph paper: drag the pinwheel">
+                  <g class="pop" style="--d:.02s">
+                    <rect x="36" y="44" width="288" height="210" rx="3" fill="#fbf6ea" stroke="#4a2c22" stroke-width="2"/>
+                    <g stroke="#4a2c22" stroke-opacity=".15" stroke-width="1">
+                      <path d="M36 104 H324 M36 144 H324 M36 184 H324 M36 224 H324 M76 44 V254 M116 44 V254 M156 44 V254 M196 44 V254 M236 44 V254 M276 44 V254"/>
+                    </g>
+                    <path d="M48 58 h14 M48 58 v14 M312 58 h-14 M312 58 v14 M48 240 h14 M48 240 v-14 M312 240 h-14 M312 240 v-14" stroke="#4a2c22" stroke-opacity=".45" stroke-width="1.4"/>
+                  </g>
+                  <g id="sp-d2-chain"></g>
+                </svg>
+                <div class="demo-bar">
+                  <span class="demo-hint"><i class="pin"></i>Drag the pinwheel — the planar two-bone solver answers at once</span>
+                  <span class="demo-readout" id="sp-d2-readout">θ1 0.0° · θ2 0.0°</span>
+                </div>
+              </div>
+            </div>
           </div>
-          <div class="step">
-            <span class="num">03 · POSE</span>
-            <h3>Reach and skin</h3>
-            <p><code>solve_ik</code> folds a chain toward a target; <code>dual_quat_skin_point</code> carries rest vertices along the world bone.</p>
+          <div class="spread-tabs" role="tablist" aria-label="Packages">
+            <button type="button" role="tab" aria-selected="true" data-tab="spec">I · spec <i>Cast</i></button>
+            <button type="button" role="tab" aria-selected="false" data-tab="sample">II · sample <i>Motion</i></button>
+            <button type="button" role="tab" aria-selected="false" data-tab="ik">III · ik <i>Strings</i></button>
+            <button type="button" role="tab" aria-selected="false" data-tab="d2">IV · d2 <i>Flat page</i></button>
           </div>
         </div>
-        <div class="code-card" style="margin-top:22px;max-width:760px">
+      </div>
+    </section>
+
+    <section class="sec" id="assembly">
+      <div class="wrap">
+        <div class="assembly">
+          <div class="steps">
+            <div class="kicker">Assembly notes · Spread 04</div>
+            <h2>Cut, fold, <em>solve.</em></h2>
+            <p>No runtime, no renderer, no glue. The module builds to every target — JavaScript, Wasm, Wasm-GC and native — so the same rig poses the page and runs in your app.</p>
+            <ol class="steps-list">
+              <li><b>01</b><span>Define a skeleton and a clip of keyframes<small>@spec.Skeleton · @spec.Clip</small></span></li>
+              <li><b>02</b><span>Sample any moment with quaternion SLERP<small>@sample.sample_clip(skel, clip, t)</small></span></li>
+              <li><b>03</b><span>Blend poses or transition between clips<small>@sample.blend_poses(a, b, w)</small></span></li>
+              <li><b>04</b><span>Skin vertices, or drag a joint and let IK solve<small>@moonskel.solve_ik(solver, joints, target)</small></span></li>
+            </ol>
+          </div>
+          <div class="instruction">
+            <div class="ins-head"><span>Instruction leaf · first rig</span><b>MoonBit</b></div>
+        <div class="code-card">
           <div class="code-bar"><span>first_rig.mbt</span><button class="copy" type="button" data-copy="code-first">Copy</button></div>
 <pre data-lang="mbt"><code id="code-first">test "fold the first rig" {
   let bones : Array[@spec.Bone] = [
@@ -345,19 +815,7 @@
         </div>
 <pre class="out" data-lang="text">arm at (4, 2)</pre>
         <div class="hint">The same snippet, with imports and more steps, is in the <a href="guide.html">guide</a>.</div>
-      </div>
-    </section>
-
-    <section class="sec">
-      <div class="wrap">
-        <div class="band">
-          <div>
-            <h2>Pin a bone. Pull a target.</h2>
-            <p>The lab runs the compiled library in your browser: drag the pinwheel through two-bone, FABRIK and CCD, then slide a blend weight and watch a skinned sleeve fold.</p>
-          </div>
-          <div class="actions">
-            <a class="btn" href="demo.html">Open the lab</a>
-            <a class="btn ghost" href="api.html">Browse the API</a>
+            <div class="ins-foot">Parts list · moonmath 0.4.1 · moonvec 0.2.2 · no third-party packages</div>
           </div>
         </div>
       </div>
@@ -383,148 +841,937 @@
 </div>
 
 <script type="module">
-import { ik_two_bone, sample_clip_worlds, arm_lengths } from "./engine/moonskel.js";
-import { limbSvg, armFromWorlds, localPoint, clampToDisc, bradSvg } from "./assets/paper.js";
+import { ik_two_bone, ik_chain, sample_clip_worlds, arm_lengths } from "./engine/moonskel.js";
+import { localPoint, clampToDisc, armFromWorlds, stripSvg, chainSvg, pinwheelSvg, bradSvg } from "./assets/paper.js";
 
 const [UPPER, FORE, HAND] = JSON.parse(arm_lengths());
-const S = { x: 352, y: 264 };
-const MAX_R = UPPER + FORE - 8;
-const svg = document.getElementById("hero-svg");
-const armG = document.getElementById("hero-arm");
-const target = document.getElementById("hero-target");
-const pin = document.getElementById("hero-pin");
-const modeEl = document.getElementById("hero-mode");
-const wristEl = document.getElementById("hero-wrist");
-const replayBtn = document.getElementById("hero-replay");
+const rad = (d) => (d * Math.PI) / 180;
+const deg = (r) => (r * 180) / Math.PI;
+const f1 = (v) => Number(v).toFixed(1);
+const f2 = (v) => Number(v).toFixed(2);
+const dist = (a, b) => Math.hypot(b.x - a.x, b.y - a.y);
+const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
 const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+/* ================= HERO · Mira, the paper dancer ================= */
+const fig = document.getElementById("figE");
+const handlesG = document.getElementById("handles");
+const sunG = document.getElementById("hero-sun");
+const targetG = document.getElementById("hero-target");
+const sunHit = document.getElementById("hero-sun-hit");
+const modeEl = document.getElementById("hero-mode");
+const wristEl = document.getElementById("hero-wrist");
+const dotEl = document.getElementById("hero-dot");
+const replayBtn = document.getElementById("hero-replay");
+
+const S = { x: 338, y: 308 };
+// the right arm as drawn; `angle` is the world direction of each bone at rest
+const ARM_BONES = [
+  { id: "bone-armUpperR", pivot: { x: 338, y: 308 }, angle: -52, len: UPPER },
+  { id: "bone-armLowerR", pivot: { x: 382.3, y: 251.3 }, angle: -112, len: FORE },
+  { id: "bone-handR", pivot: { x: 357.6, y: 190.1 }, angle: -128, len: HAND },
+].map((b) => ({ ...b, el: document.getElementById(b.id) }));
+const SUN_REST = { x: 404, y: 182 };
+const SUN_OFF = { x: SUN_REST.x - ARM_BONES[2].pivot.x, y: SUN_REST.y - ARM_BONES[2].pivot.y };
+const MAX_REACH = UPPER + FORE - 4;
+const MIN_REACH = 14;
+
+// brass brads pinned into the craft itself; the arm's three brads are redrawn with every engine pose
+const STATIC_BRADS = [
+  { x: 300, y: 384, r: 7.5 }, { x: 300, y: 300, r: 6.2 }, { x: 300, y: 188, r: 6.2 },
+  { x: 202.6, y: 345.1, r: 6.2 }, { x: 238.4, y: 398.2, r: 6.2 }, { x: 245.2, y: 419.1, r: 6.2 },
+  { x: 266.4, y: 461.3, r: 6.2 }, { x: 270.3, y: 535.2, r: 6.2 }, { x: 335.2, y: 463.1, r: 6.2 }, { x: 331.2, y: 539.0, r: 6.2 },
+];
+
+function heroBrad(p, r, active) {
+  return (
+    `<g class="brad-group${active ? " active" : ""}">` +
+    (active ? `<circle class="brad-ring" cx="${f1(p.x)}" cy="${f1(p.y)}" r="${f1(r + 6.5)}"/>` : "") +
+    `<circle cx="${f1(p.x)}" cy="${f1(p.y)}" r="${r}" fill="url(#e-brad)" stroke="#4a2c22" stroke-width="1.7"/>` +
+    `<circle cx="${f1(p.x - r * 0.3)}" cy="${f1(p.y - r * 0.32)}" r="${f1(r * 0.28)}" fill="#fbf6ea" fill-opacity=".85"/>` +
+    `<circle cx="${f1(p.x)}" cy="${f1(p.y)}" r="${f1(r * 0.24)}" fill="#4a2c22"/>` +
+    `</g>`
+  );
+}
+
 let running = !reduceMotion;
-let t0 = performance.now();
-let targetPos = { x: 452, y: 196 };
+let t0 = performance.now() - 2500; // open on the raised frame of the wave
 let dragging = false;
+let dragGrab = { x: 0, y: 0 };
+let sun = { ...SUN_REST };
 
-const fmt = (p) => `(${p.x.toFixed(1)}, ${p.y.toFixed(1)})`;
+function placeSun(p) {
+  sun = { x: p.x, y: p.y };
+  sunG.setAttribute("transform", `translate(${f1(p.x - SUN_REST.x)} ${f1(p.y - SUN_REST.y)})`);
+  targetG.setAttribute("transform", `translate(${f1(p.x)} ${f1(p.y)})`);
+}
 
-function setTarget(p) {
-  targetPos = p;
-  target.setAttribute("transform", `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})`);
+/** Rotates the three drawn arm groups to world bone angles (degrees) and re-pins their brads. */
+function poseArm(a1, a2, a3, active) {
+  const world = [a1, a2, a3];
+  ARM_BONES.forEach((b, i) => {
+    const d = world[i] - b.angle;
+    b.el.setAttribute("transform", `translate(${f2(b.pivot.x)} ${f2(b.pivot.y)}) rotate(${f2(d)}) translate(${-b.pivot.x} ${-b.pivot.y})`);
+  });
+  const elbow = { x: S.x + Math.cos(rad(a1)) * UPPER, y: S.y + Math.sin(rad(a1)) * UPPER };
+  const wrist = { x: elbow.x + Math.cos(rad(a2)) * FORE, y: elbow.y + Math.sin(rad(a2)) * FORE };
+  const fingers = { x: wrist.x + Math.cos(rad(a3)) * HAND, y: wrist.y + Math.sin(rad(a3)) * HAND };
+  let html = "";
+  for (const b of STATIC_BRADS) html += heroBrad(b, b.r, false);
+  html += heroBrad(elbow, 6.2, active === "elbow");
+  html += heroBrad(wrist, 6.2, active === "wrist" || active === "sun");
+  html += heroBrad(fingers, 6.0, active === "fingers");
+  handlesG.innerHTML = html;
 }
 
 function poseWithClip(now) {
-  const t = ((now - t0) / 1000 / 5) % 1;
+  const t = ((((now - t0) / 1000 / 5) % 1) + 1) % 1;
   const worlds = JSON.parse(sample_clip_worlds(t));
   const arm = armFromWorlds(worlds, HAND, S.x, S.y);
-  armG.innerHTML =
-    `<g filter="url(#cut)">` +
-    limbSvg(arm.pts, { widths: [23, 19], colors: ["#e9bf62", "#b04f2f"], hand: "glove", bradR: 6.4 }) +
-    `</g>`;
-  setTarget(arm.pts[2]);
-  pin.style.transform = "";
+  const [w1, w2, w3] = arm.angles.map(deg);
+  poseArm(w1, w2, w3, null);
+  placeSun({ x: arm.pts[2].x + SUN_OFF.x, y: arm.pts[2].y + SUN_OFF.y });
   modeEl.textContent = `clip t=${t.toFixed(2)}`;
-  wristEl.textContent = fmt(arm.pts[2]);
+  wristEl.textContent = `(${f1(arm.pts[2].x)}, ${f1(arm.pts[2].y)})`;
 }
 
-function poseWithIK() {
-  const dx = targetPos.x - S.x;
-  const dy = targetPos.y - S.y;
-  const [elbowRel, wristRel] = JSON.parse(ik_two_bone(UPPER, FORE, dx, dy));
+function clampWrist(t) {
+  const dx = t.x - S.x;
+  const dy = t.y - S.y;
+  const d = Math.hypot(dx, dy);
+  if (d < 1e-6) return { x: S.x + MIN_REACH, y: S.y };
+  const k = clamp(d, MIN_REACH, MAX_REACH) / d;
+  return { x: S.x + dx * k, y: S.y + dy * k };
+}
+
+function poseWithIk(wristTarget) {
+  const T = clampWrist(wristTarget);
+  const [elbowRel, wristRel] = JSON.parse(ik_two_bone(UPPER, FORE, T.x - S.x, T.y - S.y));
   const elbow = { x: S.x + elbowRel[0], y: S.y + elbowRel[1] };
   const wrist = { x: S.x + wristRel[0], y: S.y + wristRel[1] };
-  armG.innerHTML =
-    `<g filter="url(#cut)">` +
-    bradSvg(S.x, S.y, 7.6) +
-    limbSvg([S, elbow, wrist], { widths: [23, 19], colors: ["#e9bf62", "#b04f2f"], hand: "glove", bradR: 6.4 }) +
-    `</g>`;
-  setTarget(wrist);
-  const residual = Math.hypot(wrist.x - S.x - dx, wrist.y - S.y - dy);
+  const a1 = deg(Math.atan2(elbow.y - S.y, elbow.x - S.x));
+  const a2 = deg(Math.atan2(wrist.y - elbow.y, wrist.x - elbow.x));
+  const a3 = a2 + (ARM_BONES[2].angle - ARM_BONES[1].angle); // the wrist keeps its rest bend
+  poseArm(a1, a2, a3, "sun");
+  placeSun({ x: wrist.x + SUN_OFF.x, y: wrist.y + SUN_OFF.y });
+  const residual = dist(wrist, T);
   modeEl.textContent = residual > 0.05 ? `ik · clamped ${residual.toFixed(1)}` : "ik · two-bone";
-  wristEl.textContent = fmt(wrist);
-}
-
-function frame(now) {
-  if (running) poseWithClip(now);
-  requestAnimationFrame(frame);
+  wristEl.textContent = `(${f1(wrist.x)}, ${f1(wrist.y)})`;
 }
 
 function takeOver() {
   running = false;
-  poseWithIK();
+  dotEl.classList.add("on");
 }
 
-target.addEventListener("pointerdown", (e) => {
+sunHit.addEventListener("pointerdown", (e) => {
+  const p = localPoint(fig, e.clientX, e.clientY);
+  dragGrab = { x: p.x - sun.x, y: p.y - sun.y };
   dragging = true;
   takeOver();
-  try { svg.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ }
-  target.focus({ preventScroll: true });
+  try { fig.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ }
+  const wanted = { x: p.x - dragGrab.x, y: p.y - dragGrab.y };
+  poseWithIk({ x: wanted.x - SUN_OFF.x, y: wanted.y - SUN_OFF.y });
   e.preventDefault();
 });
 
-svg.addEventListener("pointermove", (e) => {
+fig.addEventListener("pointermove", (e) => {
   if (!dragging) return;
-  const p = localPoint(svg, e.clientX, e.clientY);
-  setTarget(clampToDisc(p, S.x, S.y, MAX_R));
-  poseWithIK();
+  const p = localPoint(fig, e.clientX, e.clientY);
+  const wanted = { x: p.x - dragGrab.x, y: p.y - dragGrab.y };
+  poseWithIk({ x: wanted.x - SUN_OFF.x, y: wanted.y - SUN_OFF.y });
 });
 
-const endDrag = (e) => {
+function endHeroDrag(e) {
   if (!dragging) return;
   dragging = false;
-  try { svg.releasePointerCapture(e.pointerId); } catch (err) { /* ignore */ }
-};
-svg.addEventListener("pointerup", endDrag);
-svg.addEventListener("pointercancel", endDrag);
-
-target.addEventListener("keydown", (e) => {
-  const step = e.shiftKey ? 12 : 6;
-  let dx = 0, dy = 0;
-  if (e.key === "ArrowLeft") dx = -step;
-  else if (e.key === "ArrowRight") dx = step;
-  else if (e.key === "ArrowUp") dy = -step;
-  else if (e.key === "ArrowDown") dy = step;
-  else return;
-  e.preventDefault();
-  takeOver();
-  setTarget(clampToDisc({ x: targetPos.x + dx, y: targetPos.y + dy }, S.x, S.y, MAX_R));
-  poseWithIK();
-});
+  dotEl.classList.remove("on");
+  try { fig.releasePointerCapture(e.pointerId); } catch (err) { /* ignore */ }
+}
+fig.addEventListener("pointerup", endHeroDrag);
+fig.addEventListener("pointercancel", endHeroDrag);
 
 replayBtn.addEventListener("click", () => {
+  dragging = false;
+  dotEl.classList.remove("on");
   if (reduceMotion) {
     running = false;
-    t0 = performance.now() - 5000; // showing the first frame of the clip
+    t0 = performance.now() - 2500;
     poseWithClip(performance.now());
     return;
   }
   running = true;
-  t0 = performance.now();
+  t0 = performance.now() - 2500;
 });
 
-// five sampled frames under the stage
-const framesEl = document.getElementById("hero-frames");
-const frameTimes = [0, 0.25, 0.5, 0.75, 1];
-frameTimes.forEach((t, i) => {
-  const worlds = JSON.parse(sample_clip_worlds(t));
-  const sc = 0.34;
-  const ox = 24, oy = 66;
-  const arm = armFromWorlds(worlds, HAND, ox, oy, sc);
-  const mini =
-    `<svg viewBox="0 0 128 112" role="img" aria-label="Paper arm sampled at t=${t}">` +
-    `<rect width="128" height="112" rx="2" fill="#f4e8cf"/>` +
-    `<path d="M8 96 H120" stroke="#4a2c22" stroke-opacity=".25" stroke-width="1.4" stroke-dasharray="3 5"/>` +
-    limbSvg(arm.pts, { widths: [8, 7, 5], colors: ["#e9bf62", "#b04f2f", "#2f7c80"], hand: "glove", bradR: 2.6 }) +
-    `</svg><b>t ${t.toFixed(2)}</b>`;
-  const fig = document.createElement("div");
-  fig.className = "frame";
-  fig.innerHTML = mini;
-  framesEl.appendChild(fig);
-});
-
-if (running) {
-  requestAnimationFrame(frame);
-} else {
-  t0 = performance.now() - 1000 * 5;
-  poseWithClip(performance.now());
+function heroFrame(now) {
+  if (running && !dragging) poseWithClip(now);
+  requestAnimationFrame(heroFrame);
 }
+if (reduceMotion) {
+  poseWithClip(performance.now());
+} else {
+  requestAnimationFrame(heroFrame);
+}
+
+/* ================= rigged flora: every tuft and flower bends through paper bones ================= */
+const floraBack = document.getElementById("flora-back");
+const floraFront = document.getElementById("flora-front");
+const FLORA = [
+  { layer: "back", x: 206, y: 520, h: 52, w: 10, lean: -8, color: "#5d8a45", phase: 0.2, blades: 3 },
+  { layer: "back", x: 418, y: 520, h: 50, w: 10, lean: 9, color: "#4f7f3a", phase: 1.4, blades: 3 },
+  { layer: "back", x: 164, y: 508, h: 40, w: 9, lean: -14, color: "#6f9b54", phase: 2.3, blades: 2, flower: true, petal: "#f6ead2", center: "#d9a441" },
+  { layer: "back", x: 466, y: 506, h: 38, w: 9, lean: 13, color: "#6f9b54", phase: 3.1, blades: 2, flower: true, petal: "#c98374", center: "#e9bf62" },
+  { layer: "back", x: 240, y: 518, h: 34, w: 8, lean: -6, color: "#5d8a45", phase: 4.0, blades: 2 },
+  { layer: "back", x: 382, y: 518, h: 32, w: 8, lean: 7, color: "#6f9b54", phase: 5.1, blades: 2 },
+  { layer: "front", x: 78, y: 596, h: 86, w: 15, lean: -12, color: "#2f6b52", phase: 0.7, blades: 3 },
+  { layer: "front", x: 548, y: 600, h: 88, w: 15, lean: 12, color: "#2f6b52", phase: 1.9, blades: 3 },
+  { layer: "front", x: 122, y: 618, h: 64, w: 13, lean: -20, color: "#3d7d5d", phase: 2.7, blades: 2, flower: true, petal: "#e9bf62", center: "#b04f2f" },
+  { layer: "front", x: 512, y: 618, h: 66, w: 13, lean: 17, color: "#3d7d5d", phase: 0.4, blades: 2, flower: true, petal: "#f6ead2", center: "#b04f2f" },
+];
+function bladeSvg(x, y, h, w, lean, phase, t, color) {
+  const frac = [0.42, 0.34, 0.24];
+  const pts = [{ x, y }];
+  for (let i = 0; i < 3; i++) {
+    const sway = Math.sin(t * 1.55 + phase + i * 0.55) * (4.6 + i * 2.6) + Math.sin(t * 0.62 + phase * 1.7) * 1.8;
+    const a = rad(-90 + lean * 0.3) + rad(lean * 0.28) * i + rad(sway) * (0.55 + 0.35 * i);
+    const prev = pts[i];
+    pts.push({ x: prev.x + Math.cos(a) * h * frac[i], y: prev.y + Math.sin(a) * h * frac[i] });
+  }
+  const left = [];
+  const right = [];
+  for (let i = 0; i <= 3; i++) {
+    const p = pts[i];
+    let a;
+    if (i < 3) a = Math.atan2(pts[i + 1].y - p.y, pts[i + 1].x - p.x);
+    else a = Math.atan2(p.y - pts[i - 1].y, p.x - pts[i - 1].x);
+    const nx = -Math.sin(a);
+    const ny = Math.cos(a);
+    const wi = (w * (i === 3 ? 0.12 : 1 - i * 0.27)) / 2;
+    left.push({ x: p.x + nx * wi, y: p.y + ny * wi });
+    right.push({ x: p.x - nx * wi, y: p.y - ny * wi });
+  }
+  const d = `M${f1(left[0].x)} ${f1(left[0].y)} L${f1(left[1].x)} ${f1(left[1].y)} L${f1(left[2].x)} ${f1(left[2].y)} L${f1(left[3].x)} ${f1(left[3].y)} L${f1(right[2].x)} ${f1(right[2].y)} L${f1(right[1].x)} ${f1(right[1].y)} L${f1(right[0].x)} ${f1(right[0].y)} Z`;
+  const vein = `M${f1(pts[0].x)} ${f1(pts[0].y)} L${f1(pts[1].x)} ${f1(pts[1].y)} L${f1(pts[2].x)} ${f1(pts[2].y)} L${f1(pts[3].x)} ${f1(pts[3].y)}`;
+  const lip = `M${f1(left[1].x)} ${f1(left[1].y)} L${f1(left[2].x)} ${f1(left[2].y)} L${f1(left[3].x)} ${f1(left[3].y)}`;
+  return `<path d="${d}" fill="${color}" stroke="#4a2c22" stroke-width="1.5" stroke-linejoin="round"/>` +
+    `<path d="${lip}" fill="none" stroke="#fbf6ea" stroke-opacity=".45" stroke-width="1.2" stroke-linecap="round"/>` +
+    `<path d="${vein}" fill="none" stroke="#4a2c22" stroke-opacity=".22" stroke-width="1.1" stroke-linecap="round"/>`;
+}
+function flowerSvg(x, y, h, lean, phase, t, petal, center) {
+  const frac = [0.55, 0.45];
+  const pts = [{ x, y }];
+  for (let i = 0; i < 2; i++) {
+    const sway = Math.sin(t * 1.35 + phase + i * 0.5) * (5.5 + i * 3.4);
+    const a = rad(-90 + lean * 0.3) + rad(lean * 0.22) * i + rad(sway) * (0.7 + 0.3 * i);
+    const prev = pts[i];
+    pts.push({ x: prev.x + Math.cos(a) * h * frac[i], y: prev.y + Math.sin(a) * h * frac[i] });
+  }
+  const tip = pts[2];
+  const ang = deg(Math.atan2(tip.y - pts[1].y, tip.x - pts[1].x)) + 90;
+  let petals = "";
+  for (let k = 0; k < 6; k++) {
+    const a = rad(k * 60);
+    petals += `<circle cx="${f1(Math.cos(a) * 8)}" cy="${f1(Math.sin(a) * 8)}" r="5.6" fill="${petal}" stroke="#4a2c22" stroke-width="1.4"/>`;
+  }
+  const stem = `M${f1(pts[0].x)} ${f1(pts[0].y)} L${f1(pts[1].x)} ${f1(pts[1].y)} L${f1(tip.x)} ${f1(tip.y)}`;
+  return `<path d="${stem}" fill="none" stroke="#4a2c22" stroke-width="6" stroke-linecap="round"/>` +
+    `<path d="${stem}" fill="none" stroke="#4f7f3a" stroke-width="3.6" stroke-linecap="round"/>` +
+    `<g transform="translate(${f1(tip.x)} ${f1(tip.y)}) rotate(${f1(ang)})">${petals}<circle r="4.6" fill="${center}" stroke="#4a2c22" stroke-width="1.5"/><circle cx="-1.2" cy="-1.3" r="1.2" fill="#fbf6ea" fill-opacity=".8"/></g>`;
+}
+function drawFlora(t) {
+  let hb = "";
+  let hf = "";
+  for (const c of FLORA) {
+    let s = "";
+    for (let b = 0; b < c.blades; b++) {
+      const h = c.h * (0.76 + 0.12 * b + 0.05 * Math.sin(b * 2.1 + c.phase));
+      const w = c.w * (1 - 0.15 * b);
+      const lean = c.lean + (b - (c.blades - 1) / 2) * 15;
+      s += bladeSvg(c.x + (b - (c.blades - 1) / 2) * 6, c.y, h, w, lean, c.phase + b * 0.9, t, c.color);
+    }
+    if (c.flower) s += flowerSvg(c.x + 8, c.y, c.h * 1.06, c.lean + 12, c.phase + 1.7, t, c.petal || "#f6ead2", c.center || "#d9a441");
+    s += `<circle cx="${c.x}" cy="${c.y + 2}" r="2.8" fill="url(#e-brad)" stroke="#4a2c22" stroke-width="1.3"/>`;
+    if (c.layer === "back") hb += s;
+    else hf += s;
+  }
+  floraBack.innerHTML = hb;
+  floraFront.innerHTML = hf;
+}
+if (reduceMotion) {
+  drawFlora(0);
+} else {
+  const f0 = performance.now();
+  const floraLoop = (now) => {
+    drawFlora((now - f0) / 1000);
+    requestAnimationFrame(floraLoop);
+  };
+  requestAnimationFrame(floraLoop);
+}
+
+/* ================= CAST CARDS · sword arm, whisper tree, web-spinner ================= */
+const wrapAngle = (a) => {
+  let r = a;
+  while (r > Math.PI) r -= Math.PI * 2;
+  while (r < -Math.PI) r += Math.PI * 2;
+  return r;
+};
+
+  function mittenSvg(tip, prev, len = 26) {
+    const ang = deg(Math.atan2(tip.y - prev.y, tip.x - prev.x));
+    return `<g transform="translate(${f1(tip.x)} ${f1(tip.y)}) rotate(${f1(ang)})">
+      <path d="M1 -9 L10 -9 L10 9 L1 9 Z" fill="#fbf6ea" stroke="#4a2c22" stroke-width="1.8" stroke-linejoin="round"/>
+      <path d="M10 -8 C${f1(10+len*0.45)} -10 ${f1(10+len*0.9)} -8 ${f1(10+len)} -4 C${f1(10+len+4)} 0 ${f1(10+len+2)} 4 ${f1(10+len-2)} 5 L${f1(10+len+2)} 10 C${f1(10+len+1)} 14 ${f1(10+len-5)} 14 ${f1(10+len-8)} 11 L${f1(10+len*0.5)} 13 C${f1(10+len*0.2)} 15 10 13 10 9 Z" fill="#f2c9a0" stroke="#4a2c22" stroke-width="1.9" stroke-linejoin="round"/>
+      <path d="M${f1(10+len*0.62)} 1 l5 3 M${f1(10+len*0.52)} 6 l5 3" stroke="#8c5a40" stroke-width="1.3" stroke-linecap="round"/>
+    </g>`;
+  }
+  function gloveSvg(tip, prev) {
+    const ang = deg(Math.atan2(tip.y - prev.y, tip.x - prev.x));
+    return `<g transform="translate(${f1(tip.x)} ${f1(tip.y)}) rotate(${f1(ang)})">
+      <path d="M-3 -8 L7 -8 L7 8 L-3 8 Z" fill="#fbf6ea" stroke="#4a2c22" stroke-width="1.8" stroke-linejoin="round"/>
+      <path d="M7 -8 C15 -10 23 -8 26 -3 C29 1 27 6 23 6 C22 11 16 12 13 9 C9 13 4 11 7 6 Z" fill="#f2c9a0" stroke="#4a2c22" stroke-width="1.9" stroke-linejoin="round"/>
+      <path d="M18 1 l4 2" stroke="#8c5a40" stroke-width="1.2" stroke-linecap="round"/>
+    </g>`;
+  }
+  function starSvg(tip, prev, fill = "#e9bf62") {
+    const ang = deg(Math.atan2(tip.y - prev.y, tip.x - prev.x));
+    return `<g transform="translate(${f1(tip.x)} ${f1(tip.y)}) rotate(${f1(ang)})">
+      <path d="M0 -11 L3 -3 L11 0 L3 3 L0 11 L-3 3 L-11 0 L-3 -3 Z" fill="${fill}" stroke="#4a2c22" stroke-width="1.8" stroke-linejoin="round"/>
+      <circle r="2.2" fill="#b04f2f" stroke="#4a2c22" stroke-width="1"/>
+    </g>`;
+  }
+
+  function svgLocal(svg, e) {
+    const pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
+    const m = svg.getScreenCTM();
+    if (!m) return { x: 0, y: 0 };
+    return pt.matrixTransform(m.inverse());
+  }
+
+  function jointChain(cfg) {
+    const { svg, chainG, handlesG, S, lens, angles, color, widths, names, tip, tipColor, clampBox, labels, labelFill, onUpdate } = cfg;
+    const n = lens.length;
+    const base = angles.map(rad);
+    const deltas = angles.map(() => 0);
+    let dragIdx = -1;
+    let currentErr = 0;
+
+    function fk() {
+      const pts = [{ x: S.x, y: S.y }];
+      let acc = 0;
+      for (let i = 0; i < n; i++) {
+        acc += deltas[i];
+        const a = base[i] + acc;
+        const prev = pts[i];
+        pts.push({ x: prev.x + Math.cos(a) * lens[i], y: prev.y + Math.sin(a) * lens[i] });
+      }
+      return pts;
+    }
+    function draw() {
+      const pts = fk();
+      let html = "";
+      if (cfg.renderSegments) {
+        html += cfg.renderSegments(pts);
+      } else {
+        for (let i = 0; i < n; i++) {
+          html += stripSvg(pts[i], pts[i+1], widths[i], color, { dash: i % 2 ? "4 4" : "2 5" });
+        }
+      }
+      html += bradSvg(pts[0].x, pts[0].y, 7.4, false);
+      for (let i = 1; i <= n; i++) html += bradSvg(pts[i].x, pts[i].y, i === n ? 6.4 : 5.8, dragIdx === i);
+      if (tip === "mitten") html += mittenSvg(pts[n], pts[n-1], 26);
+      else if (tip === "glove") html += gloveSvg(pts[n], pts[n-1]);
+      else if (tip === "star") html += starSvg(pts[n], pts[n-1], tipColor || "#e9bf62");
+      if (labels && names) {
+        for (let i = 1; i <= n; i++) {
+          const p = pts[i];
+          const ox = i % 2 ? 10 : -10 - (names[i-1] || "").length * 5.4;
+          const oy = i % 2 ? -8 : 17;
+          html += `<text x="${f1(p.x + ox)}" y="${f1(p.y + oy)}" font-family="DM Mono, monospace" font-size="8.5" fill="${labelFill || "#4a2c22"}" fill-opacity=".78" letter-spacing=".8">${(names[i-1] || "").toUpperCase()}</text>`;
+        }
+      }
+      chainG.innerHTML = html;
+      let hh = "";
+      for (let i = 1; i <= n; i++) {
+        hh += `<circle data-idx="${i}" cx="${f1(pts[i].x)}" cy="${f1(pts[i].y)}" r="18" fill="transparent" style="cursor:grab"/>`;
+      }
+      handlesG.innerHTML = hh;
+      if (onUpdate) onUpdate(pts, currentErr);
+    }
+    svg.addEventListener("pointerdown", e => {
+      const t = e.target.closest("[data-idx]");
+      if (!t) return;
+      dragIdx = Number(t.getAttribute("data-idx"));
+      try { svg.setPointerCapture(e.pointerId); } catch (err) {}
+      draw();
+      e.preventDefault();
+    });
+    svg.addEventListener("pointermove", e => {
+      if (dragIdx < 0) return;
+      const p = svgLocal(svg, e);
+      const T = { x: clamp(p.x, clampBox.x0, clampBox.x1), y: clamp(p.y, clampBox.y0, clampBox.y1) };
+      const count = dragIdx;
+      for (let iter = 0; iter < 34; iter++) {
+        for (let i = count - 1; i >= 0; i--) {
+          const pts = fk();
+          const end = pts[count];
+          const pv = pts[i];
+          if (dist(pv, T) < 8) continue;
+          const da = wrapAngle(Math.atan2(T.y - pv.y, T.x - pv.x) - Math.atan2(end.y - pv.y, end.x - pv.x));
+          deltas[i] = clamp(deltas[i] + da, -Math.PI * 1.8, Math.PI * 1.8);
+        }
+        if (dist(fk()[count], T) < 0.35) break;
+      }
+      currentErr = dist(fk()[count], T);
+      draw();
+    });
+    const stop = () => { if (dragIdx < 0) return; dragIdx = -1; draw(); };
+    svg.addEventListener("pointerup", stop);
+    svg.addEventListener("pointercancel", stop);
+    draw();
+  }
+
+  /* ================= CAST CARD RIGS ================= */
+  function leafSvg(x, y, angleDeg, len, fill) {
+    return `<g transform="translate(${f1(x)} ${f1(y)}) rotate(${f1(angleDeg)})">
+      <path d="M0 0 C${f1(len*0.28)} ${f1(-len*0.32)} ${f1(len*0.72)} ${f1(-len*0.32)} ${f1(len)} 0 C${f1(len*0.72)} ${f1(len*0.32)} ${f1(len*0.28)} ${f1(len*0.32)} 0 0 Z" fill="${fill}" stroke="#4a2c22" stroke-width="1.8" stroke-linejoin="round"/>
+      <path d="M${f1(len*0.16)} 0 L${f1(len*0.82)} 0" stroke="#fbf6ea" stroke-opacity=".6" stroke-width="1.8" stroke-linecap="round"/>
+    </g>`;
+  }
+  function swordSegments(pts, sleeve) {
+    let h = stripSvg(pts[0], pts[1], 16, sleeve, { dash: "3 4" });
+    h += stripSvg(pts[1], pts[2], 14, sleeve, { dash: "3 4" });
+    h += stripSvg(pts[2], pts[3], 10, "#f2c9a0", { dash: "1 3", stripeOpacity: .3 });
+    const a = pts[3], b = pts[4];
+    const dx = b.x - a.x, dy = b.y - a.y, L = Math.hypot(dx, dy) || 1;
+    const ux = dx / L, uy = dy / L, nx = -uy, ny = ux;
+    const p = (t, w) => ({ x: a.x + ux * L * t + nx * w, y: a.y + uy * L * t + ny * w });
+    const b0 = p(.12, 6.8), b1 = p(.72, 6.2), b2 = p(.72, -6.2), b3 = p(.12, -6.8);
+    h += `<path d="M${f1(b0.x)} ${f1(b0.y)} L${f1(b1.x)} ${f1(b1.y)} L${f1(b.x)} ${f1(b.y)} L${f1(b2.x)} ${f1(b2.y)} L${f1(b3.x)} ${f1(b3.y)} Z" fill="#ece4d2" stroke="#4a2c22" stroke-width="1.8" stroke-linejoin="round"/>`;
+    const m0 = p(.2, 0), m1 = p(.78, 0);
+    h += `<path d="M${f1(m0.x)} ${f1(m0.y)} L${f1(m1.x)} ${f1(m1.y)}" stroke="#b9ad97" stroke-width="1.8" stroke-linecap="round"/>`;
+    const g0 = { x: a.x + nx * 13 + ux * 1.5, y: a.y + ny * 13 + uy * 1.5 };
+    const g1 = { x: a.x - nx * 13 + ux * 1.5, y: a.y - ny * 13 + uy * 1.5 };
+    h += `<line x1="${f1(g0.x)}" y1="${f1(g0.y)}" x2="${f1(g1.x)}" y2="${f1(g1.y)}" stroke="#4a2c22" stroke-width="7.6" stroke-linecap="round"/>`;
+    h += `<line x1="${f1(g0.x)}" y1="${f1(g0.y)}" x2="${f1(g1.x)}" y2="${f1(g1.y)}" stroke="#b04f2f" stroke-width="4.4" stroke-linecap="round"/>`;
+    return h;
+  }
+
+  function multiChainRig(svg, cfg) {
+    const state = cfg.chains.map(c => ({ ...c, base: c.angles.map(rad), deltas: c.angles.map(() => 0) }));
+    const chainsG = svg.querySelector(cfg.chainsSel);
+    const handlesG = svg.querySelector(cfg.handlesSel);
+    let drag = null;
+    let errNow = 0;
+    function fkChain(ch) {
+      const pts = [{ x: ch.S.x, y: ch.S.y }];
+      let acc = 0;
+      for (let i = 0; i < ch.lens.length; i++) {
+        acc += ch.deltas[i];
+        const a = ch.base[i] + acc;
+        const p = pts[i];
+        pts.push({ x: p.x + Math.cos(a) * ch.lens[i], y: p.y + Math.sin(a) * ch.lens[i] });
+      }
+      return pts;
+    }
+    function draw() {
+      let html = "";
+      state.forEach((ch, ci) => {
+        const pts = fkChain(ch);
+        for (let i = 0; i < ch.lens.length; i++) {
+          html += stripSvg(pts[i], pts[i+1], ch.widths[i], ch.color, { dash: ch.dash || (i % 2 ? "4 4" : "2 5"), stripeOpacity: ch.stripeOpacity ?? .55 });
+        }
+        if (ch.baseBrad !== false) html += bradSvg(pts[0].x, pts[0].y, 7.2, false);
+        for (let i = 1; i < pts.length; i++) {
+          html += bradSvg(pts[i].x, pts[i].y, i === pts.length - 1 ? 5.9 : 5.4, drag && drag.ci === ci && drag.idx === i);
+        }
+        if (cfg.deco) html += cfg.deco(pts, ci, ch);
+      });
+      chainsG.innerHTML = html;
+      let hh = "";
+      state.forEach((ch, ci) => {
+        const pts = fkChain(ch);
+        for (let i = 1; i < pts.length; i++) {
+          hh += `<circle data-ci="${ci}" data-idx="${i}" cx="${f1(pts[i].x)}" cy="${f1(pts[i].y)}" r="17" fill="transparent" style="cursor:grab"/>`;
+        }
+      });
+      handlesG.innerHTML = hh;
+      if (cfg.onUpdate) cfg.onUpdate(errNow);
+    }
+    svg.addEventListener("pointerdown", e => {
+      const t = e.target.closest("[data-idx]");
+      if (!t) return;
+      drag = { ci: Number(t.getAttribute("data-ci")), idx: Number(t.getAttribute("data-idx")) };
+      try { svg.setPointerCapture(e.pointerId); } catch (err) {}
+      draw();
+      e.preventDefault();
+    });
+    svg.addEventListener("pointermove", e => {
+      if (!drag) return;
+      const p = svgLocal(svg, e);
+      const T = { x: clamp(p.x, cfg.clampBox.x0, cfg.clampBox.x1), y: clamp(p.y, cfg.clampBox.y0, cfg.clampBox.y1) };
+      const ch = state[drag.ci], count = drag.idx;
+      if (!ch) return;
+      for (let iter = 0; iter < 30; iter++) {
+        for (let i = count - 1; i >= 0; i--) {
+          const pts = fkChain(ch);
+          const end = pts[count], pv = pts[i];
+          if (dist(pv, T) < 6) continue;
+          const da = wrapAngle(Math.atan2(T.y - pv.y, T.x - pv.x) - Math.atan2(end.y - pv.y, end.x - pv.x));
+          ch.deltas[i] = clamp(ch.deltas[i] + da, -Math.PI * 1.8, Math.PI * 1.8);
+        }
+        if (dist(fkChain(ch)[count], T) < 0.35) break;
+      }
+      errNow = dist(fkChain(ch)[count], T);
+      draw();
+    });
+    const stop = () => { if (!drag) return; drag = null; draw(); };
+    svg.addEventListener("pointerup", stop);
+    svg.addEventListener("pointercancel", stop);
+    draw();
+  }
+
+  const swordCard = document.querySelector('.cast-card[data-rig="sword"]');
+  if (swordCard) {
+    const svg = swordCard.querySelector(".mini-rig");
+    const errEl = swordCard.querySelector(".card-foot b");
+    const lens = swordCard.dataset.chain.split(",").map(Number);
+    const angles = swordCard.dataset.restangles.split(",").map(Number);
+    const [sx, sy] = swordCard.dataset.shoulder.split(",").map(Number);
+    jointChain({
+      svg,
+      chainG: svg.querySelector(".mini-chain"),
+      handlesG: svg.querySelector(".mini-handles"),
+      S: { x: sx, y: sy }, lens, angles,
+      widths: [16, 14, 10, 13],
+      color: swordCard.dataset.color,
+      labels: false,
+      renderSegments: pts => swordSegments(pts, swordCard.dataset.color),
+      clampBox: { x0: 44, x1: 190, y0: 48, y1: 228 },
+      onUpdate: (pts, err) => { if (errEl) errEl.textContent = err.toFixed(2) + " px"; },
+    });
+  }
+
+  const treeCard = document.querySelector('.cast-card[data-rig="tree"]');
+  if (treeCard) {
+    const svg = treeCard.querySelector(".mini-rig");
+    const errEl = treeCard.querySelector(".card-foot b");
+    const branch = (lens, angles) => ({ S: { x: 120, y: 150 }, lens, angles, color: "#8a5a34", widths: [12, 10, 8], baseBrad: false });
+    multiChainRig(svg, {
+      chainsSel: ".mini-tree",
+      handlesSel: ".mini-handles",
+      clampBox: { x0: 48, x1: 192, y0: 50, y1: 214 },
+      chains: [
+        branch([34, 30, 26], [-150, -120, -95]),
+        branch([34, 30, 26], [-104, -78, -56]),
+        branch([36, 30, 26], [-42, -58, -30]),
+      ],
+      deco: (pts, ci) => {
+        const n = pts.length;
+        const tip = pts[n-1], prev = pts[n-2];
+        const baseA = deg(Math.atan2(tip.y - prev.y, tip.x - prev.x));
+        const sets = [
+          { off: [-40, 0, 38], len: [24, 27, 21], fills: ["#6f9b54", "#d9a441", "#4f7f3a"], midOff: -48, midFill: "#6f9b54" },
+          { off: [-38, 0, 40], len: [22, 27, 22], fills: ["#6f9b54", "#e9bf62", "#4f7f3a"], midOff: -52, midFill: "#c98374" },
+          { off: [-38, 0, 40], len: [22, 26, 20], fills: ["#6f9b54", "#d9a441", "#4f7f3a"], midOff: -44, midFill: "#6f9b54" },
+        ][ci];
+        let h = ci === 0 ? bradSvg(120, 150, 7.4, false) : "";
+        for (let k = 0; k < 3; k++) h += leafSvg(tip.x, tip.y, baseA + sets.off[k], sets.len[k], sets.fills[k]);
+        const mid = pts[2], p1 = pts[1];
+        const midA = deg(Math.atan2(mid.y - p1.y, mid.x - p1.x));
+        h += leafSvg(mid.x, mid.y, midA + sets.midOff, 19, sets.midFill);
+        if (ci === 1) {
+          h += `<g transform="translate(${f1(mid.x + 9)} ${f1(mid.y - 7)})"><circle r="4.2" fill="#c98374" stroke="#4a2c22" stroke-width="1.2"/><circle r="1.6" fill="#e9bf62"/></g>`;
+        }
+        return h;
+      },
+      onUpdate: err => { if (errEl) errEl.textContent = err.toFixed(2) + " px"; },
+    });
+  }
+
+  const spiderCard = document.querySelector('.cast-card[data-rig="spider"]');
+  if (spiderCard) {
+    const svg = spiderCard.querySelector(".mini-rig");
+    const errEl = spiderCard.querySelector(".card-foot b");
+    const FEMUR_W = 10.6, TIBIA_W = 8.6;
+    const LEG_COLOR = "#b9743a";
+    const legs = [
+      // right side, front to rear
+      { S: { x: 135, y: 113 }, lens: [28, 30], angles: [-70, -34] },
+      { S: { x: 138, y: 121 }, lens: [29, 29], angles: [-40, -4] },
+      { S: { x: 138, y: 130 }, lens: [29, 28], angles: [16, 58] },
+      { S: { x: 135, y: 136 }, lens: [30, 31], angles: [34, 78] },
+      // left side, front to rear
+      { S: { x: 105, y: 113 }, lens: [28, 30], angles: [-110, -146] },
+      { S: { x: 102, y: 121 }, lens: [29, 29], angles: [-140, -176] },
+      { S: { x: 102, y: 130 }, lens: [29, 28], angles: [164, 122] },
+      { S: { x: 105, y: 136 }, lens: [30, 31], angles: [146, 102] },
+    ].map(ch => ({ ...ch, color: LEG_COLOR, widths: [FEMUR_W, TIBIA_W], baseBrad: false, dash: "3.5 4.5", stripeOpacity: .4 }));
+
+    // banded cardstock segments with bristles, like the dorsal crab-spider reference
+    const legDeco = pts => {
+      const [p0, p1, p2] = pts;
+      let h = "";
+      const seg = (a, b, w, bands, spines) => {
+        const L = dist(a, b) || 1;
+        const ux = (b.x - a.x) / L, uy = (b.y - a.y) / L;
+        const nx = -uy, ny = ux;
+        // dark amber bands across the strip
+        bands.forEach(t => {
+          const s = t * L, e = Math.min(L - 5, s + 5.4);
+          h += `<line x1="${f1(a.x + ux*s)}" y1="${f1(a.y + uy*s)}" x2="${f1(a.x + ux*e)}" y2="${f1(a.y + uy*e)}" stroke="#7a4324" stroke-width="${f1(w - 1.5)}" stroke-linecap="butt" opacity=".9"/>`;
+        });
+        // pale bristles on alternating sides
+        spines.forEach((t, i) => {
+          const side = i % 2 ? 1 : -1;
+          const bx = a.x + ux * t * L, by = a.y + uy * t * L;
+          const r0 = w / 2 + 2.4, r1 = w / 2 + 5.6;
+          const x1 = bx + nx * side * r0, y1 = by + ny * side * r0;
+          const x2 = bx + nx * side * r1 + ux * 1.6, y2 = by + ny * side * r1 + uy * 1.6;
+          h += `<line x1="${f1(x1)}" y1="${f1(y1)}" x2="${f1(x2)}" y2="${f1(y2)}" stroke="#f6e6c4" stroke-opacity=".88" stroke-width="1.2" stroke-linecap="round"/>`;
+        });
+      };
+      seg(p0, p1, FEMUR_W, [.3, .72], [.34, .62]);
+      seg(p1, p2, TIBIA_W, [.24, .6, .84], [.26, .5, .76]);
+      // tiny two-pronged claw beyond the foot brad
+      const L2 = dist(p1, p2) || 1;
+      const tx = (p2.x - p1.x) / L2, ty = (p2.y - p1.y) / L2;
+      const fx = p2.x + tx * 4.2, fy = p2.y + ty * 4.2;
+      h += `<path d="M${f1(fx)} ${f1(fy)} l${f1(tx * 4 - ty * 2.2)} ${f1(ty * 4 + tx * 2.2)} M${f1(fx)} ${f1(fy)} l${f1(tx * 4 + ty * 2.2)} ${f1(ty * 4 - tx * 2.2)}" stroke="#4a2c22" stroke-width="1.7" stroke-linecap="round" fill="none"/>`;
+      return h;
+    };
+
+    multiChainRig(svg, {
+      chainsSel: ".mini-legs",
+      handlesSel: ".mini-handles",
+      clampBox: { x0: 38, x1: 202, y0: 50, y1: 208 },
+      chains: legs,
+      deco: legDeco,
+      onUpdate: err => { if (errEl) errEl.textContent = err.toFixed(2) + " px"; },
+    });
+  }
+
+/* ================= SPREADS · four plates solved by the compiled engine ================= */
+function polarChain(start, lens, angles) {
+  const pts = [{ x: start.x, y: start.y }];
+  for (let i = 0; i < lens.length; i++) {
+    const prev = pts[i];
+    pts.push({ x: prev.x + Math.cos(rad(angles[i])) * lens[i], y: prev.y + Math.sin(rad(angles[i])) * lens[i] });
+  }
+  return pts;
+}
+
+/* --- spec · a four-joint chain pulled by CCD --- */
+const specSvg = document.getElementById("sp-spec");
+const specChainG = document.getElementById("sp-spec-chain");
+const specReadout = document.getElementById("sp-spec-readout");
+const SPEC_REST = polarChain({ x: 104, y: 228 }, [56, 52, 46], [-52, -98, -54]);
+const SPEC_MAX = 56 + 52 + 46 - 4;
+let specT = { ...SPEC_REST[3] };
+let specDrag = false;
+
+function clampSpec(p) {
+  const disc = clampToDisc(p, SPEC_REST[0].x, SPEC_REST[0].y, SPEC_MAX);
+  return { x: clamp(disc.x, 62, 294), y: clamp(disc.y, 64, 244) };
+}
+function renderSpec() {
+  specT = clampSpec(specT);
+  const solved = JSON.parse(
+    ik_chain(1, SPEC_REST[0].x, SPEC_REST[0].y, SPEC_REST[1].x, SPEC_REST[1].y, SPEC_REST[2].x, SPEC_REST[2].y, SPEC_REST[3].x, SPEC_REST[3].y, specT.x, specT.y, 40)
+  );
+  const pts = solved.map((p) => ({ x: p[0], y: p[1] }));
+  const tip = pts[3];
+  let html = chainSvg(pts, [18, 17, 15], "#fbf6ea", { tip: "star", tipColor: "#f6ead2", baseR: 7.2, tipR: 6.0 });
+  const labels = [
+    { s: "ROOT", p: pts[0], dx: 0, dy: 38, anchor: "middle", fill: "#4a2c22", op: ".75" },
+    { s: "BONE 01", p: pts[1], dx: 13, dy: -9, anchor: "start", fill: "#f6ead2", op: ".85" },
+    { s: "BONE 02", p: pts[2], dx: 13, dy: 19, anchor: "start", fill: "#f6ead2", op: ".85" },
+    { s: "TIP", p: pts[3], dx: 15, dy: -11, anchor: "start", fill: "#f6ead2", op: ".9" },
+  ];
+  for (const l of labels) {
+    html += `<text x="${f1(l.p.x + l.dx)}" y="${f1(l.p.y + l.dy)}" text-anchor="${l.anchor}" font-family="DM Mono, monospace" font-size="8.5" letter-spacing="1" fill="${l.fill}" fill-opacity="${l.op}">${l.s}</text>`;
+  }
+  specChainG.innerHTML = html;
+  specReadout.textContent = `tip ${f1(tip.x)}, ${f1(tip.y)}`;
+}
+function specMove(e) {
+  const p = localPoint(specSvg, e.clientX, e.clientY);
+  specT = { x: p.x, y: p.y };
+  renderSpec();
+}
+specSvg.addEventListener("pointerdown", (e) => {
+  specDrag = true;
+  try { specSvg.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ }
+  specMove(e);
+  e.preventDefault();
+});
+specSvg.addEventListener("pointermove", (e) => { if (specDrag) specMove(e); });
+const endSpec = (e) => {
+  if (!specDrag) return;
+  specDrag = false;
+  try { specSvg.releasePointerCapture(e.pointerId); } catch (err) { /* ignore */ }
+};
+specSvg.addEventListener("pointerup", endSpec);
+specSvg.addEventListener("pointercancel", endSpec);
+renderSpec();
+
+/* --- sample · a wave clip sampled at any time --- */
+const sampleGhosts = document.getElementById("sp-sample-ghosts");
+const sampleChainG = document.getElementById("sp-sample-chain");
+const sampleRange = document.getElementById("sp-time");
+const sampleReadout = document.getElementById("sp-sample-readout");
+const samplePlay = document.getElementById("sp-play");
+const SAMPLE_S = { x: 148, y: 152 };
+const SAMPLE_SCALE = 0.58;
+
+function sampleArm(t) {
+  const worlds = JSON.parse(sample_clip_worlds(t));
+  return armFromWorlds(worlds, HAND, SAMPLE_S.x, SAMPLE_S.y, SAMPLE_SCALE);
+}
+function ghostSvg(pts) {
+  let s = `<path d="M${pts.map((p) => `${f1(p.x)} ${f1(p.y)}`).join(" L")}" fill="none" stroke="#fbf6ea" stroke-opacity=".62" stroke-width="2.2" stroke-dasharray="5 6"/>`;
+  for (const p of pts.slice(1)) {
+    s += `<circle cx="${f1(p.x)}" cy="${f1(p.y)}" r="4" fill="#fbf6ea" fill-opacity=".42" stroke="#4a2c22" stroke-opacity=".5" stroke-width="1.3"/>`;
+  }
+  return s;
+}
+sampleGhosts.innerHTML = ghostSvg(sampleArm(0).pts) + ghostSvg(sampleArm(0.5).pts);
+
+let sampleT = 0;
+let samplePlaying = false;
+let sampleRaf = 0;
+function renderSample() {
+  const arm = sampleArm(sampleT);
+  sampleChainG.innerHTML = chainSvg(arm.pts, [15, 13, 11], "#b04f2f", { tip: "star", tipColor: "#f6ead2", baseR: 6.8, tipR: 5.8 });
+  sampleRange.value = String(Math.round(sampleT * 1000));
+  sampleRange.style.setProperty("--p", (sampleT * 100).toFixed(1) + "%");
+  sampleReadout.textContent = `t = ${sampleT.toFixed(2)}`;
+}
+function stopSample() {
+  samplePlaying = false;
+  cancelAnimationFrame(sampleRaf);
+  samplePlay.classList.remove("playing");
+  samplePlay.setAttribute("aria-pressed", "false");
+  samplePlay.textContent = "Play";
+}
+sampleRange.addEventListener("input", () => {
+  stopSample();
+  sampleT = Number(sampleRange.value) / 1000;
+  renderSample();
+});
+samplePlay.addEventListener("click", () => {
+  if (reduceMotion) {
+    sampleT = 0.5;
+    renderSample();
+    return;
+  }
+  if (samplePlaying) {
+    stopSample();
+    return;
+  }
+  samplePlaying = true;
+  samplePlay.classList.add("playing");
+  samplePlay.setAttribute("aria-pressed", "true");
+  samplePlay.textContent = "Pause";
+  let last = performance.now();
+  const step = (now) => {
+    if (!samplePlaying) return;
+    const dt = Math.min(0.05, (now - last) / 1000);
+    last = now;
+    sampleT += dt / 2.2;
+    if (sampleT > 1) sampleT = 0;
+    renderSample();
+    sampleRaf = requestAnimationFrame(step);
+  };
+  sampleRaf = requestAnimationFrame(step);
+});
+renderSample();
+
+/* --- ik · two-bone, FABRIK and CCD on one plate --- */
+const ikSvg = document.getElementById("sp-ik");
+const ikChainG = document.getElementById("sp-ik-chain");
+const ikReadout = document.getElementById("sp-ik-readout");
+const IK_S = { x: 112, y: 222 };
+const IK_REST = polarChain(IK_S, [58, 54, 48], [-56, -100, -58]);
+const IK_TWO = [86, 74];
+const IK_MAX = 58 + 54 + 48 - 4;
+let ikT = { x: 226, y: 116 };
+let ikSolver = "two";
+let ikDrag = false;
+
+function clampIk(p) {
+  const disc = clampToDisc(p, IK_S.x, IK_S.y, IK_MAX);
+  return { x: clamp(disc.x, 66, 294), y: clamp(disc.y, 62, 244) };
+}
+function renderIk() {
+  let html = "";
+  let tip;
+  let caption;
+  if (ikSolver === "two") {
+    const [elbowRel, wristRel] = JSON.parse(ik_two_bone(IK_TWO[0], IK_TWO[1], ikT.x - IK_S.x, ikT.y - IK_S.y));
+    const elbow = { x: IK_S.x + elbowRel[0], y: IK_S.y + elbowRel[1] };
+    const wrist = { x: IK_S.x + wristRel[0], y: IK_S.y + wristRel[1] };
+    html += chainSvg([IK_S, elbow, wrist], [19, 17], "#fbf6ea", { baseR: 7.2, tipR: 5.8 });
+    tip = wrist;
+    caption = "two-bone";
+  } else {
+    const kind = ikSolver === "fabrik" ? 0 : 1;
+    const maxIter = ikSolver === "fabrik" ? 28 : 32;
+    const solved = JSON.parse(
+      ik_chain(kind, IK_REST[0].x, IK_REST[0].y, IK_REST[1].x, IK_REST[1].y, IK_REST[2].x, IK_REST[2].y, IK_REST[3].x, IK_REST[3].y, ikT.x, ikT.y, maxIter)
+    );
+    const pts = solved.map((p) => ({ x: p[0], y: p[1] }));
+    html += chainSvg(pts, [18, 17, 16], "#fbf6ea", { baseR: 7.2, tipR: 5.8 });
+    tip = pts[3];
+    caption = ikSolver;
+  }
+  const err = dist(tip, ikT);
+  html += pinwheelSvg(ikT.x, ikT.y, "#b04f2f");
+  ikChainG.innerHTML = html;
+  ikReadout.textContent = `${caption} · err ${err.toFixed(2)} px`;
+}
+function ikMove(e) {
+  const p = localPoint(ikSvg, e.clientX, e.clientY);
+  ikT = clampIk(p);
+  renderIk();
+}
+ikSvg.addEventListener("pointerdown", (e) => {
+  ikDrag = true;
+  try { ikSvg.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ }
+  ikMove(e);
+  e.preventDefault();
+});
+ikSvg.addEventListener("pointermove", (e) => { if (ikDrag) ikMove(e); });
+const endIk = (e) => {
+  if (!ikDrag) return;
+  ikDrag = false;
+  try { ikSvg.releasePointerCapture(e.pointerId); } catch (err) { /* ignore */ }
+};
+ikSvg.addEventListener("pointerup", endIk);
+ikSvg.addEventListener("pointercancel", endIk);
+document.querySelectorAll(".sp-tabs [data-iksolver]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    ikSolver = btn.getAttribute("data-iksolver");
+    document.querySelectorAll(".sp-tabs [data-iksolver]").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+    renderIk();
+  });
+});
+renderIk();
+
+function sideLabel(a, b, text) {
+  const mx = (a.x + b.x) / 2;
+  const my = (a.y + b.y) / 2;
+  const ux = b.x - a.x;
+  const uy = b.y - a.y;
+  const len = Math.hypot(ux, uy) || 1;
+  let nx = -uy / len;
+  let ny = ux / len;
+  if (ny > 0) { nx = -nx; ny = -ny; }
+  const x = mx + nx * 18;
+  const y = my + ny * 18;
+  return `<text x="${f1(x)}" y="${f1(y)}" text-anchor="middle" font-family="DM Mono, monospace" font-size="9.5" font-weight="500" fill="#4a2c22" stroke="#fbf6ea" stroke-width="3" stroke-opacity=".8" paint-order="stroke" stroke-linejoin="round">${text}</text>`;
+}
+
+/* --- d2 · planar two-bone solve on graph paper --- */
+const d2Svg = document.getElementById("sp-d2");
+const d2ChainG = document.getElementById("sp-d2-chain");
+const d2Readout = document.getElementById("sp-d2-readout");
+const D2_S = { x: 98, y: 222 };
+const D2_L1 = 96;
+const D2_L2 = 82;
+let d2T = { x: 236, y: 112 };
+let d2Drag = false;
+
+function clampD2(p) {
+  const disc = clampToDisc(p, D2_S.x, D2_S.y, D2_L1 + D2_L2 - 4);
+  return { x: clamp(disc.x, 54, 308), y: clamp(disc.y, 54, 240) };
+}
+function renderD2() {
+  const [elbowRel, wristRel] = JSON.parse(ik_two_bone(D2_L1, D2_L2, d2T.x - D2_S.x, d2T.y - D2_S.y));
+  const elbow = { x: D2_S.x + elbowRel[0], y: D2_S.y + elbowRel[1] };
+  const wrist = { x: D2_S.x + wristRel[0], y: D2_S.y + wristRel[1] };
+  const pts = [D2_S, elbow, wrist];
+  let html = `<circle cx="${D2_S.x}" cy="${D2_S.y}" r="178" fill="none" stroke="#4a2c22" stroke-opacity=".16" stroke-width="1.4" stroke-dasharray="3 6"/>`;
+  html += chainSvg(pts, [19, 17], "#b04f2f", { tip: "star", tipColor: "#f6ead2", baseR: 7.2, tipR: 6.0 });
+  html += sideLabel(pts[0], pts[1], "l1") + sideLabel(pts[1], pts[2], "l2");
+  const a1 = Math.atan2(pts[1].y - pts[0].y, pts[1].x - pts[0].x);
+  const a2 = Math.atan2(pts[2].y - pts[1].y, pts[2].x - pts[1].x);
+  const cx = pts[1].x;
+  const cy = pts[1].y;
+  const ar = 24;
+  const sx = cx - Math.cos(a1) * ar;
+  const sy = cy - Math.sin(a1) * ar;
+  const ex = cx + Math.cos(a2) * ar;
+  const ey = cy + Math.sin(a2) * ar;
+  html += `<path d="M${f1(sx)} ${f1(sy)} A${ar} ${ar} 0 0 1 ${f1(ex)} ${f1(ey)}" fill="none" stroke="#2f7c80" stroke-width="2"/>`;
+  html += pinwheelSvg(d2T.x, d2T.y, "#2f7c80");
+  d2ChainG.innerHTML = html;
+  d2Readout.textContent = `θ1 ${Math.abs(deg(a1)).toFixed(1)}° · θ2 ${Math.abs(deg(a2)).toFixed(1)}°`;
+}
+function d2Move(e) {
+  const p = localPoint(d2Svg, e.clientX, e.clientY);
+  d2T = clampD2(p);
+  renderD2();
+}
+d2Svg.addEventListener("pointerdown", (e) => {
+  d2Drag = true;
+  try { d2Svg.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ }
+  d2Move(e);
+  e.preventDefault();
+});
+d2Svg.addEventListener("pointermove", (e) => { if (d2Drag) d2Move(e); });
+const endD2 = (e) => {
+  if (!d2Drag) return;
+  d2Drag = false;
+  try { d2Svg.releasePointerCapture(e.pointerId); } catch (err) { /* ignore */ }
+};
+d2Svg.addEventListener("pointerup", endD2);
+d2Svg.addEventListener("pointercancel", endD2);
+renderD2();
+
+/* ================= SPREAD TABS + a soft paper flap ================= */
+const tabs = document.querySelectorAll(".spread-tabs button");
+const panels = document.querySelectorAll(".spread-panel");
+let audioCtx = null;
+function flap() {
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    const dur = 0.085;
+    const buffer = audioCtx.createBuffer(1, Math.floor(audioCtx.sampleRate * dur), audioCtx.sampleRate);
+    const data = buffer.getChannelData(0);
+    for (let i = 0; i < data.length; i++) {
+      const t = i / data.length;
+      data[i] = (Math.random() * 2 - 1) * Math.pow(1 - t, 2.2) * 0.22;
+    }
+    const src = audioCtx.createBufferSource();
+    src.buffer = buffer;
+    const filter = audioCtx.createBiquadFilter();
+    filter.type = "lowpass";
+    filter.frequency.value = 950;
+    filter.Q.value = 0.6;
+    const gain = audioCtx.createGain();
+    gain.gain.value = 0.16;
+    src.connect(filter).connect(gain).connect(audioCtx.destination);
+    src.start();
+  } catch (err) { /* audio unavailable */ }
+}
+tabs.forEach((tab) => {
+  tab.addEventListener("click", () => {
+    tabs.forEach((t) => t.setAttribute("aria-selected", String(t === tab)));
+    panels.forEach((p) => {
+      const on = p.getAttribute("data-panel") === tab.getAttribute("data-tab");
+      p.hidden = !on;
+      p.classList.toggle("on", on);
+      if (on) {
+        p.classList.remove("on");
+        void p.offsetWidth;
+        p.classList.add("on");
+      }
+    });
+    flap();
+  });
+});
 </script>
 </body>
 </html>

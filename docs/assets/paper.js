@@ -106,4 +106,45 @@ export function limbSvg(pts, opts = {}) {
   return s;
 }
 
+/** One outlined cardstock strip with a stitched cream highlight, as cut for the pop-up plates. */
+export function stripSvg(a, b, w, color, opts = {}) {
+  const len = Math.hypot(b.x - a.x, b.y - a.y);
+  if (len < 0.01) return "";
+  const t0 = 0.2;
+  const t1 = 0.8;
+  let s = `<line x1="${a.x.toFixed(1)}" y1="${a.y.toFixed(1)}" x2="${b.x.toFixed(1)}" y2="${b.y.toFixed(1)}" stroke="${INK}" stroke-width="${(w + 3.4).toFixed(1)}" stroke-linecap="round"/>`;
+  s += `<line x1="${a.x.toFixed(1)}" y1="${a.y.toFixed(1)}" x2="${b.x.toFixed(1)}" y2="${b.y.toFixed(1)}" stroke="${color}" stroke-width="${w.toFixed(1)}" stroke-linecap="round"/>`;
+  if (opts.stripe !== false) {
+    s += `<line x1="${(a.x + (b.x - a.x) * t0).toFixed(1)}" y1="${(a.y + (b.y - a.y) * t0).toFixed(1)}" x2="${(a.x + (b.x - a.x) * t1).toFixed(1)}" y2="${(a.y + (b.y - a.y) * t1).toFixed(1)}" stroke="${CREAM}" stroke-opacity="${opts.stripeOpacity ?? 0.5}" stroke-width="${Math.max(1.4, w * 0.14).toFixed(1)}" stroke-linecap="round" stroke-dasharray="${opts.dash || "3 4"}"/>`;
+  }
+  return s;
+}
+
+export function starSvg(tip, prev, fill = CREAM) {
+  const ang = (Math.atan2(tip.y - prev.y, tip.x - prev.x) * 180) / Math.PI;
+  return `<g transform="translate(${tip.x.toFixed(1)} ${tip.y.toFixed(1)}) rotate(${ang.toFixed(1)})"><path d="M0 -11 L3 -3 L11 0 L3 3 L0 11 L-3 3 L-11 0 L-3 -3 Z" fill="${fill}" stroke="${INK}" stroke-width="1.8" stroke-linejoin="round"/><circle r="2.2" fill="#b04f2f" stroke="${INK}" stroke-width="1"/></g>`;
+}
+
+export function pinwheelSvg(x, y, color = "#b04f2f") {
+  return `<g class="pinwheel" transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><circle r="25" fill="transparent"/><circle r="16" fill="none" stroke="${INK}" stroke-opacity=".7" stroke-width="1.5" stroke-dasharray="3 3"/><g transform="rotate(18)"><path d="M0 -12 L3 -3 L12 0 L3 3 L0 12 L-3 3 L-12 0 L-3 -3 Z" fill="${color}" stroke="${INK}" stroke-width="1.8" stroke-linejoin="round"/></g><circle r="2.6" fill="${CREAM}"/></g>`;
+}
+
+/** A pinned chain of cardstock bones: strips between every pair of points, a brass brad at each joint
+ *  and an optional paper star at the tip. */
+export function chainSvg(pts, widths, color, opts = {}) {
+  let s = "";
+  for (let i = 0; i < pts.length - 1; i++) {
+    s += stripSvg(pts[i], pts[i + 1], widths[Math.min(i, widths.length - 1)], color, {
+      dash: i % 2 ? "4 4" : "2 5",
+      stripeOpacity: opts.stripeOpacity ?? 0.55,
+    });
+  }
+  if (opts.baseBrad !== false) s += brad(pts[0].x, pts[0].y, opts.baseR || 7.2);
+  for (let i = 1; i < pts.length; i++) {
+    s += brad(pts[i].x, pts[i].y, i === pts.length - 1 ? opts.tipR || 6.2 : 5.6);
+  }
+  if (opts.tip === "star") s += starSvg(pts[pts.length - 1], pts[pts.length - 2], opts.tipColor || CREAM);
+  return s;
+}
+
 export { brad as bradSvg };
