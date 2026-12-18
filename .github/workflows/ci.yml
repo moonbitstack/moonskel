@@ -85,6 +85,23 @@ jobs:
         run: |
           moon info --target all && git diff --exit-code
 
+      - name: build the docs engine
+        if: runner.os == 'Linux'
+        run: |
+          moon build --target js --release src/examples/browser
+          mkdir -p docs/engine
+          cp _build/js/release/build/examples/browser/browser.js docs/engine/moonskel.js
+
+      - name: the API reference is up to date
+        if: runner.os == 'Linux'
+        run: |
+          python3 scripts/gen_api.py
+          git diff --exit-code docs/api.html
+
+      - name: the site passes checks
+        if: runner.os == 'Linux'
+        run: python3 scripts/check_site.py
+
       - name: the skills are valid
         if: runner.os == 'Linux'
         run: |

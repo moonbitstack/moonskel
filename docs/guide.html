@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guide — moonskel</title>
+<meta name="description" content="A progressive guide to moonskel: skeletons and poses, clip sampling with SLERP, pose blending and the animation state machine, dual-quaternion skinning, two-bone/FABRIK/CCD inverse kinematics and 2D bones.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23241610'/%3E%3Cg stroke='%234a2c22' stroke-width='3'%3E%3Cpath d='M32 18V8M32 46V56M22 49L12 55M42 49L52 55'/%3E%3Cpath d='M14 18a20 20 0 0 1 10-8' fill='none' stroke='%23e6b75e' stroke-width='4'/%3E%3Cpath d='M40 10a20 20 0 0 1 10 8' fill='none' stroke='%23e6b75e' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='12' fill='%23b04f2f'/%3E%3Ccircle cx='32' cy='18' r='6' fill='%23b04f2f'/%3E%3Ccircle cx='22' cy='49' r='6' fill='%23b04f2f'/%3E%3Ccircle cx='42' cy='49' r='6' fill='%23b04f2f'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%23d9a441'/%3E%3Ccircle cx='32' cy='18' r='2.5' fill='%23d9a441'/%3E%3Ccircle cx='22' cy='49' r='2.5' fill='%23d9a441'/%3E%3Ccircle cx='42' cy='49' r='2.5' fill='%23d9a441'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400;1,8..60,600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<script>
+(() => {
+  try {
+    const stored = sessionStorage.getItem("ms-theme");
+    const query = new URLSearchParams(location.search).get("theme");
+    const pref = (stored === "light" || stored === "dark" || stored === "scheduled") ? stored
+      : ((query === "light" || query === "dark" || query === "scheduled") ? query : "system");
+    const tz = sessionStorage.getItem("ms-tz") || Intl.DateTimeFormat().resolvedOptions().timeZone;
+    let dark;
+    if (pref === "dark") dark = true;
+    else if (pref === "light") dark = false;
+    else if (pref === "scheduled") {
+      const hour = Number(new Intl.DateTimeFormat("en-GB", { timeZone: tz, hour: "2-digit", hour12: false }).format(new Date()));
+      dark = hour < 7 || hour >= 19;
+    } else dark = matchMedia("(prefers-color-scheme: dark)").matches;
+    document.documentElement.dataset.theme = dark ? "dark" : "light";
+  } catch (err) {
+    document.documentElement.dataset.theme = "light";
+  }
+})();
+</script>
+<script src="assets/site.js" defer></script>
+</head>
+<body>
+<div class="sheet">
+  <header class="top">
+    <div class="top-in">
+      <a class="brand" href="index.html" title="moonskel">
+        <img class="brand-mark" src="assets/logo.svg" data-src-hub="assets/logo.svg" data-src-chain="assets/logo-chain.svg" width="36" height="36" alt="">
+        <span class="word">moonskel</span>
+      </a>
+      <nav class="tabs" aria-label="Site">
+        <a href="index.html" data-i18n="nav.home">Home</a>
+        <a href="guide.html" aria-current="page" data-i18n="nav.guide">Guide</a>
+        <a href="api.html" data-i18n="nav.api">API</a>
+        <a href="demo.html" data-i18n="nav.lab">Lab</a>
+      </nav>
+      <div class="tools">
+        <button class="tool" id="settings-btn" type="button" aria-expanded="false" aria-controls="settings" aria-label="Page settings" data-i18n-aria="tools.label">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M3 6h8M14 6h3M3 14h3M9 14h8"/><circle cx="12.5" cy="6" r="2.2" fill="var(--page-light)"/><circle cx="7.5" cy="14" r="2.2" fill="var(--page-light)"/></svg>
+        </button>
+        <a class="tool gh" href="https://github.com/moonbitstack/moonskel" target="_blank" rel="noopener" aria-label="moonskel on GitHub" data-i18n-aria="gh.label">
+          <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38v-1.34c-2.23.48-2.7-1.07-2.7-1.07-.36-.93-.89-1.18-.89-1.18-.73-.5.06-.49.06-.49.81.06 1.23.83 1.23.83.72 1.23 1.88.87 2.34.67.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+        </a>
+      </div>
+      <div class="settings" id="settings" hidden>
+        <h2 data-i18n="set.title">Paper &amp; ink</h2>
+        <p class="sub" data-i18n="set.sub">Saved for this visit only.</p>
+        <div class="field">
+          <span class="lbl" data-i18n="set.theme">Theme</span>
+          <div class="seg" role="group">
+            <button type="button" data-theme-btn="system" aria-pressed="true" data-i18n="theme.system">System</button>
+            <button type="button" data-theme-btn="light" aria-pressed="false" data-i18n="theme.light">Light</button>
+            <button type="button" data-theme-btn="dark" aria-pressed="false" data-i18n="theme.dark">Dark</button>
+            <button type="button" data-theme-btn="scheduled" aria-pressed="false" data-i18n="theme.scheduled">Scheduled</button>
+          </div>
+        </div>
+        <div class="field">
+          <label class="lbl" for="tz-select" data-i18n="set.tz">Time zone</label>
+          <div class="select-wrap"><select class="select" id="tz-select"></select></div>
+        </div>
+        <div class="field">
+          <span class="lbl" data-i18n="set.lang">Language</span>
+          <div class="seg" role="group">
+            <button type="button" data-locale-btn="en" aria-pressed="true">EN</button>
+            <button type="button" data-locale-btn="zh" aria-pressed="false">中文</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="wrap page-head">
+      <div class="kicker">Guide · from a bone to a reach</div>
+      <h1>Build one small rig, <em>step by step.</em></h1>
+      <p>Six short steps walk the whole library: a skeleton and a pose, sampling a clip, blending two poses, skinning one vertex, reaching with three IK solvers, and a planar 2D rig. Each block compiles as written and prints the output shown below it.</p>
+    </section>
+
+    <div class="wrap guide-grid">
+      <aside class="toc" aria-label="On this page">
+        <span class="lbl">In this guide</span>
+        <ol>
+          <li><a href="#step-0"><span class="n">00</span>Install</a></li>
+          <li><a href="#step-1"><span class="n">01</span>Bones &amp; poses</a></li>
+          <li><a href="#step-2"><span class="n">02</span>Sample a clip</a></li>
+          <li><a href="#step-3"><span class="n">03</span>Blend &amp; fade</a></li>
+          <li><a href="#step-4"><span class="n">04</span>Dual-Quat skinning</a></li>
+          <li><a href="#step-5"><span class="n">05</span>Three ways to reach</a></li>
+          <li><a href="#step-6"><span class="n">06</span>2D bones</a></li>
+        </ol>
+      </aside>
+
+      <div class="guide-body">
+        <section class="g-step" id="step-0">
+          <h2><span class="n">00</span>Install</h2>
+          <p>Add the module to a MoonBit project. Its public packages are <code>moonskel</code> (the facade), <code>moonskel/spec</code>, <code>moonskel/sample</code>, <code>moonskel/ik</code>, <code>moonskel/d2</code> and <code>moonskel/laws</code>.</p>
+          <div class="code-card">
+            <div class="code-bar"><span>terminal</span><button class="copy" type="button" data-copy="code-install">Copy</button></div>
+<pre data-lang="sh"><code id="code-install">moon add moonbitstack/moonskel</code></pre>
+          </div>
+          <p style="margin-top:12px">In the snippets below the package aliases are <code>@moonskel</code>, <code>@spec</code>, <code>@sample</code>, <code>@ik</code> and <code>@d2</code>, matching the package names in <code>moon.pkg</code>.</p>
+        </section>
+
+        <section class="g-step" id="step-1">
+          <h2><span class="n">01</span>Bones &amp; poses</h2>
+          <p>A skeleton is a flat array of bones. A parent must come before its children, roots use <code>parent: -1</code>, and <code>local_bind</code> is the rest transform relative to the parent. A pose gives one local transform per bone; <strong>forward kinematics</strong> composes them into world transforms.</p>
+          <div class="code-card">
+            <div class="code-bar"><span>step_1.mbt</span><button class="copy" type="button" data-copy="code-1">Copy</button></div>
+<pre data-lang="mbt"><code id="code-1">test "fold the first rig" {
+  let bones : Array[@spec.Bone] = [
+    { name: "root", parent: -1, local_bind: @spec.Transform::from_pos(1.0, 2.0, 0.0) },
+    { name: "arm", parent: 0, local_bind: @spec.Transform::from_pos(3.0, 0.0, 0.0) },
+  ]
+  let skel = @spec.Skeleton::new(bones)
+  let pose : @spec.Pose = { locals: [bones[0].local_bind, bones[1].local_bind] }
+  let world = @moonskel.forward_kinematics(skel, pose)
+  println("arm at (" + world[1].px.to_string() + ", " + world[1].py.to_string() + ")")
+}</code></pre>
+          </div>
+<pre class="out" data-lang="text">arm at (4, 2)</pre>
+          <div class="hint">The child's local offset is added in the parent's frame: <code>(1, 2) + (3, 0) = (4, 2)</code>. A pose shorter than the skeleton falls back to each bone's bind transform.</div>
+        </section>
+
+        <section class="g-step" id="step-2">
+          <h2><span class="n">02</span>Sample a clip</h2>
+          <p>A clip lists keyframes tagged with a bone index and a time in seconds. <code>sample_clip</code> starts from the bind pose and, for each bone, blends the two keyframes around the playhead: translation linearly and rotation by quaternion SLERP. <code>slerp</code> is exported on its own too.</p>
+          <div class="code-card">
+            <div class="code-bar"><span>step_2.mbt</span><button class="copy" type="button" data-copy="code-2">Copy</button></div>
+<pre data-lang="mbt"><code id="code-2">test "sample a clip" {
+  let skel = @spec.Skeleton::new([
+    { name: "root", parent: -1, local_bind: @spec.Transform::identity() },
+  ])
+  let clip : @spec.Clip = {
+    name: "slide",
+    duration: 1.0,
+    keyframes: [
+      { time: 0.0, bone_idx: 0, local_xform: @spec.Transform::from_pos(0.0, 0.0, 0.0) },
+      { time: 1.0, bone_idx: 0, local_xform: @spec.Transform::from_pos(2.0, 0.0, 0.0) },
+    ],
+  }
+  let pose = @sample.sample_clip(skel, clip, 0.5)
+  println("x at t=0.5: " + pose.locals[0].px.to_string())
+  let q = @sample.slerp(0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.7071067811865476, 0.7071067811865476, 0.5)
+  println("slerp z: " + q.2.to_string())
+}</code></pre>
+          </div>
+<pre class="out" data-lang="text">x at t=0.5: 1
+slerp z: 0.38268343236508984</pre>
+          <div class="hint">Before the first keyframe the earliest keyframe is used; after the last one the latest is held. The hero clip on the <a href="index.html">home page</a> is sampled this way at every frame.</div>
+        </section>
+
+        <section class="g-step" id="step-3">
+          <h2><span class="n">03</span>Blend &amp; fade</h2>
+          <p><code>blend_poses(a, b, w)</code> mixes two poses transform by transform: positions interpolate linearly and rotations by SLERP, clamped to <code>[0, 1]</code>. <code>AnimStateMachine</code> turns a state change into that weight over time, so cross-fades are just a clock.</p>
+          <div class="code-card">
+            <div class="code-bar"><span>step_3.mbt</span><button class="copy" type="button" data-copy="code-3">Copy</button></div>
+<pre data-lang="mbt"><code id="code-3">test "blend poses and step the state machine" {
+  let a : @spec.Pose = { locals: [@spec.Transform::from_pos(0.0, 0.0, 0.0)] }
+  let b : @spec.Pose = { locals: [@spec.Transform::from_pos(4.0, 0.0, 0.0)] }
+  let blended = @sample.blend_poses(a, b, 0.25)
+  println("blend x: " + blended.locals[0].px.to_string())
+  let sm = @sample.AnimStateMachine::new("idle")
+  sm.transition("run", 0.4)
+  println("weight after 0.2 s: " + sm.step(0.2).to_string())
+  let done = sm.step(0.2)
+  println("done weight: " + done.to_string() + ", now in " + sm.current)
+}</code></pre>
+          </div>
+<pre class="out" data-lang="text">blend x: 1
+weight after 0.2 s: 0.5
+done weight: 1, now in run</pre>
+          <div class="hint">The lab's weight slider drives <code>blend_poses</code> in the compiled engine and feeds the result to forward kinematics and skinning.</div>
+        </section>
+
+        <section class="g-step" id="step-4">
+          <h2><span class="n">04</span>Dual-Quat skinning</h2>
+          <p>To deform a rest vertex by a world bone, wrap the bone's translation and rotation into a dual quaternion and transform the point with it. <code>dual_quat_skin_point</code> builds that dual quaternion with <code>moonmath.DualQuat</code>, which keeps rotation and translation together as one rigid motion.</p>
+          <div class="code-card">
+            <div class="code-bar"><span>step_4.mbt</span><button class="copy" type="button" data-copy="code-4">Copy</button></div>
+<pre data-lang="mbt"><code id="code-4">test "skin one vertex" {
+  let (qx, qy, qz, qw) = @sample.slerp(0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.7071067811865476, 0.7071067811865476, 1.0)
+  let bone : @spec.Transform = { px: 2.0, py: 0.0, pz: 0.0, qx, qy, qz, qw }
+  let (x, y, _) = @moonskel.dual_quat_skin_point(bone, (1.0, 0.0, 0.0))
+  println("skinned (" + x.to_string() + ", " + y.to_string() + ")")
+}</code></pre>
+          </div>
+<pre class="out" data-lang="text">skinned (2, 1.0000001192092896)</pre>
+          <div class="hint">The vertex starts at <code>(1, 0, 0)</code>, rotates a quarter turn about Z to <code>(0, 1, 0)</code>, then shifts to <code>(2, 1, 0)</code>. The tiny tail comes from the single-precision fields of <code>moonmath.DualQuat</code>.</div>
+        </section>
+
+        <section class="g-step" id="step-5">
+          <h2><span class="n">05</span>Three ways to reach</h2>
+          <p><code>two_bone_ik_2d(l1, l2, tx, ty)</code> is closed-form and clamps targets outside the reach annulus. For longer chains, <code>solve_ik</code> accepts any <code>IkSolver</code>: <code>FabrikSolver</code> pulls forward and back between iterations, while <code>CcdSolver</code> rotates one joint at a time. Each solver carries its own tolerance preset.</p>
+          <div class="code-card">
+            <div class="code-bar"><span>step_5.mbt</span><button class="copy" type="button" data-copy="code-5">Copy</button></div>
+<pre data-lang="mbt"><code id="code-5">test "three ways to reach" {
+  let (joint, end) = @moonskel.two_bone_ik_2d(3.0, 4.0, 5.0, 0.0)
+  println("2-bone joint=(" + joint.0.to_string() + ", " + joint.1.to_string() + ") end=(" + end.0.to_string() + ", " + end.1.to_string() + ")")
+  let chain = [(0.0, 0.0, 0.0), (2.0, 0.0, 0.0), (4.0, 0.0, 0.0)]
+  let fabrik = @moonskel.solve_ik(@ik.FabrikSolver::new(), chain, (2.5, 1.5, 0.0), max_iter=30)
+  let ccd = @moonskel.solve_ik(@ik.CcdSolver::new(), chain, (2.5, 1.5, 0.0), max_iter=40)
+  println("FABRIK tip=(" + fabrik[2].0.to_string() + ", " + fabrik[2].1.to_string() + ")")
+  println("CCD tip=(" + ccd[2].0.to_string() + ", " + ccd[2].1.to_string() + ")")
+}</code></pre>
+          </div>
+<pre class="out" data-lang="text">2-bone joint=(1.7999999999999998, -2.4000000000000004) end=(5, -8.881784197001252e-16)
+FABRIK tip=(2.5000000350498195, 1.500000123633578)
+CCD tip=(2.5000511791877016, 1.5000307075126214)</pre>
+          <div class="hint">Try all three on the same pinwheel in the <a href="demo.html">lab</a>. The residual chip shows the distance left between the returned tip and the target.</div>
+        </section>
+
+        <section class="g-step" id="step-6">
+          <h2><span class="n">06</span>2D bones</h2>
+          <p>For flat rigs, the <code>d2</code> package works directly in the XY plane. <code>Bone2D</code> stores a length and a local angle in radians, and <code>fk_2d</code> returns the world-space tip of every bone in order.</p>
+          <div class="code-card">
+            <div class="code-bar"><span>step_6.mbt</span><button class="copy" type="button" data-copy="code-6">Copy</button></div>
+<pre data-lang="mbt"><code id="code-6">test "2d bones" {
+  let bones : Array[@d2.Bone2D] = [
+    { name: "upper", parent: -1, length: 2.0, angle_rad: 0.0 },
+    { name: "fore", parent: 0, length: 1.0, angle_rad: 1.5707963267948966 },
+  ]
+  let tips = @d2.fk_2d(bones)
+  let second = tips[1]
+  println("fore tip=(" + second.0.to_string() + ", " + second.1.to_string() + ")")
+}</code></pre>
+          </div>
+<pre class="out" data-lang="text">fore tip=(2, 1)</pre>
+          <div class="hint">Angles accumulate along the chain: the forearm points a quarter turn past its parent and extends one unit upward. <code>@d2.two_bone_ik_2d</code> is the planar counterpart of the 3D solver.</div>
+        </section>
+
+        <div class="band">
+          <div>
+            <h2>Next: push the sliders.</h2>
+            <p>The lab wires these calls to pointers and a range input. The API page lists every public type and function.</p>
+          </div>
+          <div class="actions">
+            <a class="btn" href="demo.html">Open the lab</a>
+            <a class="btn ghost" href="api.html">API reference</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-in">
+      <a class="foot-brand" href="index.html" title="moonskel">
+        <img class="brand-mark" src="assets/logo.svg" data-src-hub="assets/logo.svg" data-src-chain="assets/logo-chain.svg" alt="">
+        <span>moonskel</span>
+      </a>
+      <p class="foot-note">Papercraft edition · skeletal rigs, clip sampling, blending and IK in pure MoonBit.</p>
+      <div class="foot-links">
+        <a href="https://github.com/moonbitstack/moonskel" target="_blank" rel="noopener">GitHub ↗</a>
+        <a href="https://mooncakes.io/docs/moonbitstack/moonskel" target="_blank" rel="noopener">mooncakes ↗</a>
+        <a href="guide.html">Guide</a>
+        <a href="api.html">API</a>
+        <a href="demo.html">Lab</a>
+      </div>
+    </div>
+  </footer>
+</div>
+</body>
+</html>

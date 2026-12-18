@@ -1,0 +1,10 @@
+import {
+  "moonbitlang/core/math",
+  "moonbitstack/moonskel",
+  "moonbitstack/moonskel/d2",
+  "moonbitstack/moonskel/ik",
+  "moonbitstack/moonskel/sample",
+  "moonbitstack/moonskel/spec",
+}
+
+pkgtype(kind: "foreign_library")

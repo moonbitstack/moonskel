@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>API reference — moonskel</title>
+<meta name="description" content="Complete API reference for moonskel: every public type, method, function and trait across moonskel, spec, sample, ik, d2 and laws.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23241610'/%3E%3Cg stroke='%234a2c22' stroke-width='3'%3E%3Cpath d='M32 18V8M32 46V56M22 49L12 55M42 49L52 55'/%3E%3Cpath d='M14 18a20 20 0 0 1 10-8' fill='none' stroke='%23e6b75e' stroke-width='4'/%3E%3Cpath d='M40 10a20 20 0 0 1 10 8' fill='none' stroke='%23e6b75e' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='12' fill='%23b04f2f'/%3E%3Ccircle cx='32' cy='18' r='6' fill='%23b04f2f'/%3E%3Ccircle cx='22' cy='49' r='6' fill='%23b04f2f'/%3E%3Ccircle cx='42' cy='49' r='6' fill='%23b04f2f'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%23d9a441'/%3E%3Ccircle cx='32' cy='18' r='2.5' fill='%23d9a441'/%3E%3Ccircle cx='22' cy='49' r='2.5' fill='%23d9a441'/%3E%3Ccircle cx='42' cy='49' r='2.5' fill='%23d9a441'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400;1,8..60,600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<script>
+(() => {
+  try {
+    const stored = sessionStorage.getItem("ms-theme");
+    const query = new URLSearchParams(location.search).get("theme");
+    const pref = (stored === "light" || stored === "dark" || stored === "scheduled") ? stored
+      : ((query === "light" || query === "dark" || query === "scheduled") ? query : "system");
+    const tz = sessionStorage.getItem("ms-tz") || Intl.DateTimeFormat().resolvedOptions().timeZone;
+    let dark;
+    if (pref === "dark") dark = true;
+    else if (pref === "light") dark = false;
+    else if (pref === "scheduled") {
+      const hour = Number(new Intl.DateTimeFormat("en-GB", { timeZone: tz, hour: "2-digit", hour12: false }).format(new Date()));
+      dark = hour < 7 || hour >= 19;
+    } else dark = matchMedia("(prefers-color-scheme: dark)").matches;
+    document.documentElement.dataset.theme = dark ? "dark" : "light";
+  } catch (err) {
+    document.documentElement.dataset.theme = "light";
+  }
+})();
+</script>
+<script src="assets/site.js" defer></script>
+</head>
+<body>
+<div class="sheet">
+  <header class="top">
+    <div class="top-in">
+      <a class="brand" href="index.html" title="moonskel">
+        <img class="brand-mark" src="assets/logo.svg" data-src-hub="assets/logo.svg" data-src-chain="assets/logo-chain.svg" width="36" height="36" alt="">
+        <span class="word">moonskel</span>
+      </a>
+      <nav class="tabs" aria-label="Site">
+        <a href="index.html" data-i18n="nav.home">Home</a>
+        <a href="guide.html" data-i18n="nav.guide">Guide</a>
+        <a href="api.html" aria-current="page" data-i18n="nav.api">API</a>
+        <a href="demo.html" data-i18n="nav.lab">Lab</a>
+      </nav>
+      <div class="tools">
+        <button class="tool" id="settings-btn" type="button" aria-expanded="false" aria-controls="settings" aria-label="Page settings" data-i18n-aria="tools.label">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M3 6h8M14 6h3M3 14h3M9 14h8"/><circle cx="12.5" cy="6" r="2.2" fill="var(--page-light)"/><circle cx="7.5" cy="14" r="2.2" fill="var(--page-light)"/></svg>
+        </button>
+        <a class="tool gh" href="https://github.com/moonbitstack/moonskel" target="_blank" rel="noopener" aria-label="moonskel on GitHub" data-i18n-aria="gh.label">
+          <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38v-1.34c-2.23.48-2.7-1.07-2.7-1.07-.36-.93-.89-1.18-.89-1.18-.73-.5.06-.49.06-.49.81.06 1.23.83 1.23.83.72 1.23 1.88.87 2.34.67.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+        </a>
+      </div>
+      <div class="settings" id="settings" hidden>
+        <h2 data-i18n="set.title">Paper &amp; ink</h2>
+        <p class="sub" data-i18n="set.sub">Saved for this visit only.</p>
+        <div class="field">
+          <span class="lbl" data-i18n="set.theme">Theme</span>
+          <div class="seg" role="group">
+            <button type="button" data-theme-btn="system" aria-pressed="true" data-i18n="theme.system">System</button>
+            <button type="button" data-theme-btn="light" aria-pressed="false" data-i18n="theme.light">Light</button>
+            <button type="button" data-theme-btn="dark" aria-pressed="false" data-i18n="theme.dark">Dark</button>
+            <button type="button" data-theme-btn="scheduled" aria-pressed="false" data-i18n="theme.scheduled">Scheduled</button>
+          </div>
+        </div>
+        <div class="field">
+          <label class="lbl" for="tz-select" data-i18n="set.tz">Time zone</label>
+          <div class="select-wrap"><select class="select" id="tz-select"></select></div>
+        </div>
+        <div class="field">
+          <span class="lbl" data-i18n="set.lang">Language</span>
+          <div class="seg" role="group">
+            <button type="button" data-locale-btn="en" aria-pressed="true">EN</button>
+            <button type="button" data-locale-btn="zh" aria-pressed="false">中文</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="wrap page-head">
+      <div class="kicker">API reference · 6 packages · 37 entries</div>
+      <h1>Every public bone, <em>listed.</em></h1>
+      <p>Every type, method, function, trait and impl in the module's <code>pkg.generated.mbti</code> files, with the documentation comments from the source. Generated by <code>scripts/gen_api.py</code>; do not edit by hand.</p>
+    </section>
+
+    <div class="wrap api-layout">
+      <aside class="api-nav" aria-label="Packages">
+        <span class="lbl">Packages</span>
+        <ul>
+<li><a href="#pkg-moonskel"><code>moonskel</code><span>4</span></a></li>
+<li><a href="#pkg-spec"><code>spec</code><span>10</span></a></li>
+<li><a href="#pkg-sample"><code>sample</code><span>10</span></a></li>
+<li><a href="#pkg-ik"><code>ik</code><span>5</span></a></li>
+<li><a href="#pkg-d2"><code>d2</code><span>3</span></a></li>
+<li><a href="#pkg-laws"><code>laws</code><span>5</span></a></li>
+        </ul>
+      </aside>
+      <div class="api-body">
+<section class="pkg" id="pkg-moonskel">
+<div class="pkg-head">
+<div class="mod">moonbitstack/moonskel</div>
+<h2><code>moonskel</code></h2>
+<p>Entry points that tie the packages together: solve IK with any solver, run forward kinematics, skin one vertex and solve a planar two-bone arm.</p>
+</div>
+<div class="api-group"><h3>Functions</h3>
+<article class="api-item" id="api-moonskel-dual_quat_skin_point">
+<pre class="sig"><code><span class="kw">pub</span> <span class="kw">fn</span> dual_quat_skin_point(@spec.Transform, (<span class="ty">Double</span>, <span class="ty">Double</span>, <span class="ty">Double</span>)) -&gt; (<span class="ty">Double</span>, <span class="ty">Double</span>, <span class="ty">Double</span>)</code></pre>
+<div class="doc">
+<p>Skins one rest vertex with a bone world transform using a dual quaternion built from <code>moonmath.DualQuat</code>.</p>
+<ul><li><code>world_xform</code> — world transform of the skinning bone.</li><li><code>pt</code> — rest-pose vertex position.</li></ul>
+<p>Returns the deformed vertex position.</p>
+</div>
+</article>
+<article class="api-item" id="api-moonskel-forward_kinematics">
+<pre class="sig"><code><span class="kw">pub</span> <span class="kw">fn</span> forward_kinematics(@spec.Skeleton, @spec.Pose) -&gt; <span class="ty">Array</span>[@spec.Transform]</code></pre>
+<div class="doc">
+<p>Computes world transforms for every bone from a skeleton and a local pose.</p>
+<p>Bones are processed in skeleton order; missing pose entries fall back to the bone bind transform. Returns one world transform per bone.</p>
+</div>
+</article>
+<article class="api-item" id="api-moonskel-solve_ik">
+<pre class="sig"><code><span class="kw">pub</span> <span class="kw">fn</span> solve_ik(&amp;@spec.IkSolver, <span class="ty">Array</span>[(<span class="ty">Double</span>, <span class="ty">Double</span>, <span class="ty">Double</span>)], (<span class="ty">Double</span>, <span class="ty">Double</span>, <span class="ty">Double</span>), max_iter? : <span class="ty">Int32</span>) -&gt; <span class="ty">Array</span>[(<span class="ty">Double</span>, <span class="ty">Double</span>, <span class="ty">Double</span>)]</code></pre>
+<div class="doc">
+<p>Solves inverse kinematics for a joint chain with any <code>IkSolver</code> implementation.</p>
+<ul><li><code>solver</code> — iterative solver used to solve the chain.</li><li><code>joints</code> — joint positions, root first, with fixed bone lengths between neighbours.</li><li><code>target</code> — desired end-effector position.</li><li><code>max_iter</code> — iteration budget; defaults to <code>20</code>.</li></ul>
+</div>
+</article>
+<article class="api-item" id="api-moonskel-two_bone_ik_2d">
+<pre class="sig"><code><span class="kw">pub</span> <span class="kw">fn</span> two_bone_ik_2d(<span class="ty">Double</span>, <span class="ty">Double</span>, <span class="ty">Double</span>, <span class="ty">Double</span>) -&gt; ((<span class="ty">Double</span>, <span class="ty">Double</span>), (<span class="ty">Double</span>, <span class="ty">Double</span>))</code></pre>
+<div class="doc">
+<p>Convenience wrapper around <code>@d2.two_bone_ik_2d</code> with the root at the origin.</p>
+<ul><li><code>l1</code> — length of the first bone.</li><li><code>l2</code> — length of the second bone.</li><li><code>tx</code> — target x coordinate.</li><li><code>ty</code> — target y coordinate.</li></ul>
+<p>Returns <code>(joint, end_effector)</code>; unreachable targets are clamped to the reach boundary.</p>
+</div>
+</article>
+</div>
+</section>
+<section class="pkg" id="pkg-spec">
+<div class="pkg-head">
+<div class="mod">moonbitstack/moonskel/spec</div>
+<h2><code>spec</code></h2>
+<p>The contracts: transforms, bones, skeletons, keyframes, clips, poses and the open <code>IkSolver</code> trait.</p>
+</div>
+<div class="api-group"><h3>Types</h3>
+<article class="api-item" id="api-spec-Bone">
+<pre class="sig"><code><span class="kw">pub</span>(all) <span class="kw">struct</span> Bone {
+  name : <span class="ty">String</span>
+  parent : <span class="ty">Int32</span>
+  local_bind : Transform
+}</code></pre>
+<div class="doc">
+<p>One bone of a skeleton, stored in parent-before-child order.</p>
+<ul><li><code>name</code> — readable identifier of the bone.</li><li><code>parent</code> — index of the parent bone, or <code>-1</code> for a root.</li><li><code>local_bind</code> — rest pose transform relative to the parent.</li></ul>
+</div>
+</article>
+<article class="api-item" id="api-spec-Clip">
+<pre class="sig"><code><span class="kw">pub</span>(all) <span class="kw">struct</span> Clip {
+  name : <span class="ty">String</span>
+  duration : <span class="ty">Double</span>
+  keyframes : <span class="ty">Array</span>[Keyframe]
+}</code></pre>
+<div class="doc">
+<p>A named animation clip.</p>
+<ul><li><code>name</code> — clip name, used by state machines and UI labels.</li><li><code>duration</code> — clip length in seconds.</li><li><code>keyframes</code> — keyframes for all animated bones.</li></ul>
+</div>
+</article>
+<article class="api-item" id="api-spec-IkSolver">
+<pre class="sig"><code><span class="kw">pub</span>(open) <span class="kw">trait</span> IkSolver {
+  <span class="kw">fn</span> solve(<span class="ty">Self</span>, <span class="ty">Array</span>[(<span class="ty">Double</span>, <span class="ty">Double</span>, <span class="ty">Double</span>)], (<span class="ty">Double</span>, <span class="ty">Double</span>, <span class="ty">Double</span>), <span class="ty">Int32</span>) -&gt; <span class="ty">Array</span>[(<span class="ty">Double</span>, <span class="ty">Double</span>, <span class="ty">Double</span>)]
+}</code></pre>
+<div class="doc">
+<p>Open trait for iterative inverse-kinematics solvers.</p>
+<p><code>solve</code> receives the joint positions (root first), the target position and a maximum iteration count, and returns the solved joint positions in the same order. The root stays anchored.</p>
+</div>
+</article>
+<article class="api-item" id="api-spec-Keyframe">
+<pre class="sig"><code><span class="kw">pub</span>(all) <span class="kw">struct</span> Keyframe {
+  time : <span class="ty">Double</span>
+  bone_idx : <span class="ty">Int32</span>
+  local_xform : Transform
+}</code></pre>
+<div class="doc">
+<p>A keyframe of a clip, targeting one bone.</p>
+<ul><li><code>time</code> — keyframe time in seconds, within the clip duration.</li><li><code>bone_idx</code> — index of the animated bone in its skeleton.</li><li><code>local_xform</code> — local transform of the bone at this keyframe.</li></ul>
+</div>
+</article>
+<article class="api-item" id="api-spec-Pose">
+<pre class="sig"><code><span class="kw">pub</span>(all) <span class="kw">struct</span> Pose {
+  locals : <span class="ty">Array</span>[Transform]
+}</code></pre>
+<div class="doc">
+<p>A pose: one local transform per bone, in skeleton order.</p>
+</div>
+</article>
+<article class="api-item" id="api-spec-Skeleton">
+<pre class="sig"><code><span class="kw">pub</span>(all) <span class="kw">struct</span> Skeleton {
+  bones : <span class="ty">Array</span>[Bone]
+}</code></pre>
+<div class="doc">
+<p>A skeleton: bones in parent-before-child order, so a parent index is always smaller than the index of its children.</p>
+</div>
+<div class="members"><span><b>methods</b> <a href="#api-spec-Skeleton-new"><code>new</code></a></span></div>
+</article>
+<article class="api-item" id="api-spec-Skeleton-new">
+<pre class="sig"><code><span class="kw">pub</span> <span class="kw">fn</span> Skeleton::new(<span class="ty">Array</span>[Bone]) -&gt; <span class="ty">Self</span></code></pre>
+<div class="doc">
+<p>Creates a skeleton from <code>bones</code>, which must list every parent before its children.</p>
+</div>
+</article>
+<article class="api-item" id="api-spec-Transform">
+<pre class="sig"><code><span class="kw">pub</span>(all) <span class="kw">struct</span> Transform {
+  px : <span class="ty">Double</span>
+  py : <span class="ty">Double</span>
+  pz : <span class="ty">Double</span>
+  qx : <span class="ty">Double</span>
+  qy : <span class="ty">Double</span>
+  qz : <span class="ty">Double</span>
+  qw : <span class="ty">Double</span>
+}</code></pre>
+<div class="doc">
+<p>A translation and rotation in 3D space.</p>
+<ul><li><code>px</code>, <code>py</code>, <code>pz</code> — translation in rig units; for 2D rigs keep <code>z</code> at <code>0.0</code>.</li><li><code>qx</code>, <code>qy</code>, <code>qz</code>, <code>qw</code> — unit rotation quaternion; identity is <code>(0, 0, 0, 1)</code>.</li></ul>
+</div>
+<div class="members"><span><b>methods</b> <a href="#api-spec-Transform-from_pos"><code>from_pos</code></a>, <a href="#api-spec-Transform-identity"><code>identity</code></a></span></div>
+</article>
+<article class="api-item" id="api-spec-Transform-from_pos">
+<pre class="sig"><code><span class="kw">pub</span> <span class="kw">fn</span> Transform::from_pos(<span class="ty">Double</span>, <span class="ty">Double</span>, <span class="ty">Double</span>) -&gt; <span class="ty">Self</span></code></pre>
+<div class="doc">
+<p>Returns a transform with the given translation and the identity quaternion.</p>
+<ul><li><code>px</code>, <code>py</code>, <code>pz</code> — translation components in rig units.</li></ul>
+</div>
+</article>
+<article class="api-item" id="api-spec-Transform-identity">
+<pre class="sig"><code><span class="kw">pub</span> <span class="kw">fn</span> Transform::identity() -&gt; <span class="ty">Self</span></code></pre>
+<div class="doc">
+<p>Returns the identity transform: zero translation and the identity quaternion.</p>
+</div>
+</article>
+</div>
+</section>
+<section class="pkg" id="pkg-sample">
+<div class="pkg-head">
+<div class="mod">moonbitstack/moonskel/sample</div>
+<h2><code>sample</code></h2>
+<p>Quaternion SLERP, clip sampling, pose blending, dual-quaternion skinning and a small animation state machine.</p>
+</div>
+<div class="api-group"><h3>Types</h3>
+<article class="api-item" id="api-sample-AnimStateMachine">
+<pre class="sig"><code><span class="kw">pub</span>(all) <span class="kw">struct</span> AnimStateMachine {
+  <span class="kw">mut</span> current : <span class="ty">String</span>
+  <span class="kw">mut</span> target : <span class="ty">String</span>?
+  <span class="kw">mut</span> blend_time : <span class="ty">Double</span>
+  <span class="kw">mut</span> elapsed : <span class="ty">Double</span>
+}</code></pre>
+<div class="doc">
+<p>A minimal animation state machine that blends from the current state to a target state over time.</p>
+<ul><li><code>current</code> — active state name.</li><li><code>target</code> — state being blended to, if any.</li><li><code>blend_time</code> — duration of the active transition in seconds.</li><li><code>elapsed</code> — time spent in the active transition in seconds.</li></ul>
+</div>
+<div class="members"><span><b>methods</b> <a href="#api-sample-AnimStateMachine-new"><code>new</code></a>, <a href="#api-sample-AnimStateMachine-step"><code>step</code></a>, <a href="#api-sample-AnimStateMachine-transition"><code>transition</code></a></span></div>
+</article>
+<article class="api-item" id="api-sample-AnimStateMachine-new">
+<pre class="sig"><code><span class="kw">pub</span> <span class="kw">fn</span> AnimStateMachine::new(<span class="ty">String</span>) -&gt; <span class="ty">Self</span></code></pre>
+<div class="doc">
+<p>Creates a state machine resting in <code>initial</code> with a <code>0.2</code> second default blend time.</p>
+</div>
+</article>
+<article class="api-item" id="api-sample-AnimStateMachine-step">
+<pre class="sig"><code><span class="kw">pub</span> <span class="kw">fn</span> AnimStateMachine::step(<span class="ty">Self</span>, <span class="ty">Double</span>) -&gt; <span class="ty">Double</span></code></pre>
+<div class="doc">
+<p>Advances the active transition by <code>dt</code> seconds.</p>
+<p>Returns the blend weight in <code>[0, 1]</code>; reaching <code>1.0</code> promotes the target to <code>current</code> and clears the transition. Returns <code>0.0</code> when no transition is active.</p>
+</div>
+</article>
+<article class="api-item" id="api-sample-AnimStateMachine-transition">
+<pre class="sig"><code><span class="kw">pub</span> <span class="kw">fn</span> AnimStateMachine::transition(<span class="ty">Self</span>, <span class="ty">String</span>, <span class="ty">Double</span>) -&gt; <span class="ty">Unit</span></code></pre>
+<div class="doc">
+<p>Starts a transition to <code>next_state</code> over <code>duration</code> seconds.</p>
+<ul><li><code>next_state</code> — state to blend to; ignored when it equals the current state.</li><li><code>duration</code> — blend time in seconds, clamped to at least <code>1.0e-6</code>.</li></ul>
+</div>
+</article>
+</div>
+<div class="api-group"><h3>Functions</h3>
+<article class="api-item" id="api-sample-blend_poses">
+<pre class="sig"><code><span class="kw">pub</span> <span class="kw">fn</span> blend_poses(@spec.Pose, @spec.Pose, <span class="ty">Double</span>) -&gt; @spec.Pose</code></pre>
+<div class="doc">
+<p>Blends two poses transform by transform using <code>blend_transform</code>.</p>
+<p>The result has as many locals as the shorter of the two poses; each local blends translation linearly and rotation by SLERP with the same weight.</p>
+</div>
+</article>
+<article class="api-item" id="api-sample-blend_transform">
+<pre class="sig"><code><span class="kw">pub</span> <span class="kw">fn</span> blend_transform(@spec.Transform, @spec.Transform, <span class="ty">Double</span>) -&gt; @spec.Transform</code></pre>
+<div class="doc">
+<p>Blends two transforms: translation linearly and rotation by quaternion SLERP.</p>
+<ul><li><code>a</code> — transform at weight <code>0</code>.</li><li><code>b</code> — transform at weight <code>1</code>.</li><li><code>t</code> — blend factor, clamped to <code>[0, 1]</code>.</li></ul>
+</div>
+</article>
+<article class="api-item" id="api-sample-dual_quat_skin_point">
+<pre class="sig"><code><span class="kw">pub</span> <span class="kw">fn</span> dual_quat_skin_point(@spec.Transform, (<span class="ty">Double</span>, <span class="ty">Double</span>, <span class="ty">Double</span>)) -&gt; (<span class="ty">Double</span>, <span class="ty">Double</span>, <span class="ty">Double</span>)</code></pre>
+<div class="doc">
+<p>Dual-Quaternion Skinning (DQS) using <code>moonmath.DualQuat</code>.</p>
+<p>Builds a dual quaternion from the rotation and translation of <code>world_xform</code>, then transforms <code>pt</code> with it. Returns the deformed vertex position.</p>
+</div>
+</article>
+<article class="api-item" id="api-sample-forward_kinematics">
+<pre class="sig"><code><span class="kw">pub</span> <span class="kw">fn</span> forward_kinematics(@spec.Skeleton, @spec.Pose) -&gt; <span class="ty">Array</span>[@spec.Transform]</code></pre>
+<div class="doc">
+<p>Computes world transforms for every bone from a skeleton and local pose transforms.</p>
+<p>Bones are processed in skeleton order; a pose shorter than the skeleton falls back to the bone bind transforms. Returns one world transform per bone.</p>
+</div>
+</article>
+<article class="api-item" id="api-sample-sample_clip">
+<pre class="sig"><code><span class="kw">pub</span> <span class="kw">fn</span> sample_clip(@spec.Skeleton, @spec.Clip, <span class="ty">Double</span>) -&gt; @spec.Pose</code></pre>
+<div class="doc">
+<p>Samples a clip at <code>time</code> seconds and returns a full local pose.</p>
+<p>Every bone starts at its bind transform and is then driven by the two keyframes that bracket <code>time</code> for that bone, mixed with <code>blend_transform</code>. Before the first keyframe the earliest one is used; after the last keyframe the latest one is used.</p>
+</div>
+</article>
+<article class="api-item" id="api-sample-slerp">
+<pre class="sig"><code><span class="kw">pub</span> <span class="kw">fn</span> slerp(<span class="ty">Double</span>, <span class="ty">Double</span>, <span class="ty">Double</span>, <span class="ty">Double</span>, <span class="ty">Double</span>, <span class="ty">Double</span>, <span class="ty">Double</span>, <span class="ty">Double</span>, <span class="ty">Double</span>) -&gt; (<span class="ty">Double</span>, <span class="ty">Double</span>, <span class="ty">Double</span>, <span class="ty">Double</span>)</code></pre>
+<div class="doc">
+<p>Spherical linear interpolation between two rotation quaternions.</p>
+<ul><li><code>ax</code>, <code>ay</code>, <code>az</code>, <code>aw</code> — first unit quaternion.</li><li><code>bx</code>, <code>by</code>, <code>bz</code>, <code>bw</code> — second unit quaternion.</li><li><code>t</code> — blend factor, clamped to <code>[0, 1]</code>.</li></ul>
+<p>Returns the normalized interpolated quaternion <code>(x, y, z, w)</code>. Nearly parallel quaternions fall back to normalized linear interpolation.</p>
+</div>
+</article>
+</div>
+</section>
+<section class="pkg" id="pkg-ik">
+<div class="pkg-head">
+<div class="mod">moonbitstack/moonskel/ik</div>
+<h2><code>ik</code></h2>
+<p>Analytical two-bone IK plus FABRIK and CCD chain solvers, each with its own convergence tolerance preset.</p>
+</div>
+<div class="api-group"><h3>Types</h3>
+<article class="api-item" id="api-ik-CcdSolver">
+<pre class="sig"><code><span class="kw">pub</span>(all) <span class="kw">struct</span> CcdSolver {
+  tol : <span class="ty">Double</span>
+}</code></pre>
+<div class="doc">
+<p>Cyclic Coordinate Descent solver.</p>
+<ul><li><code>tol</code> — stop when the end effector is within this distance of the target.</li></ul>
+</div>
+<div class="members"><span><b>methods</b> <a href="#api-ik-CcdSolver-new"><code>new</code></a></span><span><b>impl</b> pub impl @spec.IkSolver for CcdSolver</span></div>
+</article>
+<article class="api-item" id="api-ik-CcdSolver-new">
+<pre class="sig"><code><span class="kw">pub</span> <span class="kw">fn</span> CcdSolver::new(tol? : <span class="ty">Double</span>) -&gt; <span class="ty">Self</span></code></pre>
+<div class="doc">
+<p>Creates a CCD solver.</p>
+<ul><li><code>tol</code> — convergence tolerance in rig units; defaults to <code>1.0e-4</code>.</li></ul>
+</div>
+</article>
+<article class="api-item" id="api-ik-FabrikSolver">
+<pre class="sig"><code><span class="kw">pub</span>(all) <span class="kw">struct</span> FabrikSolver {
+  tol : <span class="ty">Double</span>
+}</code></pre>
+<div class="doc">
+<p>Forward And Backward Reaching Inverse Kinematics solver.</p>
+<ul><li><code>tol</code> — stop when the end effector is within this distance of the target.</li></ul>
+</div>
+<div class="members"><span><b>methods</b> <a href="#api-ik-FabrikSolver-new"><code>new</code></a></span><span><b>impl</b> pub impl @spec.IkSolver for FabrikSolver</span></div>
+</article>
+<article class="api-item" id="api-ik-FabrikSolver-new">
+<pre class="sig"><code><span class="kw">pub</span> <span class="kw">fn</span> FabrikSolver::new(tol? : <span class="ty">Double</span>) -&gt; <span class="ty">Self</span></code></pre>
+<div class="doc">
+<p>Creates a FABRIK solver.</p>
+<ul><li><code>tol</code> — convergence tolerance in rig units; defaults to <code>1.0e-5</code>.</li></ul>
+</div>
+</article>
+</div>
+<div class="api-group"><h3>Functions</h3>
+<article class="api-item" id="api-ik-solve_two_bone_ik">
+<pre class="sig"><code><span class="kw">pub</span> <span class="kw">fn</span> solve_two_bone_ik((<span class="ty">Double</span>, <span class="ty">Double</span>, <span class="ty">Double</span>), <span class="ty">Double</span>, <span class="ty">Double</span>, (<span class="ty">Double</span>, <span class="ty">Double</span>, <span class="ty">Double</span>)) -&gt; ((<span class="ty">Double</span>, <span class="ty">Double</span>, <span class="ty">Double</span>), (<span class="ty">Double</span>, <span class="ty">Double</span>, <span class="ty">Double</span>))</code></pre>
+<div class="doc">
+<p>Analytical two-bone IK for a root, two bone lengths and a target position.</p>
+<p>The chain bends in the XY plane toward the target. Targets outside the reachable annulus are clamped to the nearest reachable distance. Returns <code>(joint, end_effector)</code>, where <code>joint</code> is the elbow position; <code>z</code> is preserved from <code>root</code>.</p>
+<ul><li><code>root</code> — anchor position of the first bone.</li><li><code>l1</code> — length of the first bone.</li><li><code>l2</code> — length of the second bone.</li><li><code>target</code> — desired end-effector position.</li></ul>
+</div>
+</article>
+</div>
+</section>
+<section class="pkg" id="pkg-d2">
+<div class="pkg-head">
+<div class="mod">moonbitstack/moonskel/d2</div>
+<h2><code>d2</code></h2>
+<p>Planar bones for 2D rigs: <code>Bone2D</code>, forward kinematics <code>fk_2d</code> and a two-bone solver rooted at the origin.</p>
+</div>
+<div class="api-group"><h3>Types</h3>
+<article class="api-item" id="api-d2-Bone2D">
+<pre class="sig"><code><span class="kw">pub</span>(all) <span class="kw">struct</span> Bone2D {
+  name : <span class="ty">String</span>
+  parent : <span class="ty">Int32</span>
+  length : <span class="ty">Double</span>
+  angle_rad : <span class="ty">Double</span>
+}</code></pre>
+<div class="doc">
+<p>A planar bone for 2D rigs.</p>
+<ul><li><code>name</code> — readable identifier of the bone.</li><li><code>parent</code> — index of the parent bone, or <code>-1</code> for a root.</li><li><code>length</code> — bone length in rig units.</li><li><code>angle_rad</code> — local rotation relative to the parent, in radians.</li></ul>
+</div>
+</article>
+</div>
+<div class="api-group"><h3>Functions</h3>
+<article class="api-item" id="api-d2-fk_2d">
+<pre class="sig"><code><span class="kw">pub</span> <span class="kw">fn</span> fk_2d(<span class="ty">Array</span>[Bone2D]) -&gt; <span class="ty">Array</span>[(<span class="ty">Double</span>, <span class="ty">Double</span>)]</code></pre>
+<div class="doc">
+<p>Computes the world-space tip of every bone with planar forward kinematics.</p>
+<p>Bones must be listed parent-before-child. A root starts at the origin with zero inherited angle; each child tip is the parent tip plus its own rotated <code>length</code>. Returns one <code>(x, y)</code> tip per bone in input order.</p>
+</div>
+</article>
+<article class="api-item" id="api-d2-two_bone_ik_2d">
+<pre class="sig"><code><span class="kw">pub</span> <span class="kw">fn</span> two_bone_ik_2d(<span class="ty">Double</span>, <span class="ty">Double</span>, <span class="ty">Double</span>, <span class="ty">Double</span>) -&gt; ((<span class="ty">Double</span>, <span class="ty">Double</span>), (<span class="ty">Double</span>, <span class="ty">Double</span>))</code></pre>
+<div class="doc">
+<p>Analytical two-bone IK with the root at the origin of the XY plane.</p>
+<ul><li><code>l1</code> — length of the first bone.</li><li><code>l2</code> — length of the second bone.</li><li><code>tx</code> — target x coordinate.</li><li><code>ty</code> — target y coordinate.</li></ul>
+<p>Returns <code>(joint, end_effector)</code> as 2D points; unreachable targets are clamped.</p>
+</div>
+</article>
+</div>
+</section>
+<section class="pkg" id="pkg-laws">
+<div class="pkg-head">
+<div class="mod">moonbitstack/moonskel/laws</div>
+<h2><code>laws</code></h2>
+<p>Executable proof laws used by the formal checks: bone ordering, blend clamping, reach bounds, bone counts and chain length.</p>
+</div>
+<div class="api-group"><h3>Functions</h3>
+<article class="api-item" id="api-laws-law_blend_weight_clamped">
+<pre class="sig"><code><span class="kw">pub</span> <span class="kw">fn</span> law_blend_weight_clamped(<span class="ty">Int32</span>) -&gt; <span class="ty">Bool</span></code></pre>
+<div class="doc">
+<p>Law: a blend weight scaled to thousandths stays inside its valid range.</p>
+<ul><li><code>w</code> — blend weight in thousandths, between <code>0</code> and <code>1000</code>.</li></ul>
+</div>
+</article>
+<article class="api-item" id="api-laws-law_bone_count_positive">
+<pre class="sig"><code><span class="kw">pub</span> <span class="kw">fn</span> law_bone_count_positive(<span class="ty">Int32</span>) -&gt; <span class="ty">Bool</span></code></pre>
+<div class="doc">
+<p>Law: a skeleton always contains at least one bone.</p>
+<ul><li><code>n</code> — bone count.</li></ul>
+</div>
+</article>
+<article class="api-item" id="api-laws-law_chain_length_conserved">
+<pre class="sig"><code><span class="kw">pub</span> <span class="kw">fn</span> law_chain_length_conserved(<span class="ty">Int32</span>, <span class="ty">Int32</span>, <span class="ty">Int32</span>) -&gt; <span class="ty">Bool</span></code></pre>
+<div class="doc">
+<p>Law: a chain total equals the sum of its two segment lengths and is at least each segment.</p>
+<ul><li><code>seg1</code> — first segment length.</li><li><code>seg2</code> — second segment length.</li><li><code>total</code> — combined chain length, required to equal <code>seg1 + seg2</code>.</li></ul>
+</div>
+</article>
+<article class="api-item" id="api-laws-law_parent_precedes_child">
+<pre class="sig"><code><span class="kw">pub</span> <span class="kw">fn</span> law_parent_precedes_child(<span class="ty">Int32</span>, <span class="ty">Int32</span>) -&gt; <span class="ty">Bool</span></code></pre>
+<div class="doc">
+<p>Law: a child bone index is strictly greater than its parent index (or a root uses <code>-1</code>).</p>
+<ul><li><code>parent</code> — parent bone index, <code>-1</code> for a root.</li><li><code>child</code> — child bone index.</li></ul>
+</div>
+</article>
+<article class="api-item" id="api-laws-law_two_bone_reach_bound">
+<pre class="sig"><code><span class="kw">pub</span> <span class="kw">fn</span> law_two_bone_reach_bound(<span class="ty">Int32</span>, <span class="ty">Int32</span>, <span class="ty">Int32</span>) -&gt; <span class="ty">Bool</span></code></pre>
+<div class="doc">
+<p>Law: a reachable two-bone target is no farther than the sum of both bone lengths.</p>
+<ul><li><code>l1</code> — length of the first bone.</li><li><code>l2</code> — length of the second bone.</li><li><code>dist</code> — distance from the root to the target, in whole units.</li></ul>
+</div>
+</article>
+</div>
+</section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-in">
+      <a class="foot-brand" href="index.html" title="moonskel">
+        <img class="brand-mark" src="assets/logo.svg" data-src-hub="assets/logo.svg" data-src-chain="assets/logo-chain.svg" alt="">
+        <span>moonskel</span>
+      </a>
+      <p class="foot-note">Papercraft edition · skeletal rigs, clip sampling, blending and IK in pure MoonBit.</p>
+      <div class="foot-links">
+        <a href="https://github.com/moonbitstack/moonskel" target="_blank" rel="noopener">GitHub ↗</a>
+        <a href="https://mooncakes.io/docs/moonbitstack/moonskel" target="_blank" rel="noopener">mooncakes ↗</a>
+        <a href="guide.html">Guide</a>
+        <a href="api.html">API</a>
+        <a href="demo.html">Lab</a>
+      </div>
+    </div>
+  </footer>
+</div>
+</body>
+</html>

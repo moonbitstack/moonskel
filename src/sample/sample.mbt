@@ -49,6 +49,14 @@ fn quat_rotate_vec(
 }
 
 ///|
+/// Spherical linear interpolation between two rotation quaternions.
+///
+/// - `ax`, `ay`, `az`, `aw` — first unit quaternion.
+/// - `bx`, `by`, `bz`, `bw` — second unit quaternion.
+/// - `t` — blend factor, clamped to `[0, 1]`.
+///
+/// Returns the normalized interpolated quaternion `(x, y, z, w)`. Nearly parallel quaternions fall
+/// back to normalized linear interpolation.
 pub fn slerp(
   ax : Double,
   ay : Double,
@@ -91,6 +99,11 @@ pub fn slerp(
 }
 
 ///|
+/// Blends two transforms: translation linearly and rotation by quaternion SLERP.
+///
+/// - `a` — transform at weight `0`.
+/// - `b` — transform at weight `1`.
+/// - `t` — blend factor, clamped to `[0, 1]`.
 pub fn blend_transform(
   a : @spec.Transform,
   b : @spec.Transform,
@@ -120,6 +133,10 @@ pub fn blend_transform(
 }
 
 ///|
+/// Computes world transforms for every bone from a skeleton and local pose transforms.
+///
+/// Bones are processed in skeleton order; a pose shorter than the skeleton falls back to the bone
+/// bind transforms. Returns one world transform per bone.
 pub fn forward_kinematics(
   skel : @spec.Skeleton,
   pose : @spec.Pose,
@@ -170,6 +187,10 @@ pub fn forward_kinematics(
 }
 
 ///|
+/// Blends two poses transform by transform using `blend_transform`.
+///
+/// The result has as many locals as the shorter of the two poses; each local blends translation
+/// linearly and rotation by SLERP with the same weight.
 pub fn blend_poses(a : @spec.Pose, b : @spec.Pose, t : Double) -> @spec.Pose {
   let n = if a.locals.length() < b.locals.length() {
     a.locals.length()
@@ -184,6 +205,11 @@ pub fn blend_poses(a : @spec.Pose, b : @spec.Pose, t : Double) -> @spec.Pose {
 }
 
 ///|
+/// Samples a clip at `time` seconds and returns a full local pose.
+///
+/// Every bone starts at its bind transform and is then driven by the two keyframes that bracket
+/// `time` for that bone, mixed with `blend_transform`. Before the first keyframe the earliest one is
+/// used; after the last keyframe the latest one is used.
 pub fn sample_clip(
   skel : @spec.Skeleton,
   clip : @spec.Clip,
@@ -221,6 +247,9 @@ pub fn sample_clip(
 
 ///|
 /// Dual-Quaternion Skinning (DQS) using `moonmath.DualQuat`.
+///
+/// Builds a dual quaternion from the rotation and translation of `world_xform`, then transforms `pt`
+/// with it. Returns the deformed vertex position.
 pub fn dual_quat_skin_point(
   world_xform : @spec.Transform,
   pt : (Double, Double, Double),
@@ -247,6 +276,12 @@ pub fn dual_quat_skin_point(
 }
 
 ///|
+/// A minimal animation state machine that blends from the current state to a target state over time.
+///
+/// - `current` — active state name.
+/// - `target` — state being blended to, if any.
+/// - `blend_time` — duration of the active transition in seconds.
+/// - `elapsed` — time spent in the active transition in seconds.
 #derive(Eq, Debug)
 pub(all) struct AnimStateMachine {
   mut current : String
@@ -256,11 +291,16 @@ pub(all) struct AnimStateMachine {
 }
 
 ///|
+/// Creates a state machine resting in `initial` with a `0.2` second default blend time.
 pub fn AnimStateMachine::new(initial : String) -> AnimStateMachine {
   { current: initial, target: None, blend_time: 0.2, elapsed: 0.0, }
 }
 
 ///|
+/// Starts a transition to `next_state` over `duration` seconds.
+///
+/// - `next_state` — state to blend to; ignored when it equals the current state.
+/// - `duration` — blend time in seconds, clamped to at least `1.0e-6`.
 pub fn AnimStateMachine::transition(
   self : AnimStateMachine,
   next_state : String,
@@ -274,6 +314,10 @@ pub fn AnimStateMachine::transition(
 }
 
 ///|
+/// Advances the active transition by `dt` seconds.
+///
+/// Returns the blend weight in `[0, 1]`; reaching `1.0` promotes the target to `current` and clears
+/// the transition. Returns `0.0` when no transition is active.
 pub fn AnimStateMachine::step(self : AnimStateMachine, dt : Double) -> Double {
   match self.target {
     None => 0.0

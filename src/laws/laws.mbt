@@ -1,4 +1,8 @@
 ///|
+/// Law: a child bone index is strictly greater than its parent index (or a root uses `-1`).
+///
+/// - `parent` — parent bone index, `-1` for a root.
+/// - `child` — child bone index.
 pub fn law_parent_precedes_child(
   parent : Int32,
   child : Int32,
@@ -10,6 +14,9 @@ pub fn law_parent_precedes_child(
 }
 
 ///|
+/// Law: a blend weight scaled to thousandths stays inside its valid range.
+///
+/// - `w` — blend weight in thousandths, between `0` and `1000`.
 pub fn law_blend_weight_clamped(
   w : Int32,
 ) -> Bool where {
@@ -20,6 +27,11 @@ pub fn law_blend_weight_clamped(
 }
 
 ///|
+/// Law: a reachable two-bone target is no farther than the sum of both bone lengths.
+///
+/// - `l1` — length of the first bone.
+/// - `l2` — length of the second bone.
+/// - `dist` — distance from the root to the target, in whole units.
 pub fn law_two_bone_reach_bound(
   l1 : Int32,
   l2 : Int32,
@@ -32,6 +44,9 @@ pub fn law_two_bone_reach_bound(
 }
 
 ///|
+/// Law: a skeleton always contains at least one bone.
+///
+/// - `n` — bone count.
 pub fn law_bone_count_positive(
   n : Int32,
 ) -> Bool where {
@@ -42,6 +57,11 @@ pub fn law_bone_count_positive(
 }
 
 ///|
+/// Law: a chain total equals the sum of its two segment lengths and is at least each segment.
+///
+/// - `seg1` — first segment length.
+/// - `seg2` — second segment length.
+/// - `total` — combined chain length, required to equal `seg1 + seg2`.
 pub fn law_chain_length_conserved(
   seg1 : Int32,
   seg2 : Int32,

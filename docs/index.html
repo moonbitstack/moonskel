@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>moonskel — skeletal animation cut from paper</title>
+<meta name="description" content="moonskel is a pure MoonBit skeletal animation library: quaternion SLERP clip sampling, pose blending, dual-quaternion skinning, two-bone, FABRIK and CCD inverse kinematics, and 2D bones.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23241610'/%3E%3Cg stroke='%234a2c22' stroke-width='3'%3E%3Cpath d='M32 18V8M32 46V56M22 49L12 55M42 49L52 55'/%3E%3Cpath d='M14 18a20 20 0 0 1 10-8' fill='none' stroke='%23e6b75e' stroke-width='4'/%3E%3Cpath d='M40 10a20 20 0 0 1 10 8' fill='none' stroke='%23e6b75e' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='12' fill='%23b04f2f'/%3E%3Ccircle cx='32' cy='18' r='6' fill='%23b04f2f'/%3E%3Ccircle cx='22' cy='49' r='6' fill='%23b04f2f'/%3E%3Ccircle cx='42' cy='49' r='6' fill='%23b04f2f'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%23d9a441'/%3E%3Ccircle cx='32' cy='18' r='2.5' fill='%23d9a441'/%3E%3Ccircle cx='22' cy='49' r='2.5' fill='%23d9a441'/%3E%3Ccircle cx='42' cy='49' r='2.5' fill='%23d9a441'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400;1,8..60,600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<script>
+(() => {
+  try {
+    const stored = sessionStorage.getItem("ms-theme");
+    const query = new URLSearchParams(location.search).get("theme");
+    const pref = (stored === "light" || stored === "dark" || stored === "scheduled") ? stored
+      : ((query === "light" || query === "dark" || query === "scheduled") ? query : "system");
+    const tz = sessionStorage.getItem("ms-tz") || Intl.DateTimeFormat().resolvedOptions().timeZone;
+    let dark;
+    if (pref === "dark") dark = true;
+    else if (pref === "light") dark = false;
+    else if (pref === "scheduled") {
+      const hour = Number(new Intl.DateTimeFormat("en-GB", { timeZone: tz, hour: "2-digit", hour12: false }).format(new Date()));
+      dark = hour < 7 || hour >= 19;
+    } else dark = matchMedia("(prefers-color-scheme: dark)").matches;
+    document.documentElement.dataset.theme = dark ? "dark" : "light";
+  } catch (err) {
+    document.documentElement.dataset.theme = "light";
+  }
+})();
+</script>
+<script src="assets/site.js" defer></script>
+</head>
+<body>
+<div class="sheet">
+  <header class="top">
+    <div class="top-in">
+      <a class="brand" href="index.html" title="moonskel">
+        <img class="brand-mark" src="assets/logo.svg" data-src-hub="assets/logo.svg" data-src-chain="assets/logo-chain.svg" width="36" height="36" alt="">
+        <span class="word">moonskel</span>
+      </a>
+      <nav class="tabs" aria-label="Site">
+        <a href="index.html" aria-current="page" data-i18n="nav.home">Home</a>
+        <a href="guide.html" data-i18n="nav.guide">Guide</a>
+        <a href="api.html" data-i18n="nav.api">API</a>
+        <a href="demo.html" data-i18n="nav.lab">Lab</a>
+      </nav>
+      <div class="tools">
+        <button class="tool" id="settings-btn" type="button" aria-expanded="false" aria-controls="settings" aria-label="Page settings" data-i18n-aria="tools.label">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M3 6h8M14 6h3M3 14h3M9 14h8"/><circle cx="12.5" cy="6" r="2.2" fill="var(--page-light)"/><circle cx="7.5" cy="14" r="2.2" fill="var(--page-light)"/></svg>
+        </button>
+        <a class="tool gh" href="https://github.com/moonbitstack/moonskel" target="_blank" rel="noopener" aria-label="moonskel on GitHub" data-i18n-aria="gh.label">
+          <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38v-1.34c-2.23.48-2.7-1.07-2.7-1.07-.36-.93-.89-1.18-.89-1.18-.73-.5.06-.49.06-.49.81.06 1.23.83 1.23.83.72 1.23 1.88.87 2.34.67.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+        </a>
+      </div>
+      <div class="settings" id="settings" hidden>
+        <h2 data-i18n="set.title">Paper &amp; ink</h2>
+        <p class="sub" data-i18n="set.sub">Saved for this visit only.</p>
+        <div class="field">
+          <span class="lbl" data-i18n="set.theme">Theme</span>
+          <div class="seg" role="group">
+            <button type="button" data-theme-btn="system" aria-pressed="true" data-i18n="theme.system">System</button>
+            <button type="button" data-theme-btn="light" aria-pressed="false" data-i18n="theme.light">Light</button>
+            <button type="button" data-theme-btn="dark" aria-pressed="false" data-i18n="theme.dark">Dark</button>
+            <button type="button" data-theme-btn="scheduled" aria-pressed="false" data-i18n="theme.scheduled">Scheduled</button>
+          </div>
+        </div>
+        <div class="field">
+          <label class="lbl" for="tz-select" data-i18n="set.tz">Time zone</label>
+          <div class="select-wrap"><select class="select" id="tz-select"></select></div>
+        </div>
+        <div class="field">
+          <span class="lbl" data-i18n="set.lang">Language</span>
+          <div class="seg" role="group">
+            <button type="button" data-locale-btn="en" aria-pressed="true">EN</button>
+            <button type="button" data-locale-btn="zh" aria-pressed="false">中文</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="wrap hero">
+      <div class="hero-copy">
+        <div class="kicker">Pure MoonBit · skeletal animation</div>
+        <h1>A rig you can<br><em>fold and pose.</em></h1>
+        <p class="lede">moonskel samples clips by quaternion SLERP, blends poses, reaches toward a target with two-bone, FABRIK and CCD solvers, and skins paper-thin vertices with dual quaternions — one small library for 2D and 3D rigs.</p>
+        <div class="cta-row">
+          <a class="btn" href="demo.html">Open the lab</a>
+          <a class="btn ghost" href="guide.html">Read the guide</a>
+        </div>
+        <div class="facts" aria-label="At a glance">
+          <div class="fact"><b>3 solvers</b><span>two-bone · FABRIK · CCD</span></div>
+          <div class="fact"><b>DualQuat</b><span>skinning via moonmath</span></div>
+          <div class="fact"><b>2D + 3D</b><span>rigs in one library</span></div>
+        </div>
+      </div>
+
+      <div class="hero-stage">
+        <div class="stage">
+          <div class="stage-head">
+            <span><b>Live</b> · paper arm on moonskel.js</span>
+            <span>Plate 01 · fold &amp; reach</span>
+          </div>
+          <svg class="stage-svg" id="hero-svg" viewBox="0 0 640 500" role="img" aria-label="Pop-up papercraft stage with a paper puppet whose arm is posed live by moonskel compiled to JavaScript">
+            <defs>
+              <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#a58ab0"/><stop offset="1" stop-color="#8d74a1"/>
+              </linearGradient>
+              <filter id="cut" x="-12%" y="-12%" width="124%" height="130%" color-interpolation-filters="sRGB">
+                <feDropShadow dx="2" dy="3" stdDeviation="0" flood-color="#2a1509" flood-opacity=".32"/>
+              </filter>
+              <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+                <feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#2a1509" flood-opacity=".26"/>
+              </filter>
+            </defs>
+            <rect width="640" height="500" fill="url(#sky)"/>
+            <rect x="14" y="14" width="612" height="472" fill="none" stroke="#fbf6ea" stroke-opacity=".32" stroke-width="1.4" stroke-dasharray="3 7"/>
+            <!-- moon, sun rays and paper stars -->
+            <g filter="url(#cut)">
+              <circle cx="516" cy="106" r="42" fill="#e9bf62"/>
+              <path d="M516 44 v-16 M516 168 v14 M454 106 h-16 M578 106 h16 M472 62 l-11 -11 M560 62 l11 -11 M472 150 l-11 11" stroke="#fbf6ea" stroke-width="5" stroke-linecap="round" opacity=".8"/>
+            </g>
+            <circle cx="72" cy="72" r="2.4" fill="#fbf6ea"/><circle cx="150" cy="52" r="1.8" fill="#fbf6ea"/><circle cx="590" cy="196" r="2" fill="#fbf6ea"/><circle cx="432" cy="70" r="1.8" fill="#e9bf62"/>
+            <path d="M92 118 l3 7 7.4 .8 -5.4 4.8 1.6 7.4 -6.6 -3.8 -6.5 3.8 1.6 -7.4 -5.4 -4.8 7.3 -.8 Z" fill="#fbf6ea" opacity=".85"/>
+            <!-- clouds -->
+            <g filter="url(#cut)" opacity=".95">
+              <path d="M52 176 C46 162 62 152 78 156 C84 140 112 138 122 154 C140 150 154 164 148 176 Z" fill="#fbf6ea"/>
+              <path d="M540 170 C536 158 550 150 564 154 C570 140 594 140 602 154 C618 152 630 162 626 170 Z" fill="#f6ead2" opacity=".9"/>
+            </g>
+            <!-- hills -->
+            <path d="M0 360 C90 310 170 322 260 350 C350 320 470 316 640 358 L640 500 L0 500 Z" fill="#7fa25c"/>
+            <path d="M0 392 C120 350 200 372 300 384 C420 352 540 360 640 390 L640 500 L0 500 Z" fill="#5f8a48"/>
+            <path d="M0 424 C120 398 230 408 330 420 C450 404 560 408 640 428 L640 500 L0 500 Z" fill="#486f38"/>
+            <!-- stage floor strip -->
+            <g filter="url(#cut)">
+              <path d="M58 438 C190 410 450 410 582 438 L582 462 C450 490 190 490 58 462 Z" fill="#efe0c2" stroke="#4a2c22" stroke-width="3"/>
+              <path d="M78 444 C210 422 430 422 562 444" fill="none" stroke="#c9ae80" stroke-width="4" stroke-dasharray="2 8" stroke-linecap="round"/>
+            </g>
+            <ellipse cx="322" cy="446" rx="92" ry="12" fill="#2a1509" opacity=".22"/>
+            <!-- swaying paper flora -->
+            <g class="sway">
+              <g filter="url(#cut)">
+                <path d="M92 448 C88 424 82 404 76 384" fill="none" stroke="#2f5c33" stroke-width="4.5" stroke-linecap="round"/>
+                <path d="M78 396 C64 392 54 380 52 366 C68 370 78 380 82 392 Z" fill="#2f7c80" stroke="#4a2c22" stroke-width="2.2" stroke-linejoin="round"/>
+                <path d="M88 420 C104 414 116 402 120 388 C104 392 92 402 88 414 Z" fill="#6f9b54" stroke="#4a2c22" stroke-width="2.2" stroke-linejoin="round"/>
+                <path d="M90 428 C76 424 66 428 58 436 C72 442 84 440 92 434 Z" fill="#e9bf62" stroke="#4a2c22" stroke-width="2.2" stroke-linejoin="round"/>
+                <path d="M120 448 C120 426 124 408 132 390" fill="none" stroke="#2f5c33" stroke-width="4" stroke-linecap="round"/>
+                <path d="M126 410 C114 402 108 390 110 378 C122 384 128 396 128 408 Z" fill="#6f9b54" stroke="#4a2c22" stroke-width="2.2" stroke-linejoin="round"/>
+                <circle cx="133" cy="386" r="9" fill="#c98374" stroke="#4a2c22" stroke-width="2.2"/>
+                <circle cx="133" cy="386" r="3.4" fill="#e9bf62"/>
+                <path d="M164 448 C160 430 154 414 146 398" fill="none" stroke="#2f5c33" stroke-width="3.6" stroke-linecap="round"/>
+                <path d="M150 404 C162 398 170 388 172 376 C158 380 150 390 148 400 Z" fill="#e9bf62" stroke="#4a2c22" stroke-width="2.2" stroke-linejoin="round"/>
+              </g>
+            </g>
+            <g class="sway sway-2">
+              <g filter="url(#cut)">
+                <path d="M540 450 C544 430 550 414 558 398" fill="none" stroke="#2f5c33" stroke-width="4.2" stroke-linecap="round"/>
+                <path d="M554 408 C568 402 578 392 580 378 C564 382 554 392 552 404 Z" fill="#6f9b54" stroke="#4a2c22" stroke-width="2.2" stroke-linejoin="round"/>
+                <path d="M544 430 C528 426 518 414 516 400 C532 404 542 414 546 426 Z" fill="#2f7c80" stroke="#4a2c22" stroke-width="2.2" stroke-linejoin="round"/>
+                <circle cx="560" cy="394" r="10" fill="#e9bf62" stroke="#4a2c22" stroke-width="2.2"/>
+                <circle cx="560" cy="394" r="3.6" fill="#b04f2f"/>
+                <path d="M502 448 C508 434 512 422 514 410" fill="none" stroke="#2f5c33" stroke-width="3.6" stroke-linecap="round"/>
+                <path d="M512 418 C500 412 492 402 490 390 C504 394 512 404 514 414 Z" fill="#6f9b54" stroke="#4a2c22" stroke-width="2.2" stroke-linejoin="round"/>
+              </g>
+            </g>
+
+            <!-- paper puppet body, cut in flat layers -->
+            <g id="hero-puppet" filter="url(#soft)">
+              <!-- legs and boots -->
+              <path d="M294 356 L290 416 L310 416 L316 356 Z" fill="#6e4f3d" stroke="#4a2c22" stroke-width="2.6" stroke-linejoin="round"/>
+              <path d="M328 356 L334 416 L354 416 L350 356 Z" fill="#6e4f3d" stroke="#4a2c22" stroke-width="2.6" stroke-linejoin="round"/>
+              <path d="M288 414 L288 436 C288 442 296 444 312 444 C320 444 322 438 318 430 L310 414 Z" fill="#b04f2f" stroke="#4a2c22" stroke-width="2.6" stroke-linejoin="round"/>
+              <path d="M334 414 L330 430 C326 438 328 444 338 444 C352 444 360 440 358 432 L354 414 Z" fill="#b04f2f" stroke="#4a2c22" stroke-width="2.6" stroke-linejoin="round"/>
+              <path d="M289 436 C300 440 312 440 320 438 M331 438 C342 440 352 438 358 434" fill="none" stroke="#fbf6ea" stroke-opacity=".5" stroke-width="2" stroke-linecap="round"/>
+              <!-- coat -->
+              <path d="M286 246 C306 238 338 238 356 246 L370 342 C374 352 370 360 360 362 C338 368 304 368 282 360 C274 356 272 348 274 338 Z" fill="#d9a441" stroke="#4a2c22" stroke-width="3" stroke-linejoin="round"/>
+              <path d="M300 246 L320 262 L342 246" fill="none" stroke="#4a2c22" stroke-width="2.4" stroke-linejoin="round"/>
+              <path d="M276 316 C302 324 340 324 368 316" fill="none" stroke="#6e4f3d" stroke-width="9" stroke-linecap="round"/>
+              <rect x="312" y="311" width="18" height="17" rx="3" fill="#fbf6ea" stroke="#4a2c22" stroke-width="2.2"/>
+              <rect x="317" y="316" width="8" height="7" rx="1.5" fill="#b04f2f"/>
+              <circle cx="320" cy="284" r="3.4" fill="#4a2c22"/><circle cx="320" cy="300" r="3.4" fill="#4a2c22"/><circle cx="320" cy="343" r="3.4" fill="#4a2c22"/>
+              <path d="M290 336 L306 334 M336 334 L352 336" stroke="#fbf6ea" stroke-opacity=".55" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M320 350 L320 364" stroke="#4a2c22" stroke-width="2.4"/>
+              <!-- head and beret -->
+              <circle cx="322" cy="206" r="32" fill="#f2c9a0" stroke="#4a2c22" stroke-width="3"/>
+              <path d="M292 202 C288 204 286 210 288 214 C294 214 298 210 298 204 Z" fill="#f2c9a0" stroke="#4a2c22" stroke-width="2.4" stroke-linejoin="round"/>
+              <path d="M350 204 C356 206 358 212 356 216 C350 216 346 212 346 206 Z" fill="#f2c9a0" stroke="#4a2c22" stroke-width="2.4" stroke-linejoin="round"/>
+              <path d="M306 214 q5 5 10 0 M330 214 q5 5 10 0" fill="none" stroke="#4a2c22" stroke-width="2.4" stroke-linecap="round"/>
+              <circle cx="300" cy="224" r="5.4" fill="#c98374" opacity=".55"/><circle cx="345" cy="224" r="5.4" fill="#c98374" opacity=".55"/>
+              <path d="M314 230 q8 7 16 0" fill="none" stroke="#8c3a20" stroke-width="2.4" stroke-linecap="round"/>
+              <path d="M288 198 C284 172 302 158 324 158 C348 158 362 174 358 196 C348 206 322 208 302 206 C296 205 291 202 288 198 Z" fill="#b04f2f" stroke="#4a2c22" stroke-width="3" stroke-linejoin="round"/>
+              <path d="M296 196 C310 202 336 202 354 190" fill="none" stroke="#fbf6ea" stroke-opacity=".45" stroke-width="2.4" stroke-linecap="round"/>
+              <circle cx="320" cy="157" r="4.6" fill="#e9bf62" stroke="#4a2c22" stroke-width="2"/>
+              <path d="M352 172 C366 158 382 152 392 156 C386 168 372 180 358 184 Z" fill="#2f7c80" stroke="#4a2c22" stroke-width="2.4" stroke-linejoin="round"/>
+              <path d="M366 166 C372 162 380 158 386 158" fill="none" stroke="#fbf6ea" stroke-opacity=".55" stroke-width="2" stroke-linecap="round"/>
+              <!-- scarf -->
+              <path d="M298 232 C310 244 338 244 350 232 L352 244 C338 256 308 256 296 244 Z" fill="#2f7c80" stroke="#4a2c22" stroke-width="2.6" stroke-linejoin="round"/>
+              <path d="M344 242 C358 250 362 266 358 280 L344 274 C348 262 344 250 338 244 Z" fill="#2f7c80" stroke="#4a2c22" stroke-width="2.6" stroke-linejoin="round"/>
+              <path d="M350 258 C352 264 352 268 352 272" fill="none" stroke="#fbf6ea" stroke-opacity=".45" stroke-width="2" stroke-linecap="round"/>
+            </g>
+
+            <!-- animated arm sleeve + pinwheel target, posed by moonskel.js -->
+            <g id="hero-arm"></g>
+            <g id="hero-target" transform="translate(452 196)" tabindex="0" role="slider" aria-label="Pinwheel target: drag or use arrow keys to pose the paper arm" aria-valuetext="wrist target">
+              <circle r="34" fill="transparent"/>
+              <circle r="25" fill="none" stroke="#fbf6ea" stroke-opacity=".55" stroke-width="1.6" stroke-dasharray="3 5"/>
+              <g id="hero-pin">
+                <path d="M0 0 L9 -16 L0 -26 L-9 -16 Z" fill="#b04f2f" stroke="#4a2c22" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M0 0 L17 -6 L24 -19 L12 -16 Z" fill="#e9bf62" stroke="#4a2c22" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M0 0 L19 8 L17 22 L7 15 Z" fill="#2f7c80" stroke="#4a2c22" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M0 0 L4 19 L-10 25 L-10 13 Z" fill="#fbf6ea" stroke="#4a2c22" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M0 0 L-16 9 L-25 -4 L-13 -8 Z" fill="#c98374" stroke="#4a2c22" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M0 0 L-15 -12 L-8 -24 L2 -13 Z" fill="#e9bf62" stroke="#4a2c22" stroke-width="2" stroke-linejoin="round"/>
+                <circle r="6.4" fill="#d9a441" stroke="#4a2c22" stroke-width="2"/>
+                <circle cx="-1.8" cy="-2" r="1.8" fill="#fbf6ea" opacity=".85"/>
+              </g>
+            </g>
+            <!-- little paper tag on the stage -->
+            <g transform="translate(34 444) rotate(-3)">
+              <rect x="-8" y="-13" width="154" height="24" rx="2" fill="#f6ead2" stroke="#4a2c22" stroke-width="2"/>
+              <circle cx="4" cy="-1" r="3.4" fill="#d9a441" stroke="#4a2c22" stroke-width="1.6"/>
+              <text x="14" y="3" font-family="DM Mono, monospace" font-size="9" letter-spacing="1.2" fill="#4a2c22">POP-UP RIG · PLATE 01</text>
+            </g>
+          </svg>
+          <div class="stage-foot">
+            <span class="readout">
+              <span>mode <b id="hero-mode">clip</b></span>
+              <span>wrist <b id="hero-wrist">—</b></span>
+            </span>
+            <button class="replay" id="hero-replay" type="button">Replay clip</button>
+          </div>
+        </div>
+        <div class="stage-note">
+          <span>Drag the pinwheel to take over with two-bone IK.</span>
+          <span>engine: engine/moonskel.js</span>
+        </div>
+        <div class="frames" id="hero-frames" aria-label="Five sampled frames of the wave clip"></div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <div class="kicker">Inside the folder</div>
+            <h2>Six packages, cut to <em>one fit.</em></h2>
+          </div>
+          <p>Each plate is a package of the module. The root package re-exports the common calls; the rest split contracts, sampling, solvers, 2D bones and proof laws.</p>
+        </div>
+        <div class="plates">
+          <article class="plate">
+            <div class="plate-top"><span>Entry</span>
+              <svg class="plate-icon" viewBox="0 0 42 42" aria-hidden="true"><path d="M8 30 C8 22 14 16 21 16 C28 16 34 22 34 30" fill="none" stroke="#b04f2f" stroke-width="6" stroke-linecap="round"/><path d="M21 16 V10 M21 34 v-6" stroke="#4a2c22" stroke-width="3" stroke-linecap="round"/><circle cx="21" cy="24" r="5" fill="#e9bf62" stroke="#4a2c22" stroke-width="2"/></svg>
+            </div>
+            <h3><code>moonskel</code></h3>
+            <p>Four entry points that tie the packages together: solve IK with any solver, run forward kinematics, skin a vertex and solve a planar two-bone arm.</p>
+            <ul class="refs"><li><a href="api.html#pkg-moonskel">API ↗</a></li><li><a href="guide.html#step-5">Guide: reach</a></li></ul>
+          </article>
+          <article class="plate">
+            <div class="plate-top"><span>Contracts</span>
+              <svg class="plate-icon" viewBox="0 0 42 42" aria-hidden="true"><path d="M7 32 L16 18 L25 27 L35 11" fill="none" stroke="#4a2c22" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7" cy="32" r="4" fill="#b04f2f" stroke="#4a2c22" stroke-width="2"/><circle cx="16" cy="18" r="4" fill="#e9bf62" stroke="#4a2c22" stroke-width="2"/><circle cx="25" cy="27" r="4" fill="#2f7c80" stroke="#4a2c22" stroke-width="2"/><circle cx="35" cy="11" r="4" fill="#fbf6ea" stroke="#4a2c22" stroke-width="2"/></svg>
+            </div>
+            <h3><code>spec</code></h3>
+            <p>Bones, skeletons, keyframes, clips, poses and transforms, plus the open <code>IkSolver</code> trait every chain solver implements.</p>
+            <ul class="refs"><li><a href="api.html#pkg-spec">API ↗</a></li><li><a href="guide.html#step-1">Guide: bones</a></li></ul>
+          </article>
+          <article class="plate">
+            <div class="plate-top"><span>Sampling</span>
+              <svg class="plate-icon" viewBox="0 0 42 42" aria-hidden="true"><path d="M8 14 C16 4 30 6 34 15" fill="none" stroke="#2f7c80" stroke-width="6" stroke-linecap="round"/><path d="M34 28 C26 38 12 36 8 27" fill="none" stroke="#b04f2f" stroke-width="6" stroke-linecap="round"/><circle cx="21" cy="21" r="4.4" fill="#e9bf62" stroke="#4a2c22" stroke-width="2"/></svg>
+            </div>
+            <h3><code>sample</code></h3>
+            <p>Quaternion SLERP, clip sampling, pose blending, dual-quaternion skinning and a small <code>AnimStateMachine</code> for cross-fades.</p>
+            <ul class="refs"><li><a href="api.html#pkg-sample">API ↗</a></li><li><a href="guide.html#step-2">Guide: clips</a></li></ul>
+          </article>
+          <article class="plate">
+            <div class="plate-top"><span>Solvers</span>
+              <svg class="plate-icon" viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="14" fill="none" stroke="#4a2c22" stroke-width="2.4" stroke-dasharray="3 4"/><path d="M21 21 L31 12" stroke="#b04f2f" stroke-width="4.4" stroke-linecap="round"/><path d="M25 22 L34 22 M29 17 L29 27" stroke="#4a2c22" stroke-width="2.4" stroke-linecap="round"/><circle cx="21" cy="21" r="3.4" fill="#e9bf62" stroke="#4a2c22" stroke-width="2"/></svg>
+            </div>
+            <h3><code>ik</code></h3>
+            <p>Analytical two-bone IK for a root, lengths and target, plus FABRIK and CCD for longer chains with a tolerance preset on each solver.</p>
+            <ul class="refs"><li><a href="api.html#pkg-ik">API ↗</a></li><li><a href="guide.html#step-5">Guide: reach</a></li></ul>
+          </article>
+          <article class="plate">
+            <div class="plate-top"><span>Planar</span>
+              <svg class="plate-icon" viewBox="0 0 42 42" aria-hidden="true"><path d="M8 8 V34 H36" fill="none" stroke="#4a2c22" stroke-width="2.4" stroke-linecap="round"/><path d="M12 30 L24 14 L34 22" fill="none" stroke="#2f7c80" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="14" r="3.6" fill="#e9bf62" stroke="#4a2c22" stroke-width="2"/></svg>
+            </div>
+            <h3><code>d2</code></h3>
+            <p>Planar bones for 2D rigs: <code>Bone2D</code>, forward kinematics with <code>fk_2d</code>, and a two-bone solver rooted at the origin.</p>
+            <ul class="refs"><li><a href="api.html#pkg-d2">API ↗</a></li><li><a href="guide.html#step-6">Guide: 2D bones</a></li></ul>
+          </article>
+          <article class="plate">
+            <div class="plate-top"><span>Proofs</span>
+              <svg class="plate-icon" viewBox="0 0 42 42" aria-hidden="true"><path d="M11 7 H29 L33 11 V35 H11 Z" fill="#f6ead2" stroke="#4a2c22" stroke-width="2.4" stroke-linejoin="round"/><path d="M15 22 l4 4 l8 -9" fill="none" stroke="#b04f2f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 12 H26" stroke="#4a2c22" stroke-width="2.4" stroke-linecap="round"/></svg>
+            </div>
+            <h3><code>laws</code></h3>
+            <p>Five executable proof laws: parent-before-child ordering, clamped blend weights, reach bounds, positive bone counts and chain length.</p>
+            <ul class="refs"><li><a href="api.html#pkg-laws">API ↗</a></li></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <div class="kicker">The whole trick</div>
+            <h2>Fold, blend, <em>reach.</em></h2>
+          </div>
+          <p>Every pose in the book follows the same route: local transforms become a pose, a pose becomes world bones, and a world bone can bend paper or reach a target.</p>
+        </div>
+        <div class="steps">
+          <div class="step">
+            <span class="num">01 · SAMPLE</span>
+            <h3>Read the flip-book</h3>
+            <p><code>sample_clip</code> picks the two keyframes around the playhead for each bone and mixes them by SLERP.</p>
+          </div>
+          <div class="step">
+            <span class="num">02 · BLEND</span>
+            <h3>Weight two poses</h3>
+            <p><code>blend_poses</code> applies one weight to every local transform; <code>AnimStateMachine</code> feeds that weight over time.</p>
+          </div>
+          <div class="step">
+            <span class="num">03 · POSE</span>
+            <h3>Reach and skin</h3>
+            <p><code>solve_ik</code> folds a chain toward a target; <code>dual_quat_skin_point</code> carries rest vertices along the world bone.</p>
+          </div>
+        </div>
+        <div class="code-card" style="margin-top:22px;max-width:760px">
+          <div class="code-bar"><span>first_rig.mbt</span><button class="copy" type="button" data-copy="code-first">Copy</button></div>
+<pre data-lang="mbt"><code id="code-first">test "fold the first rig" {
+  let bones : Array[@spec.Bone] = [
+    { name: "root", parent: -1, local_bind: @spec.Transform::from_pos(1.0, 2.0, 0.0) },
+    { name: "arm", parent: 0, local_bind: @spec.Transform::from_pos(3.0, 0.0, 0.0) },
+  ]
+  let skel = @spec.Skeleton::new(bones)
+  let pose : @spec.Pose = { locals: [bones[0].local_bind, bones[1].local_bind] }
+  let world = @moonskel.forward_kinematics(skel, pose)
+  println("arm at (" + world[1].px.to_string() + ", " + world[1].py.to_string() + ")")
+}</code></pre>
+        </div>
+<pre class="out" data-lang="text">arm at (4, 2)</pre>
+        <div class="hint">The same snippet, with imports and more steps, is in the <a href="guide.html">guide</a>.</div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="wrap">
+        <div class="band">
+          <div>
+            <h2>Pin a bone. Pull a target.</h2>
+            <p>The lab runs the compiled library in your browser: drag the pinwheel through two-bone, FABRIK and CCD, then slide a blend weight and watch a skinned sleeve fold.</p>
+          </div>
+          <div class="actions">
+            <a class="btn" href="demo.html">Open the lab</a>
+            <a class="btn ghost" href="api.html">Browse the API</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-in">
+      <a class="foot-brand" href="index.html" title="moonskel">
+        <img class="brand-mark" src="assets/logo.svg" data-src-hub="assets/logo.svg" data-src-chain="assets/logo-chain.svg" alt="">
+        <span>moonskel</span>
+      </a>
+      <p class="foot-note">Papercraft edition · skeletal rigs, clip sampling, blending and IK in pure MoonBit.</p>
+      <div class="foot-links">
+        <a href="https://github.com/moonbitstack/moonskel" target="_blank" rel="noopener">GitHub ↗</a>
+        <a href="https://mooncakes.io/docs/moonbitstack/moonskel" target="_blank" rel="noopener">mooncakes ↗</a>
+        <a href="guide.html">Guide</a>
+        <a href="api.html">API</a>
+        <a href="demo.html">Lab</a>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<script type="module">
+import { ik_two_bone, sample_clip_worlds, arm_lengths } from "./engine/moonskel.js";
+import { limbSvg, armFromWorlds, localPoint, clampToDisc, bradSvg } from "./assets/paper.js";
+
+const [UPPER, FORE, HAND] = JSON.parse(arm_lengths());
+const S = { x: 352, y: 264 };
+const MAX_R = UPPER + FORE - 8;
+const svg = document.getElementById("hero-svg");
+const armG = document.getElementById("hero-arm");
+const target = document.getElementById("hero-target");
+const pin = document.getElementById("hero-pin");
+const modeEl = document.getElementById("hero-mode");
+const wristEl = document.getElementById("hero-wrist");
+const replayBtn = document.getElementById("hero-replay");
+const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+let running = !reduceMotion;
+let t0 = performance.now();
+let targetPos = { x: 452, y: 196 };
+let dragging = false;
+
+const fmt = (p) => `(${p.x.toFixed(1)}, ${p.y.toFixed(1)})`;
+
+function setTarget(p) {
+  targetPos = p;
+  target.setAttribute("transform", `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})`);
+}
+
+function poseWithClip(now) {
+  const t = ((now - t0) / 1000 / 5) % 1;
+  const worlds = JSON.parse(sample_clip_worlds(t));
+  const arm = armFromWorlds(worlds, HAND, S.x, S.y);
+  armG.innerHTML =
+    `<g filter="url(#cut)">` +
+    limbSvg(arm.pts, { widths: [23, 19], colors: ["#e9bf62", "#b04f2f"], hand: "glove", bradR: 6.4 }) +
+    `</g>`;
+  setTarget(arm.pts[2]);
+  pin.style.transform = "";
+  modeEl.textContent = `clip t=${t.toFixed(2)}`;
+  wristEl.textContent = fmt(arm.pts[2]);
+}
+
+function poseWithIK() {
+  const dx = targetPos.x - S.x;
+  const dy = targetPos.y - S.y;
+  const [elbowRel, wristRel] = JSON.parse(ik_two_bone(UPPER, FORE, dx, dy));
+  const elbow = { x: S.x + elbowRel[0], y: S.y + elbowRel[1] };
+  const wrist = { x: S.x + wristRel[0], y: S.y + wristRel[1] };
+  armG.innerHTML =
+    `<g filter="url(#cut)">` +
+    bradSvg(S.x, S.y, 7.6) +
+    limbSvg([S, elbow, wrist], { widths: [23, 19], colors: ["#e9bf62", "#b04f2f"], hand: "glove", bradR: 6.4 }) +
+    `</g>`;
+  setTarget(wrist);
+  const residual = Math.hypot(wrist.x - S.x - dx, wrist.y - S.y - dy);
+  modeEl.textContent = residual > 0.05 ? `ik · clamped ${residual.toFixed(1)}` : "ik · two-bone";
+  wristEl.textContent = fmt(wrist);
+}
+
+function frame(now) {
+  if (running) poseWithClip(now);
+  requestAnimationFrame(frame);
+}
+
+function takeOver() {
+  running = false;
+  poseWithIK();
+}
+
+target.addEventListener("pointerdown", (e) => {
+  dragging = true;
+  takeOver();
+  try { svg.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ }
+  target.focus({ preventScroll: true });
+  e.preventDefault();
+});
+
+svg.addEventListener("pointermove", (e) => {
+  if (!dragging) return;
+  const p = localPoint(svg, e.clientX, e.clientY);
+  setTarget(clampToDisc(p, S.x, S.y, MAX_R));
+  poseWithIK();
+});
+
+const endDrag = (e) => {
+  if (!dragging) return;
+  dragging = false;
+  try { svg.releasePointerCapture(e.pointerId); } catch (err) { /* ignore */ }
+};
+svg.addEventListener("pointerup", endDrag);
+svg.addEventListener("pointercancel", endDrag);
+
+target.addEventListener("keydown", (e) => {
+  const step = e.shiftKey ? 12 : 6;
+  let dx = 0, dy = 0;
+  if (e.key === "ArrowLeft") dx = -step;
+  else if (e.key === "ArrowRight") dx = step;
+  else if (e.key === "ArrowUp") dy = -step;
+  else if (e.key === "ArrowDown") dy = step;
+  else return;
+  e.preventDefault();
+  takeOver();
+  setTarget(clampToDisc({ x: targetPos.x + dx, y: targetPos.y + dy }, S.x, S.y, MAX_R));
+  poseWithIK();
+});
+
+replayBtn.addEventListener("click", () => {
+  if (reduceMotion) {
+    running = false;
+    t0 = performance.now() - 5000; // showing the first frame of the clip
+    poseWithClip(performance.now());
+    return;
+  }
+  running = true;
+  t0 = performance.now();
+});
+
+// five sampled frames under the stage
+const framesEl = document.getElementById("hero-frames");
+const frameTimes = [0, 0.25, 0.5, 0.75, 1];
+frameTimes.forEach((t, i) => {
+  const worlds = JSON.parse(sample_clip_worlds(t));
+  const sc = 0.34;
+  const ox = 24, oy = 66;
+  const arm = armFromWorlds(worlds, HAND, ox, oy, sc);
+  const mini =
+    `<svg viewBox="0 0 128 112" role="img" aria-label="Paper arm sampled at t=${t}">` +
+    `<rect width="128" height="112" rx="2" fill="#f4e8cf"/>` +
+    `<path d="M8 96 H120" stroke="#4a2c22" stroke-opacity=".25" stroke-width="1.4" stroke-dasharray="3 5"/>` +
+    limbSvg(arm.pts, { widths: [8, 7, 5], colors: ["#e9bf62", "#b04f2f", "#2f7c80"], hand: "glove", bradR: 2.6 }) +
+    `</svg><b>t ${t.toFixed(2)}</b>`;
+  const fig = document.createElement("div");
+  fig.className = "frame";
+  fig.innerHTML = mini;
+  framesEl.appendChild(fig);
+});
+
+if (running) {
+  requestAnimationFrame(frame);
+} else {
+  t0 = performance.now() - 1000 * 5;
+  poseWithClip(performance.now());
+}
+</script>
+</body>
+</html>

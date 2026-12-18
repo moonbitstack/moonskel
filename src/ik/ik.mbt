@@ -18,7 +18,16 @@ fn clamp_unit(v : Double) -> Double {
 }
 
 ///|
-/// Analytical 2-bone IK in the XY plane (Z preserved from root).
+/// Analytical two-bone IK for a root, two bone lengths and a target position.
+///
+/// The chain bends in the XY plane toward the target. Targets outside the reachable annulus are
+/// clamped to the nearest reachable distance. Returns `(joint, end_effector)`, where `joint` is the
+/// elbow position; `z` is preserved from `root`.
+///
+/// - `root` — anchor position of the first bone.
+/// - `l1` — length of the first bone.
+/// - `l2` — length of the second bone.
+/// - `target` — desired end-effector position.
 pub fn solve_two_bone_ik(
   root : (Double, Double, Double),
   l1 : Double,
@@ -52,12 +61,18 @@ pub fn solve_two_bone_ik(
 }
 
 ///|
+/// Forward And Backward Reaching Inverse Kinematics solver.
+///
+/// - `tol` — stop when the end effector is within this distance of the target.
 #derive(Eq, Debug)
 pub(all) struct FabrikSolver {
   tol : Double
 }
 
 ///|
+/// Creates a FABRIK solver.
+///
+/// - `tol` — convergence tolerance in rig units; defaults to `1.0e-5`.
 pub fn FabrikSolver::new(tol~ : Double = 1.0e-5) -> FabrikSolver {
   { tol, }
 }
@@ -126,12 +141,18 @@ pub impl @spec.IkSolver for FabrikSolver with fn solve(
 }
 
 ///|
+/// Cyclic Coordinate Descent solver.
+///
+/// - `tol` — stop when the end effector is within this distance of the target.
 #derive(Eq, Debug)
 pub(all) struct CcdSolver {
   tol : Double
 }
 
 ///|
+/// Creates a CCD solver.
+///
+/// - `tol` — convergence tolerance in rig units; defaults to `1.0e-4`.
 pub fn CcdSolver::new(tol~ : Double = 1.0e-4) -> CcdSolver {
   { tol, }
 }

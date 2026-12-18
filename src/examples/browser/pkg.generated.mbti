@@ -1,0 +1,23 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonskel/examples/browser"
+
+// Values
+pub fn arm_lengths() -> String
+
+pub fn blend_worlds(Double) -> String
+
+pub fn ik_chain(Int32, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Int32) -> String
+
+pub fn ik_two_bone(Double, Double, Double, Double) -> String
+
+pub fn sample_clip_worlds(Double) -> String
+
+pub fn skin_point(Double, Double, Double, Double, Double, Double, Double, Double, Double) -> String
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits
