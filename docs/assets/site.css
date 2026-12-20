@@ -8,6 +8,9 @@
   --page-light: #f6ead2;
   --page-deep: #e2cfa9;
   --core: #fbf6ea;
+  --plate-paper: #f4e8cf;
+  --plate-card: #fbf5e6;
+  --plate-sheet: #fbf6ea;
   --ink: #4a2c22;
   --ink-soft: #6e4f3d;
   --ink-faint: #947964;
@@ -44,6 +47,9 @@ html[data-theme="dark"] {
   --page-light: #2e1e17;
   --page-deep: #3a2820;
   --core: #fbf6ea;
+  --plate-paper: #e6d7bc;
+  --plate-card: #efe3cc;
+  --plate-sheet: #eadcc3;
   --ink: #f1e4cb;
   --ink-soft: #c8b39a;
   --ink-faint: #98826d;
@@ -1459,6 +1465,10 @@ html[data-theme="dark"] .spread-right { background: transparent; }
 .sp-tabs button:last-child { border-right: 0; }
 .sp-tabs button:hover { color: var(--ink); background: rgba(127, 92, 62, .1); }
 .sp-tabs button[aria-pressed="true"] { background: var(--ink); color: var(--page); }
+html[data-theme="dark"] .sp-tabs button[aria-pressed="true"] { background: var(--accent); color: #1b110c; border-color: var(--accent); }
+.sp-root-lbl { fill: var(--ink-soft); }
+#hero-sun { cursor: grab; touch-action: none; }
+#hero-sun.dragging { cursor: grabbing; }
 .mini-btn {
   appearance: none;
   border: 0;
@@ -1716,6 +1726,8 @@ html[data-theme="dark"] .solver-tabs button[aria-selected="true"] { color: #1c11
 .slider-top .lbl { font-family: var(--mono); font-size: 9px; letter-spacing: .13em; text-transform: uppercase; color: var(--ink-soft); }
 .slider-top output { font-family: var(--mono); font-size: 16px; color: var(--ink); font-variant-numeric: tabular-nums; }
 .presets { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.presets .replay[aria-pressed="true"], .presets .replay[aria-pressed="true"]:hover { color: #fbf6ea; background: var(--accent); border-color: var(--accent-deep); }
+html[data-theme="dark"] .presets .replay[aria-pressed="true"], html[data-theme="dark"] .presets .replay[aria-pressed="true"]:hover { color: #1c110d; background: var(--accent); }
 
 input[type="range"].brad-range {
   -webkit-appearance: none;
@@ -1892,9 +1904,9 @@ html[data-theme="dark"] .api-item {
   background: color-mix(in srgb, var(--page-deep) 58%, var(--page-light));
 }
 html[data-theme="dark"] .tool:hover,
-html[data-theme="dark"] .seg button:hover,
-html[data-theme="dark"] .replay:hover,
-html[data-theme="dark"] .solver-tabs button:hover,
+html[data-theme="dark"] .seg button:not([aria-pressed="true"]):hover,
+html[data-theme="dark"] .replay:not([aria-pressed="true"]):hover,
+html[data-theme="dark"] .solver-tabs button:not([aria-selected="true"]):hover,
 html[data-theme="dark"] .btn.ghost:hover,
 html[data-theme="dark"] .toc a:hover,
 html[data-theme="dark"] .api-nav a:hover {

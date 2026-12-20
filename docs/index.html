@@ -408,7 +408,7 @@
               </svg>
           </div>
           <div class="stage-controls">
-            <div class="control-note"><span class="brad-demo"></span><span>Grab <b>any brass brad</b> — elbow, wrist, head, knee, ankle, waist</span></div>
+            <div class="control-note"><span class="brad-demo"></span><span>Grab <b>any brass brad</b> — or drag the paper sun</span></div>
             <button class="reset-btn" id="pose-reset" type="button">Reset pose</button>
           </div>
           <div class="stage-ribbon">
@@ -417,7 +417,7 @@
           </div>
         </div>
         <div class="stage-note">
-          <span>13 brass brads · drag any joint · Reset pose returns to the drawn pose</span>
+          <span>Pop-up marionette sheet · poses reset cleanly to the printed fold</span>
           <span>plate 01</span>
         </div>
       </div>
@@ -755,8 +755,11 @@
               </div>
               <div class="spread-right">
                 <svg id="sp-d2" viewBox="0 0 360 290" role="img" aria-label="Interactive planar 2D two-bone solver on graph paper: drag the pinwheel">
+                  <defs>
+                    <clipPath id="d2-paper-clip"><rect x="37" y="45" width="286" height="208" rx="2"/></clipPath>
+                  </defs>
                   <g class="pop" style="--d:.02s">
-                    <rect x="36" y="44" width="288" height="210" rx="3" fill="#fbf6ea" stroke="#4a2c22" stroke-width="2"/>
+                    <rect x="36" y="44" width="288" height="210" rx="3" fill="var(--plate-sheet, #fbf6ea)" stroke="#4a2c22" stroke-width="2"/>
                     <g stroke="#4a2c22" stroke-opacity=".15" stroke-width="1">
                       <path d="M36 104 H324 M36 144 H324 M36 184 H324 M36 224 H324 M76 44 V254 M116 44 V254 M156 44 V254 M196 44 V254 M236 44 V254 M276 44 V254"/>
                     </g>
@@ -1014,26 +1017,63 @@ const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-mo
       }
     }
   }
+  const sunEl = document.getElementById("hero-sun");
+  const SUN_REST = { x: 404, y: 182 };
+  const sunOffset = { x: 0, y: 0 };
+  let sunDrag = null;
+  function renderSun() {
+    if (sunEl) sunEl.setAttribute("transform", `translate(${f1(sunOffset.x)} ${f1(sunOffset.y)})`);
+  }
   fig.addEventListener("pointerdown", e => {
     const hit = e.target.closest(".handle-hit, .brad-group");
-    if (!hit) return;
-    const name = hit.getAttribute("data-handle") || hit.closest("[data-handle]")?.getAttribute("data-handle");
-    if (!name) return;
-    const p = svgLocal(fig, e);
-    activeHandle = name;
-    dragging = { name, startRoot: { x: p.x, y: p.y } };
-    try { fig.setPointerCapture(e.pointerId); } catch (err) {}
-    liveDot.classList.add("on");
-    renderHero();
-    e.preventDefault();
+    if (hit) {
+      const name = hit.getAttribute("data-handle") || hit.closest("[data-handle]")?.getAttribute("data-handle");
+      if (!name) return;
+      const p = svgLocal(fig, e);
+      activeHandle = name;
+      dragging = { name, startRoot: { x: p.x, y: p.y } };
+      try { fig.setPointerCapture(e.pointerId); } catch (err) {}
+      liveDot.classList.add("on");
+      renderHero();
+      e.preventDefault();
+      return;
+    }
+    if (e.target.closest("#hero-sun")) {
+      const p = svgLocal(fig, e);
+      sunDrag = { dx: p.x - (SUN_REST.x + sunOffset.x), dy: p.y - (SUN_REST.y + sunOffset.y) };
+      activeHandle = null;
+      if (sunEl) sunEl.classList.add("dragging");
+      try { fig.setPointerCapture(e.pointerId); } catch (err) {}
+      liveDot.classList.add("on");
+      e.preventDefault();
+    }
   });
   fig.addEventListener("pointermove", e => {
+    if (sunDrag) {
+      const p = svgLocal(fig, e);
+      const sx = clamp(p.x - sunDrag.dx, 150, 490);
+      const sy = clamp(p.y - sunDrag.dy, 118, 340);
+      sunOffset.x = sx - SUN_REST.x;
+      sunOffset.y = sy - SUN_REST.y;
+      renderSun();
+      applyDrag("handR", { x: sx - 28, y: sy + 8 });
+      renderHero();
+      jointReadout.textContent = "Paper Sun · right arm IK";
+      jointCoord.textContent = `x ${f1(sx)} · y ${f1(sy)}`;
+      return;
+    }
     if (!dragging) return;
     const p = svgLocal(fig, e);
     applyDrag(dragging.name, p);
     renderHero();
   });
   const endDrag = () => {
+    if (sunDrag) {
+      sunDrag = null;
+      if (sunEl) sunEl.classList.remove("dragging");
+      liveDot.classList.remove("on");
+      return;
+    }
     if (!dragging) return;
     dragging = null;
     liveDot.classList.remove("on");
@@ -1044,6 +1084,8 @@ const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-mo
   document.getElementById("pose-reset").addEventListener("click", () => {
     BONE_IDS.forEach(id => { BONES[id].rot = 0; });
     rootPos.x = REST.x; rootPos.y = REST.y;
+    sunOffset.x = 0; sunOffset.y = 0;
+    renderSun();
     activeHandle = null;
     renderHero();
   });
@@ -1517,14 +1559,17 @@ function renderSpec() {
   const pts = solved.map((p) => ({ x: p[0], y: p[1] }));
   const tip = pts[3];
   let html = chainSvg(pts, [18, 17, 15], "#fbf6ea", { tip: "star", tipColor: "#f6ead2", baseR: 7.2, tipR: 6.0 });
+  const mid = (a, b) => ({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 });
   const labels = [
-    { s: "ROOT", p: pts[0], dx: 0, dy: 38, anchor: "middle", fill: "#4a2c22", op: ".75" },
-    { s: "BONE 01", p: pts[1], dx: 13, dy: -9, anchor: "start", fill: "#f6ead2", op: ".85" },
-    { s: "BONE 02", p: pts[2], dx: 13, dy: 19, anchor: "start", fill: "#f6ead2", op: ".85" },
-    { s: "TIP", p: pts[3], dx: 15, dy: -11, anchor: "start", fill: "#f6ead2", op: ".9" },
+    { s: "ROOT", p: pts[0], dx: 0, dy: 34, anchor: "middle", cls: "sp-root-lbl", op: ".92", halo: false },
+    { s: "BONE 01", p: mid(pts[0], pts[1]), dx: 14, dy: 4, anchor: "start", fill: "#f6ead2", op: ".92", halo: true },
+    { s: "BONE 02", p: mid(pts[1], pts[2]), dx: 14, dy: 2, anchor: "start", fill: "#f6ead2", op: ".92", halo: true },
+    { s: "TIP", p: pts[3], dx: 15, dy: -11, anchor: "start", fill: "#f6ead2", op: ".96", halo: true },
   ];
   for (const l of labels) {
-    html += `<text x="${f1(l.p.x + l.dx)}" y="${f1(l.p.y + l.dy)}" text-anchor="${l.anchor}" font-family="DM Mono, monospace" font-size="8.5" letter-spacing="1" fill="${l.fill}" fill-opacity="${l.op}">${l.s}</text>`;
+    const fillAttr = l.cls ? `class="${l.cls}"` : `fill="${l.fill}"`;
+    const haloAttr = l.halo ? ` stroke="#253b52" stroke-width="2.6" stroke-opacity=".65" paint-order="stroke" stroke-linejoin="round"` : "";
+    html += `<text x="${f1(l.p.x + l.dx)}" y="${f1(l.p.y + l.dy)}" text-anchor="${l.anchor}" font-family="DM Mono, monospace" font-size="8.5" letter-spacing="1" ${fillAttr} fill-opacity="${l.op}"${haloAttr}>${l.s}</text>`;
   }
   specChainG.innerHTML = html;
   specReadout.textContent = `tip ${f1(tip.x)}, ${f1(tip.y)}`;
@@ -1726,7 +1771,7 @@ function renderD2() {
   const elbow = { x: D2_S.x + elbowRel[0], y: D2_S.y + elbowRel[1] };
   const wrist = { x: D2_S.x + wristRel[0], y: D2_S.y + wristRel[1] };
   const pts = [D2_S, elbow, wrist];
-  let html = `<circle cx="${D2_S.x}" cy="${D2_S.y}" r="178" fill="none" stroke="#4a2c22" stroke-opacity=".16" stroke-width="1.4" stroke-dasharray="3 6"/>`;
+  let html = `<circle cx="${D2_S.x}" cy="${D2_S.y}" r="178" clip-path="url(#d2-paper-clip)" fill="none" stroke="#4a2c22" stroke-opacity=".18" stroke-width="1.4" stroke-dasharray="3 6"/>`;
   html += chainSvg(pts, [19, 17], "#b04f2f", { tip: "star", tipColor: "#f6ead2", baseR: 7.2, tipR: 6.0 });
   html += sideLabel(pts[0], pts[1], "l1") + sideLabel(pts[1], pts[2], "l2");
   const a1 = Math.atan2(pts[1].y - pts[0].y, pts[1].x - pts[0].x);

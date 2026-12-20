@@ -1,0 +1,29 @@
+midsceneVersion: 1.17.7
+cacheId: moonskel-site
+caches:
+  - type: plan
+    prompt: Click the "IV · d2" spread tab
+    yamlWorkflow: |
+      tasks:
+        - name: Click the "IV · d2" spread tab
+          flow:
+            - aiTap: ''
+              locate: the "IV · D2" spread tab in the right sidebar list
+  - type: plan
+    prompt: Click the "Lab" navigation link
+    yamlWorkflow: |
+      tasks:
+        - name: Click the "Lab" navigation link
+          flow:
+            - aiTap: ''
+              locate: the "LAB" navigation link in the top navigation bar
+  - type: locate
+    prompt: the "IV · D2" spread tab in the right sidebar list
+    cache:
+      xpaths:
+        - /html/body/div[1]/main[1]/section[3]/div[1]/div[2]/div[2]/button[normalize-space()="IV · d2 Flat page"]
+  - type: locate
+    prompt: the "LAB" navigation link in the top navigation bar
+    cache:
+      xpaths:
+        - /html/body/div[1]/header[1]/div[1]/nav[1]/a[normalize-space()="Lab"]
