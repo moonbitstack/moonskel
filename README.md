@@ -63,3 +63,7 @@ test "readme blend and reach" {
 ## Site
 
 The papercraft edition lives in `docs/`: the home page poses a paper puppet with the library compiled to JavaScript, the guide walks every package, the lab lets you drag a target through all three IK solvers and slide a blend weight, and the API reference lists every public item.
+
+## Conformance
+
+CI verifies all targets on `ubuntu-26.04`, `macos-26`, and `windows-2025`, and runs a parallel `conformance` job covering `moon prove src/laws` formal invariants, `scripts/verify_skel_ref.py`, `moon test` conformance suite. An `e2e` job also exercises the rendered user-facing interface.
