@@ -1,6 +1,6 @@
 name = "moonbitstack/moonskel"
 
-version = "0.1.2"
+version = "0.1.3"
 
 readme = "README.md"
 
@@ -13,6 +13,6 @@ description = "MoonBit moonskel library."
 source = "src"
 
 import {
-  "moonbitstack/moonmath@0.4.1",
-  "moonbitstack/moonvec@0.2.2",
+  "moonbitstack/moonmath@0.4.2",
+  "moonbitstack/moonvec@0.2.4",
 }
