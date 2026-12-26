@@ -1,6 +1,6 @@
 name = "moonbitstack/moonskel"
 
-version = "0.2.2"
+version = "0.2.3"
 
 readme = "README.md"
 
@@ -25,6 +25,6 @@ description = "Skeletal animation, pose blending, two-bone/FABRIK IK, and state 
 source = "src"
 
 import {
-  "moonbitstack/moonmath@0.5.0",
-  "moonbitstack/moonvec@0.2.6",
+  "moonbitstack/moonmath@0.5.1",
+  "moonbitstack/moonvec@0.2.7",
 }
