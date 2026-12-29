@@ -29,6 +29,16 @@ fn quat_mul(
 }
 
 ///|
+fn quat_conj(
+  qx : Double,
+  qy : Double,
+  qz : Double,
+  qw : Double,
+) -> (Double, Double, Double, Double) {
+  (-qx, -qy, -qz, qw)
+}
+
+///|
 fn quat_rotate_vec(
   qx : Double,
   qy : Double,
@@ -46,6 +56,27 @@ fn quat_rotate_vec(
     vy + qw * ty + (qz * tx - qx * tz),
     vz + qw * tz + (qx * ty - qy * tx),
   )
+}
+
+///|
+fn quat_angle_diff(
+  ax : Double,
+  ay : Double,
+  az : Double,
+  aw : Double,
+  bx : Double,
+  by : Double,
+  bz : Double,
+  bw : Double,
+) -> Double {
+  let mut dot = ax * bx + ay * by + az * bz + aw * bw
+  if dot < 0.0 {
+    dot = -dot
+  }
+  if dot > 1.0 {
+    dot = 1.0
+  }
+  2.0 * @math.acos(dot)
 }
 
 ///|
@@ -99,7 +130,7 @@ pub fn slerp(
 }
 
 ///|
-/// Blends two transforms: translation linearly and rotation by quaternion SLERP.
+/// Blends two transforms: translation and scale linearly, rotation by quaternion SLERP.
 ///
 /// - `a` — transform at weight `0`.
 /// - `b` — transform at weight `1`.
@@ -129,61 +160,10 @@ pub fn blend_transform(
     qy,
     qz,
     qw,
+    sx: a.sx + alpha * (b.sx - a.sx),
+    sy: a.sy + alpha * (b.sy - a.sy),
+    sz: a.sz + alpha * (b.sz - a.sz),
   }
-}
-
-///|
-/// Computes world transforms for every bone from a skeleton and local pose transforms.
-///
-/// Bones are processed in skeleton order; a pose shorter than the skeleton falls back to the bone
-/// bind transforms. Returns one world transform per bone.
-pub fn forward_kinematics(
-  skel : @spec.Skeleton,
-  pose : @spec.Pose,
-) -> Array[@spec.Transform] {
-  let world : Array[@spec.Transform] = []
-  for i = 0; i < skel.bones.length(); i = i + 1 {
-    let bone = skel.bones[i]
-    let loc = if i < pose.locals.length() {
-      pose.locals[i]
-    } else {
-      bone.local_bind
-    }
-    if bone.parent < 0 || bone.parent >= i {
-      world.push(loc)
-    } else {
-      let p = world[bone.parent]
-      let (rx, ry, rz) = quat_rotate_vec(
-        p.qx,
-        p.qy,
-        p.qz,
-        p.qw,
-        loc.px,
-        loc.py,
-        loc.pz,
-      )
-      let (qx, qy, qz, qw) = quat_mul(
-        p.qx,
-        p.qy,
-        p.qz,
-        p.qw,
-        loc.qx,
-        loc.qy,
-        loc.qz,
-        loc.qw,
-      )
-      world.push({
-        px: p.px + rx,
-        py: p.py + ry,
-        pz: p.pz + rz,
-        qx,
-        qy,
-        qz,
-        qw,
-      })
-    }
-  }
-  world
 }
 
 ///|
@@ -246,33 +226,74 @@ pub fn sample_clip(
 }
 
 ///|
-/// Dual-Quaternion Skinning (DQS) using `moonmath.DualQuat`.
-///
-/// Builds a dual quaternion from the rotation and translation of `world_xform`, then transforms `pt`
-/// with it. Returns the deformed vertex position.
-pub fn dual_quat_skin_point(
-  world_xform : @spec.Transform,
-  pt : (Double, Double, Double),
-) -> (Double, Double, Double) {
-  let q = @moonmath.Quat::new(
-    Float::from_double(world_xform.qx),
-    Float::from_double(world_xform.qy),
-    Float::from_double(world_xform.qz),
-    Float::from_double(world_xform.qw),
-  )
-  let t = @moonmath.Vec3::new(
-    Float::from_double(world_xform.px),
-    Float::from_double(world_xform.py),
-    Float::from_double(world_xform.pz),
-  )
-  let dq = @moonmath.DualQuat::from_rotation_translation(q, t)
-  let p = @moonmath.Vec3::new(
-    Float::from_double(pt.0),
-    Float::from_double(pt.1),
-    Float::from_double(pt.2),
-  )
-  let out = dq.transform_point(p)
-  (out.x.to_double(), out.y.to_double(), out.z.to_double())
+/// Extracted root-bone motion delta between two clip times.
+#derive(Eq, Debug)
+pub(all) struct RootMotion {
+  dx : Double
+  dy : Double
+  dz : Double
+  dyaw : Double
+}
+
+///|
+fn quat_yaw(qx : Double, qy : Double, qz : Double, qw : Double) -> Double {
+  @math.atan2(2.0 * (qw * qy + qx * qz), 1.0 - 2.0 * (qy * qy + qz * qz))
+}
+
+///|
+fn wrap_angle(a : Double) -> Double {
+  let mut r = a
+  while r > @math.PI {
+    r -= 2.0 * @math.PI
+  }
+  while r < -@math.PI {
+    r += 2.0 * @math.PI
+  }
+  r
+}
+
+///|
+/// Extracts root-bone translation and yaw delta from `t0` to `t1`, handling loop wrap-around.
+pub fn extract_root_motion(
+  skel : @spec.Skeleton,
+  clip : @spec.Clip,
+  t0 : Double,
+  t1 : Double,
+  looping~ : Bool = true,
+) -> RootMotion {
+  if skel.bones.length() == 0 || clip.duration <= 1.0e-12 {
+    return { dx: 0.0, dy: 0.0, dz: 0.0, dyaw: 0.0, }
+  }
+  let p0 = sample_clip(skel, clip, t0).locals[0]
+  if looping && t1 < t0 {
+    let p_end = sample_clip(skel, clip, clip.duration).locals[0]
+    let p_beg = sample_clip(skel, clip, 0.0).locals[0]
+    let p1 = sample_clip(skel, clip, t1).locals[0]
+    {
+      dx: p_end.px - p0.px + (p1.px - p_beg.px),
+      dy: p_end.py - p0.py + (p1.py - p_beg.py),
+      dz: p_end.pz - p0.pz + (p1.pz - p_beg.pz),
+      dyaw: wrap_angle(
+        quat_yaw(p_end.qx, p_end.qy, p_end.qz, p_end.qw) -
+        quat_yaw(p0.qx, p0.qy, p0.qz, p0.qw) +
+        (
+          quat_yaw(p1.qx, p1.qy, p1.qz, p1.qw) -
+          quat_yaw(p_beg.qx, p_beg.qy, p_beg.qz, p_beg.qw)
+        ),
+      ),
+    }
+  } else {
+    let p1 = sample_clip(skel, clip, t1).locals[0]
+    {
+      dx: p1.px - p0.px,
+      dy: p1.py - p0.py,
+      dz: p1.pz - p0.pz,
+      dyaw: wrap_angle(
+        quat_yaw(p1.qx, p1.qy, p1.qz, p1.qw) -
+        quat_yaw(p0.qx, p0.qy, p0.qz, p0.qw),
+      ),
+    }
+  }
 }
 
 ///|
@@ -298,9 +319,6 @@ pub fn AnimStateMachine::new(initial : String) -> AnimStateMachine {
 
 ///|
 /// Starts a transition to `next_state` over `duration` seconds.
-///
-/// - `next_state` — state to blend to; ignored when it equals the current state.
-/// - `duration` — blend time in seconds, clamped to at least `1.0e-6`.
 pub fn AnimStateMachine::transition(
   self : AnimStateMachine,
   next_state : String,
@@ -315,9 +333,6 @@ pub fn AnimStateMachine::transition(
 
 ///|
 /// Advances the active transition by `dt` seconds.
-///
-/// Returns the blend weight in `[0, 1]`; reaching `1.0` promotes the target to `current` and clears
-/// the transition. Returns `0.0` when no transition is active.
 pub fn AnimStateMachine::step(self : AnimStateMachine, dt : Double) -> Double {
   match self.target {
     None => 0.0

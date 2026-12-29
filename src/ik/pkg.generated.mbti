@@ -7,24 +7,77 @@ import {
 }
 
 // Values
+pub fn solve_aim_ik(Array[(Double, Double, Double)], (Double, Double, Double), AimConfig) -> Array[(Double, Double, Double, Double)]
+
 pub fn solve_two_bone_ik((Double, Double, Double), Double, Double, (Double, Double, Double)) -> ((Double, Double, Double), (Double, Double, Double))
+
+pub fn solve_two_bone_pole((Double, Double, Double), Double, Double, (Double, Double, Double), (Double, Double, Double), soft_lock? : Double) -> ((Double, Double, Double), (Double, Double, Double))
 
 // Errors
 
 // Types and methods
 #derive(Eq, @debug.Debug)
+pub(all) struct AimConfig {
+  forward : (Double, Double, Double)
+  weights : Array[Double]
+}
+
+#derive(Eq, @debug.Debug)
 pub(all) struct CcdSolver {
   tol : Double
+  limits : Array[JointLimit]
 }
-pub fn CcdSolver::new(tol? : Double) -> Self
+pub fn CcdSolver::new(tol? : Double, limits? : Array[JointLimit]) -> Self
 pub impl @spec.IkSolver for CcdSolver
 
 #derive(Eq, @debug.Debug)
 pub(all) struct FabrikSolver {
   tol : Double
+  limits : Array[JointLimit]
 }
-pub fn FabrikSolver::new(tol? : Double) -> Self
+pub fn FabrikSolver::new(tol? : Double, limits? : Array[JointLimit]) -> Self
 pub impl @spec.IkSolver for FabrikSolver
+
+#derive(Eq, @debug.Debug)
+pub(all) struct FootConfig {
+  thigh_len : Double
+  shin_len : Double
+  foot_height : Double
+  ray_above : Double
+  ray_max_dist : Double
+  max_pelvis_drop : Double
+}
+pub fn FootConfig::default() -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) struct FootPlantResult {
+  pelvis_drop : Double
+  left : LegIkResult
+  right : LegIkResult
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct FootPlantSolver {
+  cfg : FootConfig
+}
+pub fn FootPlantSolver::new(cfg? : FootConfig) -> Self
+pub fn FootPlantSolver::solve(Self, &@spec.GroundCast, (Double, Double, Double), (Double, Double, Double), (Double, Double, Double), (Double, Double, Double), (Double, Double, Double), (Double, Double, Double)) -> FootPlantResult
+
+#derive(Eq, @debug.Debug)
+pub(all) enum JointLimit {
+  Unconstrained
+  Cone(Double)
+  Hinge(Double, Double)
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct LegIkResult {
+  hip : (Double, Double, Double)
+  knee : (Double, Double, Double)
+  ankle : (Double, Double, Double)
+  ground_normal : (Double, Double, Double)
+  hit : Bool
+}
 
 // Type aliases
 

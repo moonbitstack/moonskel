@@ -1,0 +1,85 @@
+// Generated file, DON'T EDIT IT
+package "moonbitstack/moonskel/spring"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitstack/moonskel/spec",
+}
+
+// Values
+pub fn push_out(Double, Double, Double, Double, SpringCollider) -> (Double, Double, Double)
+
+pub fn resolve_colliders(Double, Double, Double, Double, Array[SpringCollider]) -> (Double, Double, Double)
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct CapsuleCollider {
+  ax : Double
+  ay : Double
+  az : Double
+  bx : Double
+  by : Double
+  bz : Double
+  radius : Double
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct PlaneCollider {
+  nx : Double
+  ny : Double
+  nz : Double
+  d : Double
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct SphereCollider {
+  cx : Double
+  cy : Double
+  cz : Double
+  radius : Double
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct SpringChain {
+  nodes : Array[SpringNode]
+  cfg : @spec.SpringConfig
+  collider_indices : Array[Int32]
+}
+pub fn SpringChain::new(Array[SpringNode], cfg? : @spec.SpringConfig, collider_indices? : Array[Int32]) -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) enum SpringCollider {
+  Sphere(SphereCollider)
+  Capsule(CapsuleCollider)
+  Plane(PlaneCollider)
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct SpringNode {
+  mut px : Double
+  mut py : Double
+  mut pz : Double
+  mut prev_x : Double
+  mut prev_y : Double
+  mut prev_z : Double
+  radius : Double
+  rest_len : Double
+  rest_dir_x : Double
+  rest_dir_y : Double
+  rest_dir_z : Double
+}
+pub fn SpringNode::new(Double, Double, Double, Double, Double, Double, Double, Double) -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) struct SpringWorld {
+  chains : Array[SpringChain]
+  colliders : Array[SpringCollider]
+}
+pub fn SpringWorld::new() -> Self
+pub fn SpringWorld::step(Self, Double, (Double, Double, Double)) -> Unit
+
+// Type aliases
+
+// Traits

@@ -2,13 +2,27 @@
 package "moonbitstack/moonskel/laws"
 
 // Values
+pub fn law_barycentric_sum_one(Int32, Int32) -> Bool
+
 pub fn law_blend_weight_clamped(Int32) -> Bool
 
 pub fn law_bone_count_positive(Int32) -> Bool
 
 pub fn law_chain_length_conserved(Int32, Int32, Int32) -> Bool
 
+pub fn law_dual_quat_hemisphere_aligned(Int32) -> Bool
+
+pub fn law_inert_boundary_zero(Int32) -> Bool
+
+pub fn law_inert_end_converged(Int32, Int32) -> Bool
+
+pub fn law_mask_weight_bounded(Int32, Int32) -> Bool
+
 pub fn law_parent_precedes_child(Int32, Int32) -> Bool
+
+pub fn law_root_motion_wrap_nonneg(Int32, Int32, Int32) -> Bool
+
+pub fn law_spring_sphere_nonpenetration(Int32, Int32, Int32) -> Bool
 
 pub fn law_two_bone_reach_bound(Int32, Int32, Int32) -> Bool
 

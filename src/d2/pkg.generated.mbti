@@ -3,22 +3,74 @@ package "moonbitstack/moonskel/d2"
 
 import {
   "moonbitlang/core/debug",
+  "moonbitstack/moonskel/spec",
 }
 
 // Values
 pub fn fk_2d(Array[Bone2D]) -> Array[(Double, Double)]
 
+pub fn load_dragonbones_json(String) -> DragonBonesRig raise @spec.SkelError
+
+pub fn sort_slots(Array[Slot2D]) -> Array[Slot2D]
+
 pub fn two_bone_ik_2d(Double, Double, Double, Double) -> ((Double, Double), (Double, Double))
+
+pub fn two_bone_ik_2d_dir(Double, Double, Double, Double, Double) -> ((Double, Double), (Double, Double))
 
 // Errors
 
 // Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct Affine2D {
+  tx : Double
+  ty : Double
+  c : Double
+  s : Double
+}
+pub fn Affine2D::apply(Self, Double, Double) -> (Double, Double)
+pub fn Affine2D::from_pose(Double, Double, Double) -> Self
+
 #derive(Eq, @debug.Debug)
 pub(all) struct Bone2D {
   name : String
   parent : Int32
   length : Double
   angle_rad : Double
+  sx : Double
+  sy : Double
+  shear_x : Double
+  shear_y : Double
+}
+pub fn Bone2D::simple(String, Int32, Double, Double) -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) struct DragonBonesRig {
+  name : String
+  bones : Array[Bone2D]
+  slots : Array[Slot2D]
+  meshes : Array[Mesh2D]
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Mesh2D {
+  rest_verts : Array[(Double, Double)]
+  triangles : Array[(Int32, Int32, Int32)]
+  weights : Array[VertexWeight2D]
+}
+pub fn Mesh2D::deform(Self, Array[Affine2D], ffd_deltas? : Array[(Double, Double)]) -> Array[(Double, Double)]
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Slot2D {
+  name : String
+  bone_idx : Int32
+  draw_order : Int32
+  attachment : String?
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct VertexWeight2D {
+  bone_indices : Array[Int32]
+  weights : Array[Double]
 }
 
 // Type aliases

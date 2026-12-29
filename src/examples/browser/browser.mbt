@@ -16,7 +16,7 @@ fn z_quat(deg : Double) -> (Double, Double, Double, Double) {
 ///|
 fn z_xform(px : Double, py : Double, deg : Double) -> @spec.Transform {
   let (qx, qy, qz, qw) = z_quat(deg)
-  { px, py, pz: 0.0, qx, qy, qz, qw, }
+  @spec.Transform::from_pos_rot(px, py, 0.0, qx, qy, qz, qw)
 }
 
 ///|
@@ -182,7 +182,7 @@ pub fn skin_point(
   vy : Double,
   vz : Double,
 ) -> String {
-  let world : @spec.Transform = { px, py, pz: 0.0, qx, qy, qz, qw, }
+  let world = @spec.Transform::from_pos_rot(px, py, 0.0, qx, qy, qz, qw)
   let (x, y, z) = @moonskel.dual_quat_skin_point(world, (vx, vy, vz))
   "[" + x.to_string() + "," + y.to_string() + "," + z.to_string() + "]"
 }

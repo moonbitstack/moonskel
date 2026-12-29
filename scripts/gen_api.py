@@ -14,11 +14,14 @@ OUT = ROOT / "docs" / "api.html"
 
 PACKAGES = [
     ("moonskel", "", "Entry points that tie the packages together: solve IK with any solver, run forward kinematics, skin one vertex and solve a planar two-bone arm."),
-    ("spec", "spec", "The contracts: transforms, bones, skeletons, keyframes, clips, poses and the open `IkSolver` trait."),
-    ("sample", "sample", "Quaternion SLERP, clip sampling, pose blending, dual-quaternion skinning and a small animation state machine."),
-    ("ik", "ik", "Analytical two-bone IK plus FABRIK and CCD chain solvers, each with its own convergence tolerance preset."),
-    ("d2", "d2", "Planar bones for 2D rigs: `Bone2D`, forward kinematics `fk_2d` and a two-bone solver rooted at the origin."),
-    ("laws", "laws", "Executable proof laws used by the formal checks: bone ordering, blend clamping, reach bounds, bone counts and chain length."),
+    ("spec", "spec", "The contracts: TRS transforms, bones, skeletons, bone masks, keyframes, clips, poses, configs and open traits (`IkSolver`, `BlendNode`, `GroundCast`)."),
+    ("sample", "sample", "Quaternion SLERP, clip sampling, 48-bit SOA compressed tracks, sampling cursor, root motion, dual-mode `SkinPalette`, humanoid retargeting and `AnimStateMachine`."),
+    ("blend", "blend", "Additive and bone-mask layered pose blending, composable `BlendTree`, 1D `BlendSpace1D` and 2D Bowyer-Watson `DelaunayBlendSpace`."),
+    ("fsm", "fsm", "Parameter-driven `AnimFsm` with `SyncGroup` phase alignment, wrap-aware `AnimNotify` events and quintic polynomial `Inertializer`."),
+    ("ik", "ik", "Analytical 2D and 3D pole-target two-bone IK, multi-bone `solve_aim_ik`, limit-aware `FabrikSolver`/`CcdSolver` and ground-cast `FootPlantSolver`."),
+    ("spring", "spring", "Verlet secondary-motion `SpringChain`/`SpringWorld` aligned with `VRMC_springBone-1.0` plus sphere, capsule and plane colliders."),
+    ("d2", "d2", "Planar 2D bones with scale/shear, draw-order `Slot2D`, two-bone IK, weighted `Mesh2D` with FFD and `DragonBones` JSON loader."),
+    ("laws", "laws", "Executable Z3 proof laws checked with `moon prove src/laws`."),
 ]
 
 FAVICON = (
@@ -190,10 +193,10 @@ def collect_docs():
                 pending = []
             elif line.startswith("///"):
                 pending.append(line[3:].lstrip())
-            elif line.startswith("#derive") or not line.strip():
+            elif line.startswith("#derive") or line.startswith("#alias") or not line.strip():
                 continue
             else:
-                m = re.match(r"pub(?:\((?:all|open)\))?\s+(?:fn\s+([A-Za-z0-9_]+(?:::[A-Za-z0-9_]+)?)|(struct|trait)\s+([A-Za-z0-9_]+))", line)
+                m = re.match(r"pub(?:\((?:all|open)\))?\s+(?:fn\s+([A-Za-z0-9_]+(?:::[A-Za-z0-9_]+)?)|(struct|enum|suberror|trait)\s+([A-Za-z0-9_]+))", line)
                 if m:
                     if m.group(1):
                         key = (pkg, "fn", m.group(1))
@@ -224,9 +227,9 @@ def parse_mbti(text):
             continue
         if section is None:
             continue
-        if line.startswith("#derive"):
+        if line.startswith("#derive") or line.startswith("#alias"):
             continue
-        if re.match(r"pub(?:\([a-z]+\))?\s+(?:struct|enum)\s+", line):
+        if re.match(r"pub(?:\([a-z]+\))?\s+(?:struct|enum|suberror)\s+", line):
             block = [raw.rstrip()]
             while i < len(lines):
                 nxt = lines[i]
@@ -234,7 +237,7 @@ def parse_mbti(text):
                 i += 1
                 if nxt.strip() == "}":
                     break
-            m = re.match(r"pub(?:\([a-z]+\))?\s+(?:struct|enum)\s+([A-Za-z0-9_]+)", line)
+            m = re.match(r"pub(?:\([a-z]+\))?\s+(?:struct|enum|suberror)\s+([A-Za-z0-9_]+)", line)
             name = m.group(1)
             fields = [b.strip() for b in block[1:-1] if b.strip()]
             entries.append({
@@ -299,7 +302,7 @@ def parse_mbti(text):
                 "impls": [],
             })
             continue
-        if line.startswith("fn "):
+        if line.startswith("fn ") or line.startswith("type ") or line.startswith("pub impl") or line.startswith("#"):
             continue
         if line in ("import {", "}") or line.startswith('"') or line.startswith("package "):
             continue

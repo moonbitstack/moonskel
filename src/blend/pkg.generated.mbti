@@ -1,0 +1,80 @@
+// Generated file, DON'T EDIT IT
+package "moonbitstack/moonskel/blend"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitstack/moonskel/spec",
+}
+
+// Values
+pub fn additive_apply(@spec.Pose, @spec.Pose, Double) -> @spec.Pose
+
+pub fn additive_diff(@spec.Pose, @spec.Pose) -> @spec.Pose
+
+pub fn barycentric_2d(Double, Double, Double, Double, Double, Double, Double, Double) -> (Double, Double, Double)
+
+pub fn blend_poses(@spec.Pose, @spec.Pose, Double) -> @spec.Pose
+
+pub fn blend_transform(@spec.Transform, @spec.Transform, Double) -> @spec.Transform
+
+pub fn layered_blend(@spec.Pose, @spec.Pose, @spec.BoneMask, Double) -> @spec.Pose
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct BlendPoint1D {
+  pos : Double
+  clip : @spec.Clip
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct BlendPoint2D {
+  x : Double
+  y : Double
+  clip : @spec.Clip
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct BlendSpace1D {
+  points : Array[BlendPoint1D]
+}
+pub fn BlendSpace1D::new(Array[BlendPoint1D]) -> Self
+pub fn BlendSpace1D::sample(Self, @spec.Skeleton, Double, Double) -> @spec.Pose
+
+pub(all) enum BlendTree {
+  PoseLeaf(@spec.Pose)
+  ClipLeaf(@spec.Clip, Double)
+  Blend(BlendTree, BlendTree, Double)
+  Additive(BlendTree, BlendTree, Double)
+  Layered(BlendTree, BlendTree, @spec.BoneMask, Double)
+  Custom(&@spec.BlendNode)
+}
+pub fn BlendTree::eval(Self, @spec.Skeleton, Double) -> @spec.Pose
+
+#derive(Eq, @debug.Debug)
+pub(all) struct DelaunayBlendSpace {
+  points : Array[BlendPoint2D]
+  triangles : Array[Triangle2D]
+}
+pub fn DelaunayBlendSpace::new(Array[BlendPoint2D]) -> Self
+pub fn DelaunayBlendSpace::sample(Self, @spec.Skeleton, Double, Double, Double) -> @spec.Pose
+pub fn DelaunayBlendSpace::weights(Self, Double, Double) -> Array[Double]
+
+#derive(Eq, @debug.Debug)
+pub(all) struct LayeredBlend {
+  mask : @spec.BoneMask
+  weight : Double
+}
+pub fn LayeredBlend::apply(Self, @spec.Pose, @spec.Pose) -> @spec.Pose
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Triangle2D {
+  a : Int32
+  b : Int32
+  c : Int32
+}
+
+// Type aliases
+
+// Traits

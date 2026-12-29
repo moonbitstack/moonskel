@@ -3,11 +3,21 @@ package "moonbitstack/moonskel/spec"
 
 import {
   "moonbitlang/core/debug",
+  "moonbitstack/moonmath",
 }
 
 // Values
 
 // Errors
+#derive(@debug.Debug)
+pub(all) suberror SkelError {
+  EmptySkeleton(String)
+  InvalidTopology(String)
+  BoneOutOfRange(String)
+  InvalidWeight(String)
+  ParseError(String)
+}
+pub fn SkelError::kind(Self) -> SkelErrorKind
 
 // Types and methods
 #derive(Eq, @debug.Debug)
@@ -18,11 +28,49 @@ pub(all) struct Bone {
 }
 
 #derive(Eq, @debug.Debug)
+pub(all) struct BoneMask {
+  weights : Array[Double]
+}
+pub fn BoneMask::subtree(Skeleton, Int32) -> Self
+pub fn BoneMask::uniform(Int32, Double) -> Self
+pub fn BoneMask::weight_of(Self, Int32) -> Double
+
+#derive(Eq, @debug.Debug)
 pub(all) struct Clip {
   name : String
   duration : Double
   keyframes : Array[Keyframe]
 }
+
+#derive(Eq, @debug.Debug)
+pub(all) struct CompressConfig {
+  pos_tol : Double
+  rot_tol : Double
+  scale_tol : Double
+}
+pub fn CompressConfig::compact() -> Self
+pub fn CompressConfig::default() -> Self
+pub fn CompressConfig::high() -> Self
+pub fn CompressConfig::resolve(Self, pos_tol? : Double?, rot_tol? : Double?, scale_tol? : Double?) -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) struct GroundHit {
+  height : Double
+  nx : Double
+  ny : Double
+  nz : Double
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct IkConfig {
+  tol : Double
+  max_iter : Int32
+  soft_lock : Double
+}
+pub fn IkConfig::default() -> Self
+pub fn IkConfig::high() -> Self
+pub fn IkConfig::realtime() -> Self
+pub fn IkConfig::resolve(Self, tol? : Double?, max_iter? : Int32?, soft_lock? : Double?) -> Self
 
 #derive(Eq, @debug.Debug)
 pub(all) struct Keyframe {
@@ -35,12 +83,39 @@ pub(all) struct Keyframe {
 pub(all) struct Pose {
   locals : Array[Transform]
 }
+pub fn Pose::bind(Skeleton) -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) enum SkelErrorKind {
+  Refused
+  Invalid
+  Range
+  Format
+}
 
 #derive(Eq, @debug.Debug)
 pub(all) struct Skeleton {
   bones : Array[Bone]
 }
+#alias("_[_]")
+pub fn Skeleton::at(Self, Int32) -> Bone
+pub fn Skeleton::find(Self, String) -> Int32?
+pub fn Skeleton::iter(Self) -> Iter[Bone]
+pub fn Skeleton::length(Self) -> Int32
 pub fn Skeleton::new(Array[Bone]) -> Self
+pub fn Skeleton::try_new(Array[Bone]) -> Self raise SkelError
+
+#derive(Eq, @debug.Debug)
+pub(all) struct SpringConfig {
+  stiffness : Double
+  drag : Double
+  gravity_y : Double
+  substeps : Int32
+}
+pub fn SpringConfig::default() -> Self
+pub fn SpringConfig::resolve(Self, stiffness? : Double?, drag? : Double?, gravity_y? : Double?, substeps? : Int32?) -> Self
+pub fn SpringConfig::soft() -> Self
+pub fn SpringConfig::stiff() -> Self
 
 #derive(Eq, @debug.Debug)
 pub(all) struct Transform {
@@ -51,13 +126,35 @@ pub(all) struct Transform {
   qy : Double
   qz : Double
   qw : Double
+  sx : Double
+  sy : Double
+  sz : Double
 }
+pub fn Transform::from_dual_quat(@moonmath.DualQuat) -> Self
+pub fn Transform::from_mat4(@moonmath.Mat4) -> Self?
+pub fn Transform::from_math_trs(@moonmath.Trs) -> Self
 pub fn Transform::from_pos(Double, Double, Double) -> Self
+pub fn Transform::from_pos_rot(Double, Double, Double, Double, Double, Double, Double) -> Self
+pub fn Transform::from_trs(@moonmath.Vec3, @moonmath.Quat, @moonmath.Vec3) -> Self
 pub fn Transform::identity() -> Self
+pub fn Transform::pos(Self) -> @moonmath.Vec3
+pub fn Transform::rot(Self) -> @moonmath.Quat
+pub fn Transform::scale(Self) -> @moonmath.Vec3
+pub fn Transform::to_dual_quat(Self) -> @moonmath.DualQuat
+pub fn Transform::to_mat4(Self) -> @moonmath.Mat4
+pub fn Transform::to_math_trs(Self) -> @moonmath.Trs
 
 // Type aliases
 
 // Traits
+pub(open) trait BlendNode {
+  fn evaluate(Self, Skeleton, Double) -> Pose
+}
+
+pub(open) trait GroundCast {
+  fn cast_down(Self, Double, Double, Double, Double) -> GroundHit?
+}
+
 pub(open) trait IkSolver {
   fn solve(Self, Array[(Double, Double, Double)], (Double, Double, Double), Int32) -> Array[(Double, Double, Double)]
 }

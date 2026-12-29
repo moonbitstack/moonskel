@@ -5,5 +5,9 @@ import {
 }
 
 import {
+  "moonbitlang/core/math",
+  "moonbitstack/moonskel/blend",
+  "moonbitstack/moonskel/fsm",
   "moonbitstack/moonskel/ik",
+  "moonbitstack/moonskel/spring",
 } for "test"

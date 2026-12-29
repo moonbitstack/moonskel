@@ -192,7 +192,7 @@ done weight: 1, now in run</pre>
             <div class="code-bar"><span>step_4.mbt</span><button class="copy" type="button" data-copy="code-4">Copy</button></div>
 <pre data-lang="mbt"><code id="code-4">test "skin one vertex" {
   let (qx, qy, qz, qw) = @sample.slerp(0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.7071067811865476, 0.7071067811865476, 1.0)
-  let bone : @spec.Transform = { px: 2.0, py: 0.0, pz: 0.0, qx, qy, qz, qw }
+  let bone = @spec.Transform::from_pos_rot(2.0, 0.0, 0.0, qx, qy, qz, qw)
   let (x, y, _) = @moonskel.dual_quat_skin_point(bone, (1.0, 0.0, 0.0))
   println("skinned (" + x.to_string() + ", " + y.to_string() + ")")
 }</code></pre>
@@ -229,8 +229,8 @@ CCD tip=(2.5000511791877016, 1.5000307075126214)</pre>
             <div class="code-bar"><span>step_6.mbt</span><button class="copy" type="button" data-copy="code-6">Copy</button></div>
 <pre data-lang="mbt"><code id="code-6">test "2d bones" {
   let bones : Array[@d2.Bone2D] = [
-    { name: "upper", parent: -1, length: 2.0, angle_rad: 0.0 },
-    { name: "fore", parent: 0, length: 1.0, angle_rad: 1.5707963267948966 },
+    @d2.Bone2D::simple("upper", -1, 2.0, 0.0),
+    @d2.Bone2D::simple("fore", 0, 1.0, 1.5707963267948966),
   ]
   let tips = @d2.fk_2d(bones)
   let second = tips[1]

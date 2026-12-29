@@ -3,6 +3,7 @@ package "moonbitstack/moonskel/sample"
 
 import {
   "moonbitlang/core/debug",
+  "moonbitstack/moonmath",
   "moonbitstack/moonskel/spec",
 }
 
@@ -13,11 +14,21 @@ pub fn blend_transform(@spec.Transform, @spec.Transform, Double) -> @spec.Transf
 
 pub fn dual_quat_skin_point(@spec.Transform, (Double, Double, Double)) -> (Double, Double, Double)
 
+pub fn extract_root_motion(@spec.Skeleton, @spec.Clip, Double, Double, looping? : Bool) -> RootMotion
+
 pub fn forward_kinematics(@spec.Skeleton, @spec.Pose) -> Array[@spec.Transform]
+
+pub fn pack_quat48(Double, Double, Double, Double) -> UInt64
+
+pub fn retarget_clip(@spec.Skeleton, HumanoidMap, @spec.Clip, @spec.Skeleton, HumanoidMap) -> @spec.Clip
+
+pub fn retarget_pose(@spec.Skeleton, HumanoidMap, @spec.Pose, @spec.Skeleton, HumanoidMap) -> @spec.Pose
 
 pub fn sample_clip(@spec.Skeleton, @spec.Clip, Double) -> @spec.Pose
 
 pub fn slerp(Double, Double, Double, Double, Double, Double, Double, Double, Double) -> (Double, Double, Double, Double)
+
+pub fn unpack_quat48(UInt64) -> (Double, Double, Double, Double)
 
 // Errors
 
@@ -32,6 +43,80 @@ pub(all) struct AnimStateMachine {
 pub fn AnimStateMachine::new(String) -> Self
 pub fn AnimStateMachine::step(Self, Double) -> Double
 pub fn AnimStateMachine::transition(Self, String, Double) -> Unit
+
+#derive(Eq, @debug.Debug)
+pub(all) enum HumanoidBone {
+  Hips
+  Spine
+  Chest
+  Neck
+  Head
+  LeftShoulder
+  LeftUpperArm
+  LeftLowerArm
+  LeftHand
+  RightShoulder
+  RightUpperArm
+  RightLowerArm
+  RightHand
+  LeftUpperLeg
+  LeftLowerLeg
+  LeftFoot
+  RightUpperLeg
+  RightLowerLeg
+  RightFoot
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct HumanoidMap {
+  slots : Array[HumanoidBone]
+  indices : Array[Int32]
+}
+pub fn HumanoidMap::bind(Self, HumanoidBone, Int32) -> Unit
+pub fn HumanoidMap::get(Self, HumanoidBone) -> Int32?
+pub fn HumanoidMap::new() -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) struct RootMotion {
+  dx : Double
+  dy : Double
+  dz : Double
+  dyaw : Double
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct SamplingCursor {
+  indices : Array[Int32]
+  mut last_time : Double
+}
+pub fn SamplingCursor::new(Int32) -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) struct SkinPalette {
+  lbs : Array[@moonmath.Mat4]
+  dqs : Array[@moonmath.DualQuat]
+}
+pub fn SkinPalette::compute(@spec.Skeleton, Array[@spec.Transform], Array[@moonmath.Mat4]) -> Self
+pub fn SkinPalette::skin_point_dqs(Self, (Double, Double, Double), Array[Int32], Array[Double]) -> (Double, Double, Double)
+pub fn SkinPalette::skin_point_lbs(Self, (Double, Double, Double), Array[Int32], Array[Double]) -> (Double, Double, Double)
+
+#derive(Eq, @debug.Debug)
+pub(all) struct SoaClip {
+  name : String
+  duration : Double
+  bone_count : Int32
+  times : Array[Array[Double]]
+  pos_x : Array[Array[Double]]
+  pos_y : Array[Array[Double]]
+  pos_z : Array[Array[Double]]
+  rot48 : Array[Array[UInt64]]
+  scale_x : Array[Array[Double]]
+  scale_y : Array[Array[Double]]
+  scale_z : Array[Array[Double]]
+}
+pub fn SoaClip::byte_size(Self) -> Int32
+pub fn SoaClip::compress(@spec.Skeleton, @spec.Clip, cfg? : @spec.CompressConfig) -> Self
+pub fn SoaClip::sample_cursor(Self, @spec.Skeleton, SamplingCursor, Double) -> @spec.Pose
 
 // Type aliases
 

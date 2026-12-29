@@ -1,0 +1,116 @@
+// Generated file, DON'T EDIT IT
+package "moonbitstack/moonskel/fsm"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitstack/moonskel/spec",
+}
+
+// Values
+pub fn quintic_decay(Double, Double, Double, Double) -> Double
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct ActiveTransition {
+  to : String
+  blend_time : Double
+  mut elapsed : Double
+}
+
+#derive(@debug.Debug)
+pub(all) struct AnimFsm {
+  states : Array[StateDef]
+  transitions : Array[TransitionDef]
+  param_names : Array[String]
+  param_values : Array[ParamValue]
+  sync_groups : Array[SyncGroup]
+  mut current : String
+  mut state_time : Double
+  mut active : ActiveTransition?
+}
+pub fn AnimFsm::get_param(Self, String) -> ParamValue?
+pub fn AnimFsm::new(String, Array[StateDef], Array[TransitionDef]) -> Self
+pub fn AnimFsm::set_param(Self, String, ParamValue) -> Unit
+pub fn AnimFsm::step(Self, Double) -> Array[String]
+pub fn AnimFsm::transition_weight(Self) -> Double
+
+#derive(Eq, @debug.Debug)
+pub(all) struct AnimNotify {
+  time : Double
+  name : String
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct BoneOffset {
+  px0 : Double
+  py0 : Double
+  pz0 : Double
+  pvx : Double
+  pvy : Double
+  pvz : Double
+  rx0 : Double
+  ry0 : Double
+  rz0 : Double
+  rvx : Double
+  rvy : Double
+  rvz : Double
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum Cond {
+  BoolEq(String, Bool)
+  FloatGt(String, Double)
+  FloatLt(String, Double)
+  IntEq(String, Int32)
+  And(Cond, Cond)
+  Not(Cond)
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Inertializer {
+  mut elapsed : Double
+  mut duration : Double
+  offsets : Array[BoneOffset]
+}
+pub fn Inertializer::apply(Self, @spec.Pose) -> @spec.Pose
+pub fn Inertializer::capture(Self, @spec.Pose, @spec.Pose, Double) -> Unit
+pub fn Inertializer::is_active(Self) -> Bool
+pub fn Inertializer::new() -> Self
+pub fn Inertializer::step(Self, Double) -> Unit
+
+#derive(Eq, @debug.Debug)
+pub(all) enum ParamValue {
+  Bool(Bool)
+  Int(Int32)
+  Float(Double)
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct StateDef {
+  name : String
+  duration : Double
+  looping : Bool
+  sync_group : String?
+  notifies : Array[AnimNotify]
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct SyncGroup {
+  name : String
+  mut phase : Double
+}
+pub fn SyncGroup::new(String) -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) struct TransitionDef {
+  from : String
+  to : String
+  blend_time : Double
+  cond : Cond
+}
+
+// Type aliases
+
+// Traits
