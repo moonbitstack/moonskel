@@ -31,6 +31,7 @@ description = "Skeletal animation, SOA tracks, blend spaces, inertialization, IK
 source = "src"
 
 import {
+  "moonbitstack/moonjson@0.8.0",
   "moonbitstack/moonmath@0.6.0",
   "moonbitstack/moonvec@0.2.7",
 }

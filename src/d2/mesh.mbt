@@ -142,8 +142,8 @@ fn json_int(obj : Map[String, Json], key : String, fallback : Int32) -> Int32 {
 pub fn load_dragonbones_json(
   text : String,
 ) -> DragonBonesRig raise @spec.SkelError {
-  let root = @json.parse(text) catch {
-    err => raise @spec.SkelError::ParseError(err.to_string())
+  let root = @moonjson.loads(text, flavor=@moonjson.strict) catch {
+    err => raise @spec.SkelError::ParseError(err.message())
   }
   let top = match root {
     Json::Object(m) => m

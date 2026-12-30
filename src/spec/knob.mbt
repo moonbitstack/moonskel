@@ -29,9 +29,9 @@ pub fn IkConfig::realtime() -> IkConfig {
 /// Three-layer configuration resolution: base preset, optional explicit overrides.
 pub fn IkConfig::resolve(
   base : IkConfig,
-  tol~ : Double? = None,
-  max_iter~ : Int32? = None,
-  soft_lock~ : Double? = None,
+  tol? : Double,
+  max_iter? : Int32,
+  soft_lock? : Double,
 ) -> IkConfig {
   let t = match tol {
     Some(v) => if v > 0.0 { v } else { base.tol }
@@ -80,10 +80,10 @@ pub fn SpringConfig::soft() -> SpringConfig {
 /// Three-layer configuration resolution for spring-bone simulation.
 pub fn SpringConfig::resolve(
   base : SpringConfig,
-  stiffness~ : Double? = None,
-  drag~ : Double? = None,
-  gravity_y~ : Double? = None,
-  substeps~ : Int32? = None,
+  stiffness? : Double,
+  drag? : Double,
+  gravity_y? : Double,
+  substeps? : Int32,
 ) -> SpringConfig {
   let k = match stiffness {
     Some(v) => if v < 0.0 { 0.0 } else if v > 1.0 { 1.0 } else { v }
@@ -135,9 +135,9 @@ pub fn CompressConfig::compact() -> CompressConfig {
 /// Three-layer configuration resolution for clip compression.
 pub fn CompressConfig::resolve(
   base : CompressConfig,
-  pos_tol~ : Double? = None,
-  rot_tol~ : Double? = None,
-  scale_tol~ : Double? = None,
+  pos_tol? : Double,
+  rot_tol? : Double,
+  scale_tol? : Double,
 ) -> CompressConfig {
   let pt = match pos_tol {
     Some(v) => if v >= 0.0 { v } else { base.pos_tol }

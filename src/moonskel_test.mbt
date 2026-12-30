@@ -161,19 +161,13 @@ test "spec topology validation, alias indexing and knob configs" {
     Ok(_) => fail("expected InvalidTopology error")
     Err(e) => assert_eq(e.kind(), @spec.SkelErrorKind::Refused)
   }
-  let ik_cfg = @spec.IkConfig::resolve(
-    @spec.IkConfig::realtime(),
-    max_iter=Some(32),
-  )
+  let ik_cfg = @spec.IkConfig::resolve(@spec.IkConfig::realtime(), max_iter=32)
   assert_eq(ik_cfg.max_iter, 32)
-  let sp_cfg = @spec.SpringConfig::resolve(
-    @spec.SpringConfig::soft(),
-    drag=Some(0.8),
-  )
+  let sp_cfg = @spec.SpringConfig::resolve(@spec.SpringConfig::soft(), drag=0.8)
   assert_true(approx_eq(sp_cfg.drag, 0.8, 1.0e-9))
   let cp_cfg = @spec.CompressConfig::resolve(
     @spec.CompressConfig::high(),
-    rot_tol=Some(0.001),
+    rot_tol=0.001,
   )
   assert_true(approx_eq(cp_cfg.rot_tol, 0.001, 1.0e-9))
 }

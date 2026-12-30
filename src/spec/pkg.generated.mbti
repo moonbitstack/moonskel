@@ -51,7 +51,7 @@ pub(all) struct CompressConfig {
 pub fn CompressConfig::compact() -> Self
 pub fn CompressConfig::default() -> Self
 pub fn CompressConfig::high() -> Self
-pub fn CompressConfig::resolve(Self, pos_tol? : Double?, rot_tol? : Double?, scale_tol? : Double?) -> Self
+pub fn CompressConfig::resolve(Self, pos_tol? : Double, rot_tol? : Double, scale_tol? : Double) -> Self
 
 #derive(Eq, @debug.Debug)
 pub(all) struct GroundHit {
@@ -70,7 +70,7 @@ pub(all) struct IkConfig {
 pub fn IkConfig::default() -> Self
 pub fn IkConfig::high() -> Self
 pub fn IkConfig::realtime() -> Self
-pub fn IkConfig::resolve(Self, tol? : Double?, max_iter? : Int32?, soft_lock? : Double?) -> Self
+pub fn IkConfig::resolve(Self, tol? : Double, max_iter? : Int32, soft_lock? : Double) -> Self
 
 #derive(Eq, @debug.Debug)
 pub(all) struct Keyframe {
@@ -113,7 +113,7 @@ pub(all) struct SpringConfig {
   substeps : Int32
 }
 pub fn SpringConfig::default() -> Self
-pub fn SpringConfig::resolve(Self, stiffness? : Double?, drag? : Double?, gravity_y? : Double?, substeps? : Int32?) -> Self
+pub fn SpringConfig::resolve(Self, stiffness? : Double, drag? : Double, gravity_y? : Double, substeps? : Int32) -> Self
 pub fn SpringConfig::soft() -> Self
 pub fn SpringConfig::stiff() -> Self
 

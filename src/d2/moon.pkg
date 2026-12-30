@@ -1,6 +1,6 @@
 import {
   "moonbitlang/core/math",
-  "moonbitlang/core/json",
+  "moonbitstack/moonjson",
   "moonbitstack/moonskel/spec",
   "moonbitstack/moonskel/ik",
 }
