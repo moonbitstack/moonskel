@@ -1,6 +1,6 @@
 name = "moonbitstack/moonskel"
 
-version = "0.3.0"
+version = "0.4.0"
 
 readme = "README.md"
 
@@ -31,7 +31,7 @@ description = "Skeletal animation, SOA tracks, blend spaces, inertialization, IK
 source = "src"
 
 import {
-  "moonbitstack/moonjson@0.8.0",
-  "moonbitstack/moonmath@0.6.0",
-  "moonbitstack/moonvec@0.2.7",
+  "moonbitstack/moonjson@0.8.1",
+  "moonbitstack/moonmath@0.6.2",
+  "moonbitstack/moonvec@0.4.0",
 }
